@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react"
 import { NavLink, Link, useNavigate, useLocation } from "react-router-dom"
-import { adminCmsStore } from "../services/adminCmsStore"
+import { apiRequest } from "../services/apiClient"
 import {
   Cloud,
   ChevronDown,
@@ -151,6 +151,9 @@ export default function Header() {
   const [demoModalOpen, setDemoModalOpen] = useState(false)
   const [demoProduct, setDemoProduct] = useState("Storex ERP")
   const [demoFormSubmitted, setDemoFormSubmitted] = useState(false)
+  const [demoSubmitting, setDemoSubmitting] = useState(false)
+  const [demoConsent, setDemoConsent] = useState(false)
+  const [demoError, setDemoError] = useState("")
   const [demoFormData, setDemoFormData] = useState({
     name: "",
     email: "",
@@ -190,26 +193,25 @@ export default function Header() {
     }
   }, [])
 
-  const handleDemoSubmit = (e: React.FormEvent) => {
+  const handleDemoSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    adminCmsStore.addSubmission(
-      "form_header_demo",
-      `Book a Demo (${demoProduct})`,
-      {
-        product: demoProduct,
-        name: demoFormData.name,
-        email: demoFormData.email,
-        phone: demoFormData.phone,
-        note: demoFormData.note,
-      },
-      location.pathname,
-    )
-    setDemoFormSubmitted(true)
-    setTimeout(() => {
+    if (!demoConsent) { setDemoError("Please agree to the privacy policy."); return }
+    setDemoSubmitting(true); setDemoError("")
+    try {
+      await apiRequest("/api/public/leads", { method: "POST", body: JSON.stringify({
+        formId: "form_header_demo", name: demoFormData.name, email: demoFormData.email,
+        phone: demoFormData.phone, product: demoProduct, message: demoFormData.note,
+        sourcePath: location.pathname, consent: true,
+      }) })
+      setDemoFormSubmitted(true)
+      setDemoConsent(false)
+      setTimeout(() => {
       setDemoFormSubmitted(false)
       setDemoModalOpen(false)
       setDemoFormData({ name: "", email: "", phone: "", note: "" })
-    }, 2500)
+      }, 2500)
+    } catch (error) { setDemoError(error instanceof Error ? error.message : "Could not submit your request.") }
+    finally { setDemoSubmitting(false) }
   }
 
   const openDemoWithProduct = (prodName: string) => {
@@ -792,6 +794,7 @@ export default function Header() {
                 </p>
 
                 <form onSubmit={handleDemoSubmit} className="space-y-4">
+                  {demoError && <p role="alert" className="text-sm text-rose-300">{demoError}</p>}
                   <div>
                     <label className="block text-xs font-semibold text-neutral-300 mb-1.5">
                       Select Software Product
@@ -876,8 +879,10 @@ export default function Header() {
                     />
                   </div>
 
+                  <label className="flex items-start gap-2 text-xs text-neutral-300"><input type="checkbox" checked={demoConsent} onChange={(e) => setDemoConsent(e.target.checked)} className="mt-0.5" /><span>I agree to the <Link to="/privacy" className="underline">Privacy Policy</Link>.</span></label>
                   <button
                     type="submit"
+                    disabled={demoSubmitting}
                     className="w-full py-3.5 bg-primary text-white font-bold rounded-xl text-sm hover:bg-primary/90 transition-all shadow-lg hover:shadow-primary/30 mt-2 cursor-pointer"
                   >
                     Confirm Demo Booking

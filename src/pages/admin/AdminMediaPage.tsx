@@ -44,18 +44,11 @@ export const AdminMediaPage: React.FC = () => {
         setNewDimensions(`${res.width} × ${res.height}`)
       }
       setFeedback("Uploaded to Cloudinary! Click Save below.")
-    } catch (err: any) {
-      console.warn("Direct upload error:", err)
-      const reader = new FileReader()
-      reader.onload = (e) => {
-        const dataUrl = e.target?.result as string
-        if (dataUrl) {
-          setNewUrl(dataUrl)
-          setNewName(file.name)
-          setFeedback("Loaded local file data.")
-        }
-      }
-      reader.readAsDataURL(file)
+    } catch (err: unknown) {
+      console.error("Cloudinary upload failed:", err)
+      setFeedback(
+        err instanceof Error ? err.message : "Cloudinary upload failed.",
+      )
     } finally {
       setIsUploading(false)
       setTimeout(() => setFeedback(null), 4000)

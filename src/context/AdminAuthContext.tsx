@@ -5,7 +5,7 @@ import {
   RolePermissions,
   ROLE_PERMISSIONS,
 } from "../types/adminCms"
-import { adminCmsStore } from "../services/adminCmsStore"
+import { apiRequest, setApiCsrfToken } from "../services/apiClient"
 
 interface AdminAuthContextType {
   user: AdminUser | null
@@ -15,13 +15,12 @@ interface AdminAuthContextType {
   isLoading: boolean
   login: (
     email: string,
-    password?: string,
+    password: string,
   ) => Promise<{
     success: boolean
     error?: string
   }>
-  logout: () => void
-  quickLoginAsRole: (role: UserRole) => void
+  logout: () => Promise<void>
   checkPermission: (permission: keyof RolePermissions) => boolean
 }
 
@@ -29,7 +28,10 @@ const AdminAuthContext = createContext<AdminAuthContextType | undefined>(
   undefined,
 )
 
-const AUTH_STORAGE_KEY = "xb_admin_auth_session_v1"
+interface AuthResponse {
+  user: AdminUser
+  csrfToken: string
+}
 
 export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
@@ -38,96 +40,53 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(AUTH_STORAGE_KEY)
-      if (stored) {
-        const parsed = JSON.parse(stored)
-        if (parsed && parsed.email) {
-          const freshUser = adminCmsStore.getUserByEmail(parsed.email)
-          if (freshUser && freshUser.status === "active") {
-            setUser(freshUser)
-          } else {
-            localStorage.removeItem(AUTH_STORAGE_KEY)
-          }
-        }
-      }
-    } catch (e) {
-      console.warn("Failed to restore admin auth session:", e)
-    } finally {
-      setIsLoading(false)
+    let active = true
+    apiRequest<AuthResponse>("/api/auth/me")
+      .then((session) => {
+        if (!active) return
+        setApiCsrfToken(session.csrfToken)
+        setUser(session.user)
+      })
+      .catch(() => {
+        if (!active) return
+        setApiCsrfToken(null)
+        setUser(null)
+      })
+      .finally(() => {
+        if (active) setIsLoading(false)
+      })
+    return () => {
+      active = false
     }
   }, [])
 
-  const login = async (email: string, _password?: string): Promise<{
+  const login = async (email: string, password: string): Promise<{
     success: boolean
     error?: string
   }> => {
-    // In production this connects to Firebase Auth or REST Auth endpoint.
-    // Here we validate against seeded CMS users.
-    const targetUser = adminCmsStore.getUserByEmail(email.trim())
-    if (!targetUser) {
+    try {
+      const session = await apiRequest<AuthResponse>("/api/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ email, password }),
+      })
+      setApiCsrfToken(session.csrfToken)
+      setUser(session.user)
+      return { success: true }
+    } catch (error) {
       return {
         success: false,
-        error: "Invalid administrative email address or user not found.",
+        error: error instanceof Error ? error.message : "Sign in failed.",
       }
     }
-
-    if (targetUser.status === "suspended") {
-      return {
-        success: false,
-        error:
-          "This administrative account is currently suspended. Contact Super Admin.",
-      }
-    }
-
-    const updatedUser: AdminUser = {
-      ...targetUser,
-      lastLogin: new Date().toISOString(),
-    }
-
-    adminCmsStore.updateUser(
-      targetUser.id,
-      { lastLogin: updatedUser.lastLogin },
-      updatedUser,
-    )
-    setUser(updatedUser)
-    localStorage.setItem(
-      AUTH_STORAGE_KEY,
-      JSON.stringify({ email: updatedUser.email, loginTime: Date.now() }),
-    )
-    adminCmsStore.logActivity(
-      updatedUser,
-      "User Logged In",
-      "auth",
-      updatedUser.id,
-      updatedUser.name,
-      `Role: ${updatedUser.role}`,
-      "auth",
-    )
-
-    return { success: true }
   }
 
-  const logout = () => {
-    if (user) {
-      adminCmsStore.logActivity(
-        user,
-        "User Logged Out",
-        "auth",
-        user.id,
-        user.name,
-        undefined,
-        "auth",
-      )
+  const logout = async () => {
+    try {
+      await apiRequest<void>("/api/auth/logout", { method: "POST" })
+    } finally {
+      setApiCsrfToken(null)
+      setUser(null)
     }
-    setUser(null)
-    localStorage.removeItem(AUTH_STORAGE_KEY)
-  }
-
-  const quickLoginAsRole = (role: UserRole) => {
-    const users = adminCmsStore.getUsers()
-    const match = users.find((u) => u.role === role) || users[0]
-    login(match.email)
   }
 
   const role = user ? user.role : null
@@ -148,7 +107,6 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({
         isLoading,
         login,
         logout,
-        quickLoginAsRole,
         checkPermission,
       }}
     >

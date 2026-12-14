@@ -1,5 +1,6 @@
-// Cloudinary Image Upload Service for XB Cloud Tech
-// Direct signed uploads to Cloudinary CDN for instant cloud image hosting.
+// Cloudinary Image Upload Service for XB Cloud Tech.
+// Upload signatures are requested from the authenticated backend so the API
+// secret never enters the browser bundle.
 
 export interface CloudinaryUploadResponse {
   secure_url: string
@@ -12,54 +13,64 @@ export interface CloudinaryUploadResponse {
 }
 
 export const CLOUDINARY_CONFIG = {
-  cloudName: "hdtlfkxg",
-  apiKey: "954176382154398",
-  apiSecret: "hd6jtQ6etQW_V7Et1biLaRVr69g",
   defaultFolder: "xb_cloud_tech/products",
-}
-
-async function generateSha1(str: string): Promise<string> {
-  const encoder = new TextEncoder()
-  const data = encoder.encode(str)
-  const cryptoObj =
-    typeof window !== "undefined"
-      ? window.crypto
-      : typeof globalThis !== "undefined"
-        ? (globalThis as any).crypto
-        : undefined
-
-  if (!cryptoObj?.subtle) {
-    throw new Error("Web Cryptography API (crypto.subtle) is not available.")
-  }
-
-  const hashBuffer = await cryptoObj.subtle.digest("SHA-1", data)
-  const hashArray = Array.from(new Uint8Array(hashBuffer))
-  return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("")
 }
 
 /**
  * Upload an image File, Blob, or base64 Data URL directly to Cloudinary.
- * Returns the CDN secure URL (https://res.cloudinary.com/...)
+ * The backend authorizes the upload and returns a short-lived signature.
  */
 export async function uploadToCloudinary(
   file: File | Blob | string,
   folder = CLOUDINARY_CONFIG.defaultFolder,
 ): Promise<CloudinaryUploadResponse> {
-  const timestamp = Math.floor(Date.now() / 1000).toString()
+  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "")
+  if (!apiBaseUrl) {
+    throw new Error("Media uploads are unavailable until the API is configured.")
+  }
 
-  // Generate SHA-1 signature according to Cloudinary spec:
-  // Sort parameters alphabetically: folder, timestamp + apiSecret
-  const stringToSign = `folder=${folder}&timestamp=${timestamp}${CLOUDINARY_CONFIG.apiSecret}`
-  const signature = await generateSha1(stringToSign)
+  const csrfResponse = await fetch(`${apiBaseUrl}/api/auth/csrf`, {
+    credentials: "include",
+  })
+  const csrfData = await csrfResponse.json().catch(() => ({}))
+  if (!csrfResponse.ok || !csrfData.csrfToken) {
+    throw new Error(csrfData.error || "Sign in to the admin area before uploading media.")
+  }
+
+  const signatureResponse = await fetch(`${apiBaseUrl}/api/media/signature`, {
+    method: "POST",
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+      "X-CSRF-Token": csrfData.csrfToken,
+    },
+    body: JSON.stringify({ folder }),
+  })
+
+  const signatureData = await signatureResponse.json().catch(() => ({}))
+  if (!signatureResponse.ok) {
+    throw new Error(
+      signatureData.error || `Upload authorization failed (${signatureResponse.status}).`,
+    )
+  }
+
+  const { cloudName, apiKey, timestamp, signature, folder: signedFolder } =
+    signatureData as {
+      cloudName: string
+      apiKey: string
+      timestamp: string
+      signature: string
+      folder: string
+    }
 
   const formData = new FormData()
   formData.append("file", file)
-  formData.append("api_key", CLOUDINARY_CONFIG.apiKey)
+  formData.append("api_key", apiKey)
   formData.append("timestamp", timestamp)
-  formData.append("folder", folder)
+  formData.append("folder", signedFolder)
   formData.append("signature", signature)
 
-  const endpoint = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/image/upload`
+  const endpoint = `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`
 
   const response = await fetch(endpoint, {
     method: "POST",

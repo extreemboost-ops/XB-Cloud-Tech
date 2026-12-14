@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from "react"
 import { useSearchParams } from "react-router-dom"
-import { adminCmsStore } from "../services/adminCmsStore"
+import { apiRequest } from "../services/apiClient"
+import { Link } from "react-router-dom"
 import {
   ChevronDown,
   ChevronRight,
@@ -37,6 +38,8 @@ const ContactPage = () => {
     message: "",
   })
   const [formErrors, setFormErrors] = useState<Record<string, string>>({})
+  const [consent, setConsent] = useState(false)
+  const [submitError, setSubmitError] = useState("")
 
   useEffect(() => {
     const prod = searchParams.get("product")
@@ -76,7 +79,7 @@ const ContactPage = () => {
     }
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
     // Simple validation
@@ -88,6 +91,7 @@ const ContactPage = () => {
     if (formData.phone && !/^\+?[0-9\s\-\(\)]+$/.test(formData.phone))
       errors.phone = "Invalid phone number"
     if (!formData.message) errors.message = "Message is required"
+    if (!consent) errors.consent = "Please agree before sending your inquiry."
 
     if (Object.keys(errors).length > 0) {
       setFormErrors(errors)
@@ -96,22 +100,18 @@ const ContactPage = () => {
 
     setFormState("submitting")
 
-    adminCmsStore.addSubmission(
-      "form_contact",
-      "Corporate Contact & Architecture Inquiry",
-      {
-        name: formData.name,
-        email: formData.email,
-        company: formData.company || "N/A",
-        phone: formData.phone || "N/A",
-        service: formData.service,
-        message: formData.message,
-      },
-      "/contact",
-    )
-
-    setTimeout(() => {
+    setSubmitError("")
+    try {
+      await apiRequest("/api/public/leads", {
+        method: "POST",
+        body: JSON.stringify({
+          formId: "form_contact", name: formData.name, email: formData.email,
+          company: formData.company, phone: formData.phone, service: formData.service,
+          message: formData.message, sourcePath: window.location.pathname, consent: true,
+        }),
+      })
       setFormState("success")
+      setConsent(false)
       setFormData({
         name: "",
         email: "",
@@ -120,7 +120,10 @@ const ContactPage = () => {
         service: "sales",
         message: "",
       })
-    }, 1500)
+    } catch (error) {
+      setFormState("idle")
+      setSubmitError(error instanceof Error ? error.message : "Could not send your inquiry.")
+    }
   }
 
   return (
@@ -183,6 +186,7 @@ const ContactPage = () => {
                 <>
                   <h3 className="text-h3 mb-8">Send us a message</h3>
                   <form className="space-y-6" onSubmit={handleSubmit}>
+                    {submitError && <p role="alert" className="text-sm text-rose-600">{submitError}</p>}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="relative">
                         <input
@@ -392,6 +396,11 @@ const ContactPage = () => {
                       )}
                     </div>
 
+                    <label className="flex items-start gap-2 text-xs text-neutral-600">
+                      <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
+                      <span>I agree that XB Cloud Tech may use my details to respond to this inquiry. See our <Link to="/privacy" className="text-primary underline">Privacy Policy</Link>.</span>
+                    </label>
+                    {formErrors.consent && <p className="text-xs text-rose-500">{formErrors.consent}</p>}
                     <button
                       type="submit"
                       disabled={formState === "submitting"}
@@ -409,13 +418,6 @@ const ContactPage = () => {
                       )}
                     </button>
 
-                    <p className="text-xs text-neutral-500 text-center mt-4">
-                      By submitting this form, you agree to our{" "}
-                      <a href="#" className="text-primary hover:underline">
-                        Privacy Policy
-                      </a>
-                      .
-                    </p>
                   </form>
                 </>
               )}

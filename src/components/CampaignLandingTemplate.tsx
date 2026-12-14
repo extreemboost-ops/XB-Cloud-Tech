@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { useSearchParams, Link } from "react-router-dom"
-import { adminCmsStore } from "../services/adminCmsStore"
+import { apiRequest } from "../services/apiClient"
 import {
   Cloud,
   CheckCircle2,
@@ -26,6 +26,9 @@ export default function CampaignLandingTemplate({
   const [searchParams] = useSearchParams()
   const [openFaq, setOpenFaq] = useState<number | null>(0)
   const [formSubmitted, setFormSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [consent, setConsent] = useState(false)
+  const [submitError, setSubmitError] = useState("")
 
   // Lead form state with preserved UTM parameters
   const [formData, setFormData] = useState({
@@ -58,30 +61,24 @@ export default function CampaignLandingTemplate({
     }))
   }, [searchParams])
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    adminCmsStore.addSubmission(
-      `form_lp_${campaign.slug}`,
-      `Paid Ad Campaign Lead (${campaign.name})`,
-      {
-        campaignSlug: campaign.slug,
-        name: formData.name,
-        phone: formData.phone,
-        businessName: formData.businessName,
-        businessType: formData.businessType,
-        requirement: formData.requirement,
-        utm_source: formData.utm_source,
-        utm_medium: formData.utm_medium,
-        utm_campaign: formData.utm_campaign,
-        utm_content: formData.utm_content,
-        utm_term: formData.utm_term,
-        gclid: formData.gclid,
-        fbclid: formData.fbclid,
-      },
-      `/lp/${campaign.slug}`,
-    )
-    setFormSubmitted(true)
-    setTimeout(() => {
+    if (!consent) { setSubmitError("Please agree to the privacy policy before submitting."); return }
+    setSubmitting(true)
+    setSubmitError("")
+    try {
+      await apiRequest("/api/public/leads", { method: "POST", body: JSON.stringify({
+        formId: `form_lp_${campaign.slug}`, name: formData.name, phone: formData.phone,
+        company: formData.businessName, businessType: formData.businessType,
+        message: formData.requirement, campaignSlug: campaign.slug,
+        sourcePath: window.location.pathname, consent: true,
+        utm: { utm_source: formData.utm_source, utm_medium: formData.utm_medium,
+          utm_campaign: formData.utm_campaign, utm_content: formData.utm_content, utm_term: formData.utm_term },
+        adClickIds: { gclid: formData.gclid, fbclid: formData.fbclid },
+      }) })
+      setFormSubmitted(true)
+      setConsent(false)
+      setTimeout(() => {
       setFormSubmitted(false)
       setFormData((prev) => ({
         ...prev,
@@ -91,7 +88,10 @@ export default function CampaignLandingTemplate({
         businessType: "",
         requirement: "",
       }))
-    }, 4000)
+      }, 4000)
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Could not send your request.")
+    } finally { setSubmitting(false) }
   }
 
   // Pre-fill WhatsApp message link
@@ -237,6 +237,7 @@ export default function CampaignLandingTemplate({
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-3.5">
+                    {submitError && <p role="alert" className="text-xs text-rose-400">{submitError}</p>}
                     <div>
                       <label className="block text-xs font-semibold text-neutral-300 mb-1">
                         Your Full Name *
@@ -305,6 +306,10 @@ export default function CampaignLandingTemplate({
                         />
                       </div>
                     </div>
+                    <label className="flex items-start gap-2 text-xs text-neutral-300">
+                      <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
+                      <span>I agree XB Cloud Tech may use my information to respond. Read our <Link to="/privacy" className="underline">Privacy Policy</Link>.</span>
+                    </label>
 
                     <div>
                       <label className="block text-xs font-semibold text-neutral-300 mb-1">
@@ -326,6 +331,7 @@ export default function CampaignLandingTemplate({
 
                     <button
                       type="submit"
+                      disabled={submitting}
                       className="w-full py-3.5 bg-primary hover:bg-primary/90 text-white rounded-xl font-bold text-xs transition-all shadow-md cursor-pointer flex items-center justify-center gap-1.5 mt-2"
                     >
                       <Calendar className="w-4 h-4 text-secondary" /> Confirm My

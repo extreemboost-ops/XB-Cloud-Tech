@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react"
-import { adminCmsStore } from "../../services/adminCmsStore"
-import { useAdminAuth } from "../../context/AdminAuthContext"
+import { apiRequest } from "../../services/apiClient"
 import { FormSubmission } from "../../types/adminCms"
 import {
   Search,
@@ -12,26 +11,36 @@ import {
 } from "lucide-react"
 
 export const AdminFormsPage: React.FC = () => {
-  const { user } = useAdminAuth()
-  const [submissions, setSubmissions] = useState<FormSubmission[]>(
-    adminCmsStore.getSubmissions(),
-  )
+  const [submissions, setSubmissions] = useState<FormSubmission[]>([])
   const [selectedSubm, setSelectedSubm] = useState<FormSubmission | null>(
     submissions[0] || null,
   )
   const [filterStatus, setFilterStatus] = useState<string>("all")
   const [search, setSearch] = useState("")
   const [feedback, setFeedback] = useState<string | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState("")
 
   useEffect(() => {
-    return adminCmsStore.subscribe(() => {
-      const fresh = adminCmsStore.getSubmissions()
-      setSubmissions(fresh)
-      if (!selectedSubm && fresh.length > 0) {
-        setSelectedSubm(fresh[0])
-      }
-    })
-  }, [selectedSubm])
+    let active = true
+    apiRequest<{items: Array<Record<string, any>>}>("/api/admin/leads?pageSize=100")
+      .then(({items}) => {
+        if (!active) return
+        const mapped = items.map((lead): FormSubmission => ({
+          id: lead.id, formId: lead.form_id, formName: lead.campaign_slug || lead.form_id,
+          submittedAt: lead.created_at, sourceUrl: lead.source_path,
+          status: lead.status === "new" ? "unread" : lead.status === "contacted" ? "contacted" : lead.status === "spam" ? "archived" : lead.status === "qualified" ? "read" : "archived",
+          data: {name: lead.name, email: lead.email, phone: lead.phone, company: lead.company,
+            product: lead.product, service: lead.service, businessType: lead.business_type,
+            message: lead.message, utm: lead.utm, adClickIds: lead.ad_click_ids},
+        }))
+        setSubmissions(mapped)
+        setSelectedSubm((current) => mapped.find((item) => item.id === current?.id) || mapped[0] || null)
+      })
+      .catch((error) => active && setLoadError(error instanceof Error ? error.message : "Could not load leads."))
+      .finally(() => active && setLoading(false))
+    return () => { active = false }
+  }, [])
 
   const filtered = submissions.filter((s) => {
     const matchesStatus = filterStatus === "all" || s.status === filterStatus
@@ -45,12 +54,18 @@ export const AdminFormsPage: React.FC = () => {
     return matchesStatus && matchesSearch
   })
 
-  const handleStatusChange = (
+  const handleStatusChange = async (
     id: string,
     newStatus: FormSubmission["status"],
   ) => {
-    if (!user) return
-    adminCmsStore.updateSubmissionStatus(id, newStatus, user)
+    const apiStatus = newStatus === "contacted" ? "contacted" : newStatus === "read" ? "qualified" : newStatus === "archived" ? "unqualified" : "new"
+    try {
+      await apiRequest(`/api/admin/leads/${id}/status`, { method: "PATCH", body: JSON.stringify({status: apiStatus}) })
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : "Could not update lead.")
+      return
+    }
+    setSubmissions((current) => current.map((item) => item.id === id ? {...item, status: newStatus} : item))
     if (selectedSubm && selectedSubm.id === id) {
       setSelectedSubm({ ...selectedSubm, status: newStatus })
     }
@@ -111,6 +126,7 @@ export const AdminFormsPage: React.FC = () => {
           </p>
         </div>
         <div className="flex items-center gap-3">
+          {loading && <span className="text-xs text-slate-500">Loading leads…</span>}
           {feedback && (
             <span className="text-xs text-emerald-600 font-semibold flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" />
@@ -126,6 +142,7 @@ export const AdminFormsPage: React.FC = () => {
           </button>
         </div>
       </div>
+      {loadError && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{loadError}</p>}
 
       {/* Filters and Search */}
       <div className="flex flex-col sm:flex-row gap-3">
@@ -163,7 +180,7 @@ export const AdminFormsPage: React.FC = () => {
         <div className="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs space-y-2 max-h-[640px] overflow-y-auto">
           {filtered.length === 0 ? (
             <div className="p-12 text-center text-slate-400 text-xs">
-              No matching lead submissions found.
+              {loading ? "Loading leads…" : "No matching lead submissions found."}
             </div>
           ) : (
             filtered.map((sub) => (
@@ -231,10 +248,10 @@ export const AdminFormsPage: React.FC = () => {
                   }
                   className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700"
                 >
-                  <option value="unread">Unread</option>
-                  <option value="read">Read</option>
+                  <option value="unread">New</option>
+                  <option value="read">Qualified</option>
                   <option value="contacted">Contacted</option>
-                  <option value="archived">Archived</option>
+                  <option value="archived">Unqualified</option>
                 </select>
               </div>
 

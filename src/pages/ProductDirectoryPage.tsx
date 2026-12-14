@@ -21,6 +21,7 @@ import {
 } from "lucide-react"
 import Breadcrumb from "../components/ui/Breadcrumb"
 import { PRODUCTS_DATA } from "../data/products"
+import { apiRequest } from "../services/apiClient"
 
 const ICON_MAP: Record<string, React.ElementType> = {
   "storex-erp": ShoppingBag,
@@ -37,6 +38,9 @@ export default function ProductDirectoryPage() {
   const [selectedScale, setSelectedScale] = useState<string>("All")
   const [demoProduct, setDemoProduct] = useState<string | null>(null)
   const [demoSubmitted, setDemoSubmitted] = useState(false)
+  const [demoSubmitting, setDemoSubmitting] = useState(false)
+  const [demoConsent, setDemoConsent] = useState(false)
+  const [demoError, setDemoError] = useState("")
   const [demoForm, setDemoForm] = useState({
     name: "",
     email: "",
@@ -70,14 +74,24 @@ export default function ProductDirectoryPage() {
     return matchesSearch && matchesIndustry && matchesScale
   })
 
-  const handleDemoSubmit = (e: React.FormEvent) => {
+  const handleDemoSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setDemoSubmitted(true)
-    setTimeout(() => {
+    if (!demoConsent) { setDemoError("Please agree to the privacy policy."); return }
+    setDemoSubmitting(true); setDemoError("")
+    try {
+      await apiRequest("/api/public/leads", { method: "POST", body: JSON.stringify({
+        formId: "form_directory_demo", name: demoForm.name, email: demoForm.email,
+        phone: demoForm.phone, company: demoForm.org, product: demoProduct,
+        sourcePath: window.location.pathname, consent: true,
+      }) })
+      setDemoSubmitted(true); setDemoConsent(false)
+      setTimeout(() => {
       setDemoSubmitted(false)
       setDemoProduct(null)
       setDemoForm({ name: "", email: "", phone: "", org: "" })
-    }, 2500)
+      }, 2500)
+    } catch (error) { setDemoError(error instanceof Error ? error.message : "Could not submit your request.") }
+    finally { setDemoSubmitting(false) }
   }
 
   return (
@@ -431,6 +445,7 @@ export default function ProductDirectoryPage() {
               </div>
             ) : (
               <form onSubmit={handleDemoSubmit} className="space-y-4">
+                {demoError && <p role="alert" className="text-xs text-rose-300">{demoError}</p>}
                 <div>
                   <label className="block text-xs font-semibold text-neutral-300 mb-1">
                     Your Full Name *
@@ -494,8 +509,10 @@ export default function ProductDirectoryPage() {
                   />
                 </div>
 
+                <label className="flex items-start gap-2 text-xs text-neutral-300"><input type="checkbox" checked={demoConsent} onChange={(e) => setDemoConsent(e.target.checked)} className="mt-0.5" /><span>I agree to the <Link to="/privacy" className="underline">Privacy Policy</Link>.</span></label>
                 <button
                   type="submit"
+                  disabled={demoSubmitting}
                   className="w-full py-3.5 bg-primary hover:bg-primary/90 text-white rounded-xl font-bold text-xs transition-all shadow-md cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <Calendar className="w-4 h-4 text-secondary" /> Confirm Demo

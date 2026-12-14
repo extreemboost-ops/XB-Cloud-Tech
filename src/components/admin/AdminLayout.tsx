@@ -25,14 +25,13 @@ import {
 } from "lucide-react"
 
 export const AdminLayout: React.FC = () => {
-  const { user, role, logout, quickLoginAsRole } = useAdminAuth()
+  const { user, role, logout } = useAdminAuth()
   const navigate = useNavigate()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
 
   const handleLogout = () => {
-    logout()
-    navigate("/admin/login", { replace: true })
+    void logout().finally(() => navigate("/admin/login", { replace: true }))
   }
 
   const navGroups = [
@@ -235,41 +234,6 @@ export const AdminLayout: React.FC = () => {
                       <p className="text-slate-600 text-[11px] truncate">
                         {user?.email}
                       </p>
-                    </div>
-
-                    <div className="py-1">
-                      <p className="px-3 py-1 text-[10px] font-bold text-slate-600 uppercase tracking-wider">
-                        Switch Active Role (Demo)
-                      </p>
-                      <div className="space-y-0.5">
-                        {([
-                          "super_admin",
-                          "admin",
-                          "editor",
-                          "marketing",
-                          "viewer",
-                        ] as const).map((r) => (
-                          <button
-                            key={r}
-                            onClick={() => {
-                              quickLoginAsRole(r)
-                              setUserMenuOpen(false)
-                            }}
-                            className={`w-full text-left px-3 py-1.5 rounded-lg font-medium flex items-center justify-between ${
-                              role === r
-                                ? "bg-blue-50 text-blue-700 font-bold"
-                                : "text-slate-600 hover:bg-slate-50"
-                            }`}
-                          >
-                            <span className="capitalize">
-                              {r.replace("_", " ")}
-                            </span>
-                            {role === r && (
-                              <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
-                            )}
-                          </button>
-                        ))}
-                      </div>
                     </div>
 
                     <div className="border-t border-slate-100 mt-1 pt-1">

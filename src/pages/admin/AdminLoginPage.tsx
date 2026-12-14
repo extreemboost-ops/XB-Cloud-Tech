@@ -1,23 +1,21 @@
 import React, { useState } from "react"
 import { useNavigate, useLocation, Link } from "react-router-dom"
 import { useAdminAuth } from "../../context/AdminAuthContext"
-import { UserRole } from "../../types/adminCms"
 import {
   Shield,
   Lock,
   Mail,
   ArrowRight,
-  CheckCircle2,
   AlertCircle,
 } from "lucide-react"
 
 export const AdminLoginPage: React.FC = () => {
-  const { login, quickLoginAsRole, isAuthenticated } = useAdminAuth()
+  const { login, isAuthenticated } = useAdminAuth()
   const navigate = useNavigate()
   const location = useLocation()
 
-  const [email, setEmail] = useState("superadmin@xbcloudtech.com")
-  const [password, setPassword] = useState("••••••••••••")
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
 
@@ -54,11 +52,6 @@ export const AdminLoginPage: React.FC = () => {
     } finally {
       setLoading(false)
     }
-  }
-
-  const handleQuickRole = (role: UserRole) => {
-    quickLoginAsRole(role)
-    navigate(destination, { replace: true })
   }
 
   return (
@@ -108,7 +101,7 @@ export const AdminLoginPage: React.FC = () => {
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
-                Master Security Key
+                Password
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -117,6 +110,7 @@ export const AdminLoginPage: React.FC = () => {
                 <input
                   type="password"
                   required
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
@@ -136,47 +130,6 @@ export const AdminLoginPage: React.FC = () => {
               </button>
             </div>
           </form>
-
-          {/* Quick Role Selectors for testing RBAC */}
-          <div className="mt-8 pt-6 border-t border-slate-100">
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3 text-center">
-              Quick Role Test Logins (Demo Sandbox)
-            </p>
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              <button
-                type="button"
-                onClick={() => handleQuickRole("super_admin")}
-                className="p-2 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200 rounded-lg text-left transition-colors font-medium flex items-center justify-between"
-              >
-                <span>Super Admin</span>
-                <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickRole("admin")}
-                className="p-2 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200 rounded-lg text-left transition-colors font-medium flex items-center justify-between"
-              >
-                <span>Site Admin</span>
-                <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickRole("editor")}
-                className="p-2 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200 rounded-lg text-left transition-colors font-medium flex items-center justify-between"
-              >
-                <span>Content Editor</span>
-                <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickRole("marketing")}
-                className="p-2 bg-slate-50 hover:bg-blue-50 hover:text-blue-700 border border-slate-200 rounded-lg text-left transition-colors font-medium flex items-center justify-between"
-              >
-                <span>Marketing</span>
-                <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
-              </button>
-            </div>
-          </div>
 
           <div className="mt-6 text-center">
             <Link
