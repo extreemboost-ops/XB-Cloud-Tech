@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react"
 import { adminCmsStore } from "../../services/adminCmsStore"
 import { useAdminAuth } from "../../context/AdminAuthContext"
 import { CMSLandingPage } from "../../types/adminCms"
+import { apiRequest } from "../../services/apiClient"
+import { loadAdminContent } from "../../services/adminContentApi"
 import {
   Compass,
   ExternalLink,
@@ -27,6 +29,24 @@ export const AdminLandingPagesPage: React.FC = () => {
     })
   }, [])
 
+  useEffect(() => {
+    if (!user) return
+    let active = true
+    loadAdminContent("campaigns").then((records) => {
+      if (!active || !records.length) return
+      adminCmsStore.replaceLandingPages(records.map((record) => ({
+        ...(record.draft_content.content || {}),
+        id: record.id,
+        slug: record.slug,
+        title: record.title,
+        status: record.status,
+        updatedAt: record.updated_at,
+        updatedBy: user.name,
+      } as CMSLandingPage)))
+    }).catch((error) => console.error("Could not load campaign content from API:", error))
+    return () => { active = false }
+  }, [user?.id])
+
   const activeLp =
     landingPages.find((lp) => lp.slug === selectedSlug) || landingPages[0]
 
@@ -35,8 +55,18 @@ export const AdminLandingPagesPage: React.FC = () => {
     adminCmsStore.updateLandingPage(activeLp.slug, updates, user)
   }
 
-  const handleSavePublish = () => {
+  const handleSavePublish = async () => {
     if (!user || !activeLp) return
+    try {
+      await apiRequest(`/api/admin/content/campaigns/${encodeURIComponent(activeLp.slug)}`, {
+        method: "PUT",
+        body: JSON.stringify({ title: activeLp.title, route: `/lp/${activeLp.slug}`, content: activeLp }),
+      })
+      await apiRequest(`/api/admin/content/campaigns/${encodeURIComponent(activeLp.slug)}/publish`, { method: "POST" })
+    } catch (error) {
+      setFeedback(error instanceof Error ? error.message : "Campaign publish failed.")
+      return
+    }
     adminCmsStore.updateLandingPage(
       activeLp.slug,
       { status: "published" },
@@ -50,7 +80,7 @@ export const AdminLandingPagesPage: React.FC = () => {
       user.name,
       activeLp,
     )
-    setFeedback(`Published updates for ${activeLp.title}!`)
+    setFeedback(`Published ${activeLp.title} to the content database.`)
     setTimeout(() => setFeedback(null), 3000)
   }
 

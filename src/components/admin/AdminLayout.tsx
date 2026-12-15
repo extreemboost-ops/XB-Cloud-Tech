@@ -25,13 +25,17 @@ import {
 } from "lucide-react"
 
 export const AdminLayout: React.FC = () => {
-  const { user, role, logout } = useAdminAuth()
+  const { user, role, logout, logoutAll, checkPermission } = useAdminAuth()
   const navigate = useNavigate()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
 
   const handleLogout = () => {
     void logout().finally(() => navigate("/admin/login", { replace: true }))
+  }
+
+  const handleLogoutAll = () => {
+    void logoutAll().finally(() => navigate("/admin/login", { replace: true }))
   }
 
   const navGroups = [
@@ -80,6 +84,11 @@ export const AdminLayout: React.FC = () => {
         {
           label: "Audit Activity Log",
           path: "/admin/activity",
+          icon: ShieldCheck,
+        },
+        {
+          label: "Account Security",
+          path: "/admin/security",
           icon: ShieldCheck,
         },
         {
@@ -133,12 +142,27 @@ export const AdminLayout: React.FC = () => {
 
         {/* Navigation List */}
         <div className="flex-1 overflow-y-auto px-4 py-5 space-y-6">
-          {navGroups.map((grp) => (
+          {navGroups.map((grp) => {
+            const visibleItems = grp.items.filter((item) => {
+              const permissionByPath: Record<string, Parameters<typeof checkPermission>[0]> = {
+                "/admin/pages": "managePages", "/admin/products": "manageProducts",
+                "/admin/landing-pages": "manageLandingPages", "/admin/design-system": "manageDesignTokens",
+                "/admin/navigation": "manageNavigation", "/admin/footer": "manageNavigation",
+                "/admin/media": "manageMedia", "/admin/blog": "manageBlog",
+                "/admin/seo": "manageSEO", "/admin/forms": "viewSubmissions",
+                "/admin/users": "manageUsers", "/admin/activity": "manageUsers",
+                "/admin/versions": "publishContent", "/admin/settings": "manageSettings",
+              }
+              const required = permissionByPath[item.path]
+              return !required || checkPermission(required)
+            })
+            if (!visibleItems.length) return null
+            return (
             <div key={grp.group} className="space-y-1">
               <p className="px-3 text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-2">
                 {grp.group}
               </p>
-              {grp.items.map((item) => {
+              {visibleItems.map((item) => {
                 const Icon = item.icon
                 return (
                   <NavLink
@@ -159,7 +183,7 @@ export const AdminLayout: React.FC = () => {
                 )
               })}
             </div>
-          ))}
+          )})}
         </div>
 
         {/* View Live Website Footer Action */}
@@ -235,6 +259,13 @@ export const AdminLayout: React.FC = () => {
                         {user?.email}
                       </p>
                     </div>
+
+                    <button
+                      onClick={handleLogoutAll}
+                      className="w-full text-left px-3 py-2 rounded-lg font-semibold text-slate-700 hover:bg-slate-50"
+                    >
+                      Sign out all sessions
+                    </button>
 
                     <div className="border-t border-slate-100 mt-1 pt-1">
                       <button

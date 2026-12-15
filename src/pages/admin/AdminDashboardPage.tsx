@@ -19,7 +19,7 @@ import {
 } from "lucide-react"
 
 export const AdminDashboardPage: React.FC = () => {
-  const { user } = useAdminAuth()
+  const { user, checkPermission } = useAdminAuth()
   const [state, setState] = useState<CMSMasterState>(adminCmsStore.getState())
 
   useEffect(() => {
@@ -76,20 +76,20 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <Link
+            {checkPermission("managePages") && <Link
               to="/admin/pages"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-lg shadow-blue-600/30 transition-all"
             >
               <PlusCircle className="w-4 h-4" />
               Manage Pages
-            </Link>
-            <button
+            </Link>}
+            {checkPermission("manageSettings") && <button
               onClick={handleExportBackup}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/10 backdrop-blur-md transition-all"
             >
               <Download className="w-4 h-4" />
               Export CMS JSON
-            </button>
+            </button>}
           </div>
         </div>
       </div>
@@ -146,7 +146,7 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs hover:border-slate-300 transition-all">
+        {checkPermission("viewSubmissions") && <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs hover:border-slate-300 transition-all">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
               Leads & Inquiries
@@ -163,7 +163,7 @@ export const AdminDashboardPage: React.FC = () => {
               ? `${unreadSubmissions} unread inquiries`
               : "All leads reviewed"}
           </div>
-        </div>
+        </div>}
       </div>
 
       {/* Quick Launchpad & Live Previews */}
@@ -172,7 +172,7 @@ export const AdminDashboardPage: React.FC = () => {
           Quick Action Launchpad
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <Link
+          {checkPermission("manageProducts") && <Link
             to="/admin/products"
             className="group p-5 bg-white rounded-2xl border border-slate-200 hover:border-blue-500 hover:shadow-md transition-all flex items-start justify-between"
           >
@@ -188,9 +188,9 @@ export const AdminDashboardPage: React.FC = () => {
               </p>
             </div>
             <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 transition-colors" />
-          </Link>
+          </Link>}
 
-          <Link
+          {checkPermission("manageLandingPages") && <Link
             to="/admin/landing-pages"
             className="group p-5 bg-white rounded-2xl border border-slate-200 hover:border-blue-500 hover:shadow-md transition-all flex items-start justify-between"
           >
@@ -206,9 +206,9 @@ export const AdminDashboardPage: React.FC = () => {
               </p>
             </div>
             <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-cyan-600 transition-colors" />
-          </Link>
+          </Link>}
 
-          <Link
+          {checkPermission("manageDesignTokens") && <Link
             to="/admin/design-system"
             className="group p-5 bg-white rounded-2xl border border-slate-200 hover:border-blue-500 hover:shadow-md transition-all flex items-start justify-between"
           >
@@ -224,9 +224,9 @@ export const AdminDashboardPage: React.FC = () => {
               </p>
             </div>
             <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-purple-600 transition-colors" />
-          </Link>
+          </Link>}
 
-          <Link
+          {checkPermission("manageMedia") && <Link
             to="/admin/media"
             className="group p-5 bg-white rounded-2xl border border-slate-200 hover:border-blue-500 hover:shadow-md transition-all flex items-start justify-between"
           >
@@ -242,9 +242,9 @@ export const AdminDashboardPage: React.FC = () => {
               </p>
             </div>
             <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-600 transition-colors" />
-          </Link>
+          </Link>}
 
-          <Link
+          {checkPermission("viewSubmissions") && <Link
             to="/admin/forms"
             className="group p-5 bg-white rounded-2xl border border-slate-200 hover:border-blue-500 hover:shadow-md transition-all flex items-start justify-between"
           >
@@ -260,9 +260,9 @@ export const AdminDashboardPage: React.FC = () => {
               </p>
             </div>
             <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition-colors" />
-          </Link>
+          </Link>}
 
-          <Link
+          {checkPermission("publishContent") && <Link
             to="/admin/versions"
             className="group p-5 bg-white rounded-2xl border border-slate-200 hover:border-blue-500 hover:shadow-md transition-all flex items-start justify-between"
           >
@@ -278,14 +278,14 @@ export const AdminDashboardPage: React.FC = () => {
               </p>
             </div>
             <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-slate-900 transition-colors" />
-          </Link>
+          </Link>}
         </div>
       </div>
 
       {/* Grid: Recent Activity & Recent Form Submissions */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Recent Audit Activity */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs">
+        {checkPermission("manageUsers") && <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-5 h-5 text-blue-600" />
@@ -333,10 +333,10 @@ export const AdminDashboardPage: React.FC = () => {
               </div>
             ))}
           </div>
-        </div>
+        </div>}
 
         {/* Recent Form Inquiries */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs">
+        {checkPermission("viewSubmissions") && <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <Inbox className="w-5 h-5 text-amber-600" />
@@ -383,7 +383,7 @@ export const AdminDashboardPage: React.FC = () => {
               </div>
             ))}
           </div>
-        </div>
+        </div>}
       </div>
     </div>
   )

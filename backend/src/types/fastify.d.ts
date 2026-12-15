@@ -10,6 +10,7 @@ declare module "fastify" {
       status: "active" | "suspended"
       createdAt: string
       lastLogin: string | null
+      expiresAt: string
       csrfToken: string
     }
     sessionTokenHash?: string

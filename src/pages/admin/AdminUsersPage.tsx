@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from "react"
-import { adminCmsStore } from "../../services/adminCmsStore"
+import { apiRequest } from "../../services/apiClient"
 import { useAdminAuth } from "../../context/AdminAuthContext"
 import { AdminUser, UserRole, ROLE_PERMISSIONS } from "../../types/adminCms"
 import { Shield, Plus, Trash2, CheckCircle2 } from "lucide-react"
 
 export const AdminUsersPage: React.FC = () => {
   const { user: currentUser } = useAdminAuth()
-  const [users, setUsers] = useState<AdminUser[]>(adminCmsStore.getUsers())
+  const [users, setUsers] = useState<AdminUser[]>([])
+  const [pendingInvitations, setPendingInvitations] = useState<Array<{id: string; name: string; email: string; role: UserRole; expires_at: string}>>([])
   const [showAddModal, setShowAddModal] = useState(false)
   const [feedback, setFeedback] = useState<string | null>(null)
 
@@ -14,46 +15,52 @@ export const AdminUsersPage: React.FC = () => {
   const [newName, setNewName] = useState("")
   const [newEmail, setNewEmail] = useState("")
   const [newRole, setNewRole] = useState<UserRole>("editor")
+  const [error, setError] = useState<string | null>(null)
+  const [saving, setSaving] = useState(false)
 
   useEffect(() => {
-    return adminCmsStore.subscribe(() => {
-      setUsers(adminCmsStore.getUsers())
-    })
+    let active = true
+    apiRequest<{items: Array<Record<string, any>>; pendingInvitations: Array<{id: string; name: string; email: string; role: UserRole; expires_at: string}>}>("/api/admin/users")
+      .then(({items, pendingInvitations}) => {
+        if (!active) return
+        setPendingInvitations(pendingInvitations)
+        setUsers(items.map((item): AdminUser => ({
+          id: item.id, name: item.name, email: item.email, role: item.role,
+          status: item.status, createdAt: item.created_at,
+          lastLogin: item.last_login_at || undefined,
+        })))
+      })
+      .catch((reason) => active && setError(reason instanceof Error ? reason.message : "Could not load administrators."))
+    return () => { active = false }
   }, [])
 
-  const handleRoleChange = (id: string, role: UserRole) => {
-    if (!currentUser) return
-    adminCmsStore.updateUser(id, { role }, currentUser)
-    setFeedback(`Updated user role to ${role}`)
-    setTimeout(() => setFeedback(null), 2500)
+  const updateUser = async (id: string, data: {role?: UserRole; status?: "active" | "suspended"}) => {
+    setError(null)
+    try {
+      const result = await apiRequest<{user: Record<string, any>}>(`/api/admin/users/${id}`, {method: "PATCH", body: JSON.stringify(data)})
+      setUsers((current) => current.map((user) => user.id === id ? {...user, role: result.user.role, status: result.user.status} : user))
+      setFeedback(data.role ? `Updated user role to ${data.role}` : `Updated user status to ${data.status}`)
+      setTimeout(() => setFeedback(null), 2500)
+    } catch (reason) { setError(reason instanceof Error ? reason.message : "Could not update administrator.") }
   }
+
+  const handleRoleChange = (id: string, role: UserRole) => void updateUser(id, {role})
 
   const handleStatusChange = (id: string, status: "active" | "suspended") => {
-    if (!currentUser) return
-    adminCmsStore.updateUser(id, { status }, currentUser)
-    setFeedback(`Updated user status to ${status}`)
-    setTimeout(() => setFeedback(null), 2500)
+    void updateUser(id, {status})
   }
 
-  const handleAddUser = (e: React.FormEvent) => {
+  const handleAddUser = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!currentUser || !newName.trim() || !newEmail.trim()) return
-
-    adminCmsStore.addUser(
-      {
-        name: newName.trim(),
-        email: newEmail.trim(),
-        role: newRole,
-        status: "active",
-      },
-      currentUser,
-    )
-
-    setShowAddModal(false)
-    setNewName("")
-    setNewEmail("")
-    setFeedback("User account created successfully")
-    setTimeout(() => setFeedback(null), 3000)
+    if (!newName.trim() || !newEmail.trim()) return
+    setSaving(true); setError(null)
+    try {
+      await apiRequest("/api/admin/users/invitations", {method: "POST", body: JSON.stringify({name: newName.trim(), email: newEmail.trim(), role: newRole})})
+      setShowAddModal(false); setNewName(""); setNewEmail("")
+      setFeedback("Invitation sent. The account will appear after it is accepted.")
+      setTimeout(() => setFeedback(null), 4000)
+    } catch (reason) { setError(reason instanceof Error ? reason.message : "Could not send invitation.") }
+    finally { setSaving(false) }
   }
 
   const handleDelete = (id: string, name: string) => {
@@ -63,10 +70,20 @@ export const AdminUsersPage: React.FC = () => {
       return
     }
     if (confirm(`Remove administrator "${name}"?`)) {
-      adminCmsStore.deleteUser(id, currentUser)
-      setFeedback(`Removed ${name}`)
-      setTimeout(() => setFeedback(null), 2500)
+      void apiRequest(`/api/admin/users/${id}`, {method: "DELETE"}).then(() => {
+        setUsers((current) => current.filter((user) => user.id !== id))
+        setFeedback(`Removed ${name}`)
+        setTimeout(() => setFeedback(null), 2500)
+      }).catch((reason) => setError(reason instanceof Error ? reason.message : "Could not remove administrator."))
     }
+  }
+
+  const handleCancelInvitation = async (id: string, email: string) => {
+    try {
+      await apiRequest(`/api/admin/users/invitations/${id}`, {method: "DELETE"})
+      setPendingInvitations((current) => current.filter((invite) => invite.id !== id))
+      setFeedback(`Cancelled invitation for ${email}`)
+    } catch (reason) { setError(reason instanceof Error ? reason.message : "Could not cancel invitation.") }
   }
 
   return (
@@ -98,6 +115,7 @@ export const AdminUsersPage: React.FC = () => {
           </button>
         </div>
       </div>
+      {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
 
       {/* Users Table */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
@@ -189,6 +207,16 @@ export const AdminUsersPage: React.FC = () => {
           </tbody>
         </table>
       </div>
+
+      {pendingInvitations.length > 0 && <section className="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-100"><h2 className="font-bold text-slate-900">Pending Invitations</h2><p className="mt-1 text-xs text-slate-500">Invitations expire after 48 hours.</p></div>
+        <div className="divide-y divide-slate-100">
+          {pendingInvitations.map((invite) => <div key={invite.id} className="flex items-center justify-between gap-4 px-6 py-3 text-xs">
+            <div><p className="font-semibold text-slate-900">{invite.name} <span className="font-normal text-slate-500">({invite.email})</span></p><p className="mt-1 capitalize text-slate-500">{invite.role.replace("_", " ")} - expires {new Date(invite.expires_at).toLocaleString()}</p></div>
+            <button onClick={() => void handleCancelInvitation(invite.id, invite.email)} className="rounded-lg p-2 text-rose-600 hover:bg-rose-50" aria-label={`Cancel invitation for ${invite.email}`}><Trash2 className="h-4 w-4" /></button>
+          </div>)}
+        </div>
+      </section>}
 
       {/* Role Permission Matrix Card */}
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-4">
@@ -303,9 +331,10 @@ export const AdminUsersPage: React.FC = () => {
                 </button>
                 <button
                   type="submit"
+                  disabled={saving}
                   className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-semibold shadow-md shadow-blue-500/20"
                 >
-                  Create User
+                  {saving ? "Sending invitation..." : "Send Invitation"}
                 </button>
               </div>
             </form>

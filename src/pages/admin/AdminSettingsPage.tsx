@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react"
 import { adminCmsStore } from "../../services/adminCmsStore"
 import { useAdminAuth } from "../../context/AdminAuthContext"
 import { WebsiteSettings } from "../../types/adminCms"
+import AdminMfaSettings from "../../components/admin/AdminMfaSettings"
 import {
   Settings,
   Save,
@@ -89,6 +90,8 @@ export const AdminSettingsPage: React.FC = () => {
           </button>
         </div>
       </div>
+
+      <AdminMfaSettings />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left Column: Organization & Contact Info */}

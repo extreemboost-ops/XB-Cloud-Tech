@@ -1,8 +1,9 @@
 /* eslint-disable */
 
-import React, { useState } from "react"
+import React, { useEffect, useState } from "react"
 
-import { useNavigate } from "react-router-dom"
+import { useNavigate, useParams } from "react-router-dom"
+import { apiRequest } from "../services/apiClient"
 
 import {
   Cloud,
@@ -103,7 +104,7 @@ const BlogPage = () => {
     "Tutorials",
   ]
 
-  const posts = [
+  const [posts, setPosts] = useState<{ id: number | string; slug?: string; title: string; excerpt: string; category: string; author: string; date: string; readTime: string; img: string }[]>([
     {
       id: 1,
 
@@ -179,7 +180,33 @@ const BlogPage = () => {
 
       img: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=800&auto=format&fit=crop",
     },
-  ]
+  ])
+
+  useEffect(() => {
+    let active = true
+    apiRequest<{ items: { slug: string; title: string; published_at: string | null; published_content: { content?: Record<string, unknown>; title?: string } }[] }>("/api/public/content/blog")
+      .then(({ items }) => {
+        if (!active || !items.length) return
+        setPosts(items.map((item) => {
+          const content = item.published_content?.content || {}
+          const author = content.author as { name?: string } | undefined
+          const readTime = content.readTimeMinutes
+          return {
+            id: item.slug,
+            slug: item.slug,
+            title: item.title,
+            excerpt: typeof item.published_content?.content?.excerpt === "string" ? item.published_content.content.excerpt : "",
+            category: typeof content.category === "string" ? content.category : "General",
+            author: author?.name || "XB Cloud Tech",
+            date: item.published_at ? new Date(item.published_at).toLocaleDateString() : "",
+            readTime: typeof readTime === "number" ? `${readTime} min read` : "",
+            img: typeof content.featuredImage === "string" ? content.featuredImage : "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop",
+          }
+        }))
+      })
+      .catch(() => { /* Keep the built-in article list while the API is unavailable. */ })
+    return () => { active = false }
+  }, [])
 
   const popularPosts = [
     { title: "The hidden costs of cloud egress fees", date: "Aug 14, 2026" },
@@ -248,7 +275,7 @@ const BlogPage = () => {
           {activeFilter === "All" && (
             <div
               className="bg-white rounded-2xl border border-neutral-200 overflow-hidden shadow-sm hover:shadow-lg transition-all group cursor-pointer"
-              onClick={() => setPage("blog/detail")}
+              onClick={() => setPage(`blog/${posts[0]?.slug || "detail"}`)}
             >
               <div className="aspect-[2/1] overflow-hidden relative">
                 <img
@@ -306,7 +333,7 @@ const BlogPage = () => {
               <div
                 key={post.id}
                 className="bg-white rounded-2xl border border-neutral-200 overflow-hidden shadow-sm hover:shadow-lg transition-all group flex flex-col cursor-pointer"
-                onClick={() => setPage("blog/detail")}
+                onClick={() => setPage(`blog/${post.slug || "detail"}`)}
               >
                 <div className="aspect-[16/9] overflow-hidden relative">
                   <img
@@ -427,8 +454,31 @@ const BlogPage = () => {
 
 export const BlogPostDetailPage = () => {
   const navigate = useNavigate()
+  const { slug } = useParams<{ slug: string }>()
+  const [publishedArticle, setPublishedArticle] = useState<Record<string, unknown> | null>(null)
+  const [articleLoaded, setArticleLoaded] = useState(false)
 
   const setPage = (p: string) => navigate(p === "home" ? "/" : "/" + p)
+
+  useEffect(() => {
+    if (!slug || slug === "detail") return
+    let active = true
+    setArticleLoaded(false)
+    apiRequest<{ item: { published_content?: { content?: Record<string, unknown> } } }>(`/api/public/content/blog/${encodeURIComponent(slug)}`)
+      .then(({ item }) => { if (active) setPublishedArticle(item.published_content?.content || null) })
+      .catch(() => { if (active) setPublishedArticle(null) })
+      .finally(() => { if (active) setArticleLoaded(true) })
+    return () => { active = false }
+  }, [slug])
+
+  if (slug && slug !== "detail") {
+    if (!articleLoaded) return <div className="min-h-[50vh]" aria-label="Loading article" />
+    if (!publishedArticle) return <main className="container-custom py-24 text-center"><h1 className="text-3xl font-bold">Article not found</h1><button className="mt-6 text-primary" onClick={() => setPage("blog")}>Back to resources</button></main>
+    const author = publishedArticle.author as { name?: string; role?: string } | undefined
+    const paragraphs = typeof publishedArticle.content === "string" ? publishedArticle.content.split(/\n+/).filter(Boolean) : []
+    const image = typeof publishedArticle.featuredImage === "string" && (publishedArticle.featuredImage.startsWith("https://") || publishedArticle.featuredImage.startsWith("/")) ? publishedArticle.featuredImage : ""
+    return <article className="bg-light-base min-h-screen pb-20 text-neutral-900"><header className="bg-white border-b border-neutral-200 px-6 py-20 text-center"><button className="mb-8 text-sm font-semibold text-primary" onClick={() => setPage("blog")}>← All resources</button><p className="mb-4 text-sm font-bold uppercase tracking-wider text-primary">{String(publishedArticle.category || "Insights")}</p><h1 className="mx-auto max-w-4xl text-4xl font-black leading-tight md:text-6xl">{String(publishedArticle.title || "")}</h1><p className="mt-6 text-sm text-neutral-500">{author?.name || "XB Cloud Tech"}{author?.role ? ` · ${author.role}` : ""}</p></header>{image && <img src={image} alt={String(publishedArticle.title || "Article image")} className="mx-auto mt-10 max-h-[520px] w-full max-w-5xl rounded-2xl object-cover px-4" />}<div className="container-custom max-w-3xl space-y-6 py-12 text-lg leading-8 text-neutral-700">{paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div></article>
+  }
 
   return (
     <div className="bg-light-base flex flex-col font-sans text-neutral-900 selection:bg-primary/20">

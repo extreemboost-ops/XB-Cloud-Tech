@@ -3,6 +3,7 @@ import { PRODUCTS_DATA, ProductData } from "../data/products"
 import { adminCmsStore } from "../services/adminCmsStore"
 import { CMSProduct, CMSProductScreenshot } from "../types/adminCms"
 import { ScreenshotSlot } from "../components/ProductScreenshotFrame"
+import { apiRequest } from "../services/apiClient"
 
 export interface ResolvedProductContent {
   product: ProductData
@@ -20,11 +21,20 @@ export function useProductContent(slug: string): ResolvedProductContent {
   )
 
   useEffect(() => {
+    let active = true
     const update = () => {
       setCmsProduct(adminCmsStore.getProductBySlug(slug))
     }
     const unsubscribe = adminCmsStore.subscribe(update)
-    return unsubscribe
+    apiRequest<{ item: { slug: string; title: string; published_content: { content?: CMSProduct } } }>(
+      `/api/public/content/products/${encodeURIComponent(slug)}`,
+    ).then(({ item }) => {
+      if (!active || !item.published_content?.content) return
+      setCmsProduct({ ...item.published_content.content, id: item.slug, slug: item.slug, name: item.title, status: "published" })
+    }).catch(() => {
+      // Static product data remains available when the API has no published override.
+    })
+    return () => { active = false; unsubscribe() }
   }, [slug])
 
   const staticProduct = PRODUCTS_DATA[slug] || PRODUCTS_DATA["storex-erp"]

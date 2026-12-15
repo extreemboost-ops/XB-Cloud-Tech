@@ -4,6 +4,7 @@ import { useDesignTokens } from "./hooks/useDesignTokens"
 import Layout from "./components/Layout"
 import SEOHead from "./components/SEOHead"
 import XBPageLoader from "./components/ui/XBPageLoader"
+import PublishedCMSPage from "./components/PublishedCMSPage"
 
 // Eager core marketing pages for zero-latency initial paint
 import HomePage from "./pages/HomePage"
@@ -66,6 +67,7 @@ import AdminProtectedRoute from "./components/admin/AdminProtectedRoute"
 import AdminLayout from "./components/admin/AdminLayout"
 
 const AdminLoginPage = lazy(() => import("./pages/admin/AdminLoginPage"))
+const AdminPasswordActionPage = lazy(() => import("./pages/admin/AdminPasswordActionPage"))
 const AdminDashboardPage = lazy(
   () => import("./pages/admin/AdminDashboardPage"),
 )
@@ -92,6 +94,7 @@ const AdminUsersPage = lazy(() => import("./pages/admin/AdminUsersPage"))
 const AdminActivityPage = lazy(() => import("./pages/admin/AdminActivityPage"))
 const AdminVersionsPage = lazy(() => import("./pages/admin/AdminVersionsPage"))
 const AdminSettingsPage = lazy(() => import("./pages/admin/AdminSettingsPage"))
+const AdminSecurityPage = lazy(() => import("./pages/admin/AdminSecurityPage"))
 
 function NotFound() {
   return (
@@ -161,6 +164,7 @@ export default function App() {
 
           {/* Dedicated Admin Login */}
           <Route path="/admin/login" element={<AdminLoginPage />} />
+          <Route path="/admin/password-action" element={<AdminPasswordActionPage />} />
 
           {/* Master Admin Panel & Visual CMS Suite (Protected) */}
           <Route
@@ -172,27 +176,28 @@ export default function App() {
             }
           >
             <Route index element={<Navigate to="/admin/dashboard" replace />} />
-            <Route path="dashboard" element={<AdminDashboardPage />} />
-            <Route path="pages" element={<AdminPagesPage />} />
-            <Route path="builder/:pageId" element={<VisualPageBuilderPage />} />
-            <Route path="products" element={<AdminProductsPage />} />
-            <Route path="landing-pages" element={<AdminLandingPagesPage />} />
-            <Route path="design-system" element={<DesignSystemEditorPage />} />
-            <Route path="navigation" element={<AdminNavigationPage />} />
-            <Route path="footer" element={<AdminFooterPage />} />
-            <Route path="media" element={<AdminMediaPage />} />
-            <Route path="blog" element={<AdminBlogPage />} />
-            <Route path="seo" element={<AdminSeoPage />} />
-            <Route path="forms" element={<AdminFormsPage />} />
-            <Route path="users" element={<AdminUsersPage />} />
-            <Route path="activity" element={<AdminActivityPage />} />
-            <Route path="versions" element={<AdminVersionsPage />} />
-            <Route path="settings" element={<AdminSettingsPage />} />
+            <Route path="dashboard" element={<AdminProtectedRoute><AdminDashboardPage /></AdminProtectedRoute>} />
+            <Route path="pages" element={<AdminProtectedRoute requiredPermission="managePages"><AdminPagesPage /></AdminProtectedRoute>} />
+            <Route path="builder/:pageId" element={<AdminProtectedRoute requiredPermission="managePages"><VisualPageBuilderPage /></AdminProtectedRoute>} />
+            <Route path="products" element={<AdminProtectedRoute requiredPermission="manageProducts"><AdminProductsPage /></AdminProtectedRoute>} />
+            <Route path="landing-pages" element={<AdminProtectedRoute requiredPermission="manageLandingPages"><AdminLandingPagesPage /></AdminProtectedRoute>} />
+            <Route path="design-system" element={<AdminProtectedRoute requiredPermission="manageDesignTokens"><DesignSystemEditorPage /></AdminProtectedRoute>} />
+            <Route path="navigation" element={<AdminProtectedRoute requiredPermission="manageNavigation"><AdminNavigationPage /></AdminProtectedRoute>} />
+            <Route path="footer" element={<AdminProtectedRoute requiredPermission="manageNavigation"><AdminFooterPage /></AdminProtectedRoute>} />
+            <Route path="media" element={<AdminProtectedRoute requiredPermission="manageMedia"><AdminMediaPage /></AdminProtectedRoute>} />
+            <Route path="blog" element={<AdminProtectedRoute requiredPermission="manageBlog"><AdminBlogPage /></AdminProtectedRoute>} />
+            <Route path="seo" element={<AdminProtectedRoute requiredPermission="manageSEO"><AdminSeoPage /></AdminProtectedRoute>} />
+            <Route path="forms" element={<AdminProtectedRoute requiredPermission="viewSubmissions"><AdminFormsPage /></AdminProtectedRoute>} />
+            <Route path="users" element={<AdminProtectedRoute requiredPermission="manageUsers"><AdminUsersPage /></AdminProtectedRoute>} />
+            <Route path="activity" element={<AdminProtectedRoute requiredPermission="manageUsers"><AdminActivityPage /></AdminProtectedRoute>} />
+            <Route path="versions" element={<AdminProtectedRoute requiredPermission="publishContent"><AdminVersionsPage /></AdminProtectedRoute>} />
+            <Route path="settings" element={<AdminProtectedRoute requiredPermission="manageSettings"><AdminSettingsPage /></AdminProtectedRoute>} />
+            <Route path="security" element={<AdminProtectedRoute><AdminSecurityPage /></AdminProtectedRoute>} />
           </Route>
 
           {/* XB Cloud Tech public site with Global Header & Footer */}
           <Route path="/" element={<Layout />}>
-            <Route index element={<HomePage />} />
+            <Route index element={<PublishedCMSPage fallback={<HomePage />} />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="pricing" element={<PricingPage />} />
             <Route path="portfolio" element={<PortfolioPage />} />
@@ -293,6 +298,7 @@ export default function App() {
             <Route path="privacy-policy" element={<PrivacyPage />} />
             <Route path="terms" element={<TermsPage />} />
             <Route path="terms-of-service" element={<TermsPage />} />
+            <Route path="*" element={<PublishedCMSPage />} />
           </Route>
 
           {/* 404 Catch-All */}

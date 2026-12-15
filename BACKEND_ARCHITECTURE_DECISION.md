@@ -1,11 +1,11 @@
 # Backend Architecture Decision
 
-**Status:** Phase 1 code and schema are implemented; hosted services and credential rotation remain pending  
+**Status:** Phases 1–3 implemented in code; Phase 4 is in progress. Hosted verification and credential rotation remain pending
 **Scope:** XB Cloud Tech website CMS, administrator authentication, media signing, and lead capture
 
 ## Current state
 
-The public application is a React/Vite SPA deployed through Vercel. The repository contains no active backend service or database migrations. CMS records and administrator session state currently live in browser storage. Contact/demo form handlers do not persist leads to a shared server database.
+The public application is a React/Vite SPA. The repository includes a Fastify API, PostgreSQL migrations, session-based administrator authentication, lead persistence, and CMS persistence for pages, products, campaigns, and blog content. Other admin settings such as navigation, media catalog, and forms still use the existing browser store. Hosted database and API behavior must be verified before production sign-off.
 
 The current website blueprint explicitly left CRM/backend automation outside its frontend delivery scope and requires the form UI to avoid claiming success until a real endpoint confirms receipt. The separate CMS requirements specify server-side authorization, structured content, draft/publish/version history, activity logs, media management, and secure lead submission.
 
@@ -43,11 +43,13 @@ The backend folder is isolated so Vercel can continue building the existing fron
 ## Rollout order
 
 1. Rotate the exposed Cloudinary secret; it has been removed from the current frontend source.
-2. Provision Render PostgreSQL and API, apply migrations, and create the initial super admin.
+2. Provision Render PostgreSQL and API, set Resend and MFA encryption variables, apply migrations 001–004, and create the initial super admin.
 3. Set Vercel's API base URL and redeploy the frontend.
-4. Validate browser cookie/session behavior on the real production domains.
-5. Move CMS persistence from browser storage to API/database.
-6. Add password reset/MFA, drafts, preview, publishing, version history, and audit review.
-7. Complete monitoring, backup/restore drills, and end-to-end release checks.
+4. Validate browser cookie/session behavior, invitations, password reset, MFA, lead submission, content publishing, and role denials on the real production domains.
+5. Complete CMS preview, audit review, and remaining settings/navigation/media/forms persistence.
+6. Configure monitoring, database backups and retention, then complete a restore drill and end-to-end release checks.
 
 See [PHASE_1_BACKEND_REPORT.md](PHASE_1_BACKEND_REPORT.md) for the Phase 1 implementation boundary and deployment sequence.
+See [PHASE_2_BACKEND_REPORT.md](PHASE_2_BACKEND_REPORT.md) for authentication, permissions, verification, and deployment dependencies.
+See [PHASE_3_BACKEND_REPORT.md](PHASE_3_BACKEND_REPORT.md) for CMS persistence and publishing.
+See [PHASE_4_BACKEND_REPORT.md](PHASE_4_BACKEND_REPORT.md) for MFA and the remaining security operations work.

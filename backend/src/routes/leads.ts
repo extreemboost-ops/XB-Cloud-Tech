@@ -1,6 +1,7 @@
 import type { FastifyInstance } from "fastify"
 import { db } from "../db.js"
-import { adminMutationPreHandlers, rateLimit, requireAdmin, requireRoles } from "../security.js"
+import { adminMutationPreHandlers, rateLimit, requireAdmin } from "../security.js"
+import { requirePermission } from "../permissions.js"
 
 const leadBodySchema = {
   type: "object",
@@ -107,7 +108,7 @@ export async function registerLeadRoutes(app: FastifyInstance) {
 
   app.get<{ Querystring: { page?: string; pageSize?: string; status?: string; search?: string } }>(
     "/api/admin/leads",
-    { preHandler: [requireAdmin, requireRoles("super_admin", "admin", "marketing")] },
+    { preHandler: [requireAdmin, requirePermission("viewSubmissions")] },
     async (request) => {
       const page = Math.max(1, Number(request.query.page || 1))
       const pageSize = Math.min(100, Math.max(1, Number(request.query.pageSize || 25)))
@@ -137,7 +138,7 @@ export async function registerLeadRoutes(app: FastifyInstance) {
 
   app.patch<{ Params: { id: string }; Body: { status: string } }>(
     "/api/admin/leads/:id/status",
-    { schema: { body: statusSchema }, preHandler: [...adminMutationPreHandlers, requireRoles("super_admin", "admin", "marketing")] },
+    { schema: { body: statusSchema }, preHandler: [...adminMutationPreHandlers, requirePermission("viewSubmissions")] },
     async (request, reply) => {
       const client = await db.connect()
       try {

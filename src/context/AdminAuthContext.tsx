@@ -13,6 +13,7 @@ interface AdminAuthContextType {
   permissions: RolePermissions | null
   isAuthenticated: boolean
   isLoading: boolean
+  mfaPending: boolean
   login: (
     email: string,
     password: string,
@@ -20,7 +21,10 @@ interface AdminAuthContextType {
     success: boolean
     error?: string
   }>
+  completeMfa: (code: string) => Promise<{ success: boolean; error?: string }>
+  cancelMfa: () => void
   logout: () => Promise<void>
+  logoutAll: () => Promise<void>
   checkPermission: (permission: keyof RolePermissions) => boolean
 }
 
@@ -31,6 +35,7 @@ const AdminAuthContext = createContext<AdminAuthContextType | undefined>(
 interface AuthResponse {
   user: AdminUser
   csrfToken: string
+  expiresAt: string
 }
 
 export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -38,6 +43,8 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const [user, setUser] = useState<AdminUser | null>(null)
   const [isLoading, setIsLoading] = useState(true)
+  const [sessionExpiresAt, setSessionExpiresAt] = useState<number | null>(null)
+  const [mfaChallengeToken, setMfaChallengeToken] = useState<string | null>(null)
 
   useEffect(() => {
     let active = true
@@ -46,11 +53,13 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({
         if (!active) return
         setApiCsrfToken(session.csrfToken)
         setUser(session.user)
+        setSessionExpiresAt(Date.parse(session.expiresAt))
       })
       .catch(() => {
         if (!active) return
         setApiCsrfToken(null)
         setUser(null)
+        setSessionExpiresAt(null)
       })
       .finally(() => {
         if (active) setIsLoading(false)
@@ -60,17 +69,37 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   }, [])
 
+  useEffect(() => {
+    if (!sessionExpiresAt) return
+    const remaining = sessionExpiresAt - Date.now()
+    if (remaining <= 0) {
+      setApiCsrfToken(null); setUser(null); setSessionExpiresAt(null)
+      return
+    }
+    const timeout = window.setTimeout(() => {
+      setApiCsrfToken(null); setUser(null); setSessionExpiresAt(null)
+    }, remaining)
+    return () => window.clearTimeout(timeout)
+  }, [sessionExpiresAt])
+
   const login = async (email: string, password: string): Promise<{
     success: boolean
+    mfaRequired?: boolean
     error?: string
   }> => {
     try {
-      const session = await apiRequest<AuthResponse>("/api/auth/login", {
+      const session = await apiRequest<AuthResponse | { mfaRequired: true; challengeToken: string }>("/api/auth/login", {
         method: "POST",
         body: JSON.stringify({ email, password }),
       })
+      if (!("csrfToken" in session)) {
+        setMfaChallengeToken(session.challengeToken)
+        return { success: true, mfaRequired: true }
+      }
+      setMfaChallengeToken(null)
       setApiCsrfToken(session.csrfToken)
       setUser(session.user)
+      setSessionExpiresAt(Date.parse(session.expiresAt))
       return { success: true }
     } catch (error) {
       return {
@@ -80,12 +109,42 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   }
 
+  const completeMfa = async (code: string): Promise<{ success: boolean; error?: string }> => {
+    if (!mfaChallengeToken) return { success: false, error: "Sign in again to request a new verification code." }
+    try {
+      const session = await apiRequest<AuthResponse>("/api/auth/mfa/verify", {
+        method: "POST",
+        body: JSON.stringify({ challengeToken: mfaChallengeToken, code }),
+      })
+      setMfaChallengeToken(null)
+      setApiCsrfToken(session.csrfToken)
+      setUser(session.user)
+      setSessionExpiresAt(Date.parse(session.expiresAt))
+      return { success: true }
+    } catch (error) {
+      return { success: false, error: error instanceof Error ? error.message : "MFA verification failed." }
+    }
+  }
+
+  const cancelMfa = () => setMfaChallengeToken(null)
+
   const logout = async () => {
     try {
       await apiRequest<void>("/api/auth/logout", { method: "POST" })
     } finally {
+      setMfaChallengeToken(null)
       setApiCsrfToken(null)
       setUser(null)
+      setSessionExpiresAt(null)
+    }
+  }
+
+  const logoutAll = async () => {
+    try {
+      await apiRequest<void>("/api/auth/logout-all", { method: "POST" })
+    } finally {
+      setMfaChallengeToken(null)
+      setApiCsrfToken(null); setUser(null); setSessionExpiresAt(null)
     }
   }
 
@@ -105,8 +164,12 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({
         permissions,
         isAuthenticated: Boolean(user),
         isLoading,
+        mfaPending: Boolean(mfaChallengeToken),
         login,
+        completeMfa,
+        cancelMfa,
         logout,
+        logoutAll,
         checkPermission,
       }}
     >

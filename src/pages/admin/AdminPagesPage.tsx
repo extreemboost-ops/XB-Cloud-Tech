@@ -3,6 +3,8 @@ import { Link } from "react-router-dom"
 import { adminCmsStore } from "../../services/adminCmsStore"
 import { useAdminAuth } from "../../context/AdminAuthContext"
 import { CMSPage } from "../../types/adminCms"
+import { loadAdminContent } from "../../services/adminContentApi"
+import { apiRequest } from "../../services/apiClient"
 import {
   FileText,
   Plus,
@@ -32,6 +34,33 @@ export const AdminPagesPage: React.FC = () => {
       setPages(adminCmsStore.getPages())
     })
   }, [])
+
+  useEffect(() => {
+    if (!user) return
+    let active = true
+    loadAdminContent("pages").then((records) => {
+      if (!active || !records.length) return
+      const remotePages: CMSPage[] = records.map((record) => {
+        const content = record.draft_content.content || {}
+        return {
+          ...content,
+          id: record.id,
+          slug: record.slug,
+          title: record.title,
+          route: record.route || `/${record.slug}`,
+          status: record.status,
+          updatedAt: record.updated_at,
+          updatedBy: user.name,
+          publishedAt: record.published_at || undefined,
+          version: record.version,
+          sections: Array.isArray(content.sections) ? content.sections : [],
+          seo: content.seo || { metaTitle: record.title, metaDescription: "" },
+        } as CMSPage
+      })
+      adminCmsStore.replacePages(remotePages)
+    }).catch((error) => console.error("Could not load CMS pages from API:", error))
+    return () => { active = false }
+  }, [user?.id])
 
   const filteredPages = pages.filter((p) => {
     const matchesSearch =
@@ -87,13 +116,24 @@ export const AdminPagesPage: React.FC = () => {
     setNewRoute("")
   }
 
-  const handleDeletePage = (id: string, title: string) => {
+  const handleDeletePage = async (id: string, title: string) => {
     if (!user) return
     if (
       confirm(
-        `Are you sure you want to delete page "${title}"? This cannot be undone.`,
+        `Archive page "${title}"? It will be removed from the public site.`,
       )
     ) {
+      const page = adminCmsStore.getPageById(id)
+      if (!page) return
+      try {
+        await apiRequest(`/api/admin/content/pages/${encodeURIComponent(page.slug || "home")}/status`, {
+          method: "PATCH",
+          body: JSON.stringify({ status: "archived" }),
+        })
+      } catch (error) {
+        window.alert(error instanceof Error ? error.message : "Could not archive the page.")
+        return
+      }
       adminCmsStore.deletePage(id, user)
     }
   }

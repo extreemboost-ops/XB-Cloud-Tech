@@ -5,11 +5,22 @@ import {
   scrypt as nodeScrypt,
   timingSafeEqual,
 } from "node:crypto"
-import { promisify } from "node:util"
 import type { FastifyReply, FastifyRequest, preHandlerHookHandler } from "fastify"
 import { db } from "./db.js"
 
-const scrypt = promisify(nodeScrypt)
+function scrypt(
+  password: string,
+  salt: Buffer,
+  keyLength: number,
+  options: { N: number; r: number; p: number; maxmem: number },
+) {
+  return new Promise<Buffer>((resolve, reject) => {
+    nodeScrypt(password, salt, keyLength, options, (error, derivedKey) => {
+      if (error) reject(error)
+      else resolve(derivedKey)
+    })
+  })
+}
 const SESSION_COOKIE = "xb_admin_session"
 const SESSION_TTL_SECONDS = 60 * 60 * 8
 const scryptOptions = { N: 1 << 17, r: 8, p: 1, maxmem: 256 * 1024 * 1024 }
@@ -27,8 +38,11 @@ export function csrfTokenForSession(tokenHash: string): string {
 }
 
 export async function hashPassword(password: string): Promise<string> {
+  if (password.length < 14 || password.length > 256) {
+    throw new Error("Password must be between 14 and 256 characters.")
+  }
   const salt = randomBytes(16)
-  const key = (await scrypt(password, salt, 64, scryptOptions)) as Buffer
+  const key = await scrypt(password, salt, 64, scryptOptions)
   return `scrypt$${scryptOptions.N}$${scryptOptions.r}$${scryptOptions.p}$${salt.toString("hex")}$${key.toString("hex")}`
 }
 
@@ -37,18 +51,23 @@ export async function verifyPassword(
   storedHash: string,
 ): Promise<boolean> {
   const [algorithm, n, r, p, saltHex, keyHex] = storedHash.split("$")
-  if (algorithm !== "scrypt" || !n || !r || !p || !saltHex || !keyHex) {
+  if (
+    algorithm !== "scrypt" || Number(n) !== scryptOptions.N ||
+    Number(r) !== scryptOptions.r || Number(p) !== scryptOptions.p ||
+    !saltHex || !/^[a-f0-9]{32}$/i.test(saltHex) ||
+    !keyHex || !/^[a-f0-9]{128}$/i.test(keyHex)
+  ) {
     return false
   }
 
   const expected = Buffer.from(keyHex, "hex")
   if (expected.length !== 64) return false
-  const actual = (await scrypt(password, Buffer.from(saltHex, "hex"), 64, {
+  const actual = await scrypt(password, Buffer.from(saltHex, "hex"), 64, {
     N: Number(n),
     r: Number(r),
     p: Number(p),
     maxmem: 256 * 1024 * 1024,
-  })) as Buffer
+  })
   return timingSafeEqual(actual, expected)
 }
 
@@ -57,7 +76,8 @@ function readCookie(request: FastifyRequest, name: string): string | undefined {
   if (!header) return undefined
   const pair = header.split(";").map((part) => part.trim())
     .find((part) => part.startsWith(`${name}=`))
-  return pair ? decodeURIComponent(pair.slice(name.length + 1)) : undefined
+  if (!pair) return undefined
+  try { return decodeURIComponent(pair.slice(name.length + 1)) } catch { return undefined }
 }
 
 export function setSessionCookie(reply: FastifyReply, token: string) {
@@ -84,7 +104,8 @@ export const requireAdmin: preHandlerHookHandler = async (request, reply) => {
 
   const tokenHash = hashToken(token)
   const result = await db.query(
-    `SELECT u.id, u.name, u.email, u.role, u.status, u.created_at, u.last_login_at
+    `SELECT u.id, u.name, u.email, u.role, u.status, u.created_at, u.last_login_at,
+            s.expires_at
        FROM admin_sessions s
        JOIN admin_users u ON u.id = s.admin_user_id
       WHERE s.token_hash = $1
@@ -107,6 +128,7 @@ export const requireAdmin: preHandlerHookHandler = async (request, reply) => {
     status: user.status,
     createdAt: user.created_at,
     lastLogin: user.last_login_at,
+    expiresAt: user.expires_at.toISOString(),
     csrfToken: csrfTokenForSession(tokenHash),
   }
   request.sessionTokenHash = tokenHash
@@ -150,11 +172,12 @@ export async function rateLimit(
   routeKey: string,
   limit: number,
   windowSeconds: number,
+  bucketValue = request.ip,
 ) {
   const sessionSecret = process.env.SESSION_SECRET
   if (!sessionSecret) throw new Error("SESSION_SECRET is required.")
   const bucketHash = createHmac("sha256", sessionSecret)
-    .update(request.ip)
+    .update(bucketValue)
     .digest("hex")
   const windowStart = new Date(
     Math.floor(Date.now() / (windowSeconds * 1000)) * windowSeconds * 1000,

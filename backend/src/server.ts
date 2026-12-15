@@ -4,8 +4,11 @@ import { registerAuthRoutes } from "./routes/auth.js"
 import { registerHealthRoutes } from "./routes/health.js"
 import { registerLeadRoutes } from "./routes/leads.js"
 import { registerMediaRoutes } from "./routes/media.js"
+import { registerUserRoutes } from "./routes/users.js"
+import { registerContentRoutes } from "./routes/content.js"
 
-const app = Fastify({ logger: true, trustProxy: 1, bodyLimit: 64 * 1024 })
+const trustRenderProxy = (_address: string, hop: number) => hop === 0
+const app = Fastify({ logger: true, trustProxy: trustRenderProxy, bodyLimit: 64 * 1024 })
 const port = Number(process.env.PORT ?? 10000)
 const allowedOrigins = new Set(
   (process.env.FRONTEND_ORIGINS || "http://localhost:5173")
@@ -16,6 +19,16 @@ const allowedOrigins = new Set(
 
 if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) {
   throw new Error("SESSION_SECRET must contain at least 32 characters.")
+}
+
+if (process.env.NODE_ENV === "production") {
+  const appUrl = process.env.PUBLIC_APP_URL
+  if (appUrl) {
+    const parsed = new URL(appUrl)
+    if (parsed.protocol !== "https:" || parsed.username || parsed.password) {
+      throw new Error("PUBLIC_APP_URL must be an HTTPS origin in production.")
+    }
+  }
 }
 
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
@@ -40,8 +53,7 @@ app.addHook("onRequest", async (request, reply) => {
   if (
     ["POST", "PUT", "PATCH", "DELETE"].includes(request.method) &&
     (request.url.startsWith("/api/admin/") ||
-      request.url === "/api/auth/login" ||
-      request.url === "/api/auth/logout" ||
+      request.url.startsWith("/api/auth/") ||
       request.url === "/api/media/signature") &&
     (!origin || !allowedOrigins.has(origin))
   ) {
@@ -51,6 +63,8 @@ app.addHook("onRequest", async (request, reply) => {
 
 await registerHealthRoutes(app)
 await registerAuthRoutes(app)
+await registerUserRoutes(app)
+await registerContentRoutes(app)
 await registerLeadRoutes(app)
 await registerMediaRoutes(app)
 

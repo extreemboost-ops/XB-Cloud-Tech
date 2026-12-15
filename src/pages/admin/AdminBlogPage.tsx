@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react"
 import { adminCmsStore } from "../../services/adminCmsStore"
 import { useAdminAuth } from "../../context/AdminAuthContext"
 import { BlogArticle } from "../../types/adminCms"
+import { apiRequest } from "../../services/apiClient"
+import { loadAdminContent } from "../../services/adminContentApi"
 import {
   BookOpen,
   Plus,
@@ -36,6 +38,26 @@ export const AdminBlogPage: React.FC = () => {
     })
   }, [selectedId])
 
+  useEffect(() => {
+    if (!user) return
+    let active = true
+    loadAdminContent("blog").then((records) => {
+      if (!active || !records.length) return
+      adminCmsStore.replaceBlogArticles(records.map((record) => ({
+        ...(record.draft_content.content || {}),
+        id: record.id,
+        slug: record.slug,
+        title: record.title,
+        category: record.category || "General",
+        excerpt: record.excerpt || "",
+        status: record.status,
+        updatedAt: record.updated_at,
+        publishedAt: record.published_at || "",
+      } as BlogArticle)))
+    }).catch((error) => console.error("Could not load blog content from API:", error))
+    return () => { active = false }
+  }, [user?.id])
+
   const activeArticle = articles.find((a) => a.id === selectedId) || articles[0]
 
   const filteredArticles = articles.filter(
@@ -49,10 +71,27 @@ export const AdminBlogPage: React.FC = () => {
     adminCmsStore.updateBlogArticle(activeArticle.id, updates, user)
   }
 
-  const handleSavePublish = (status: "published" | "draft") => {
+  const handleSavePublish = async (status: "published" | "draft") => {
     if (!user || !activeArticle) return
+    try {
+      await apiRequest(`/api/admin/content/blog/${encodeURIComponent(activeArticle.slug)}`, {
+        method: "PUT",
+        body: JSON.stringify({
+          title: activeArticle.title,
+          category: activeArticle.category,
+          excerpt: activeArticle.excerpt,
+          content: activeArticle,
+        }),
+      })
+      if (status === "published") {
+        await apiRequest(`/api/admin/content/blog/${encodeURIComponent(activeArticle.slug)}/publish`, { method: "POST" })
+      }
+    } catch (error) {
+      setFeedback(error instanceof Error ? error.message : "Article update failed.")
+      return
+    }
     adminCmsStore.updateBlogArticle(activeArticle.id, { status }, user)
-    setFeedback(`Article updated to ${status}!`)
+    setFeedback(`Article ${status === "published" ? "published" : "saved as draft"} to the content database.`)
     setTimeout(() => setFeedback(null), 3000)
   }
 
@@ -89,9 +128,20 @@ export const AdminBlogPage: React.FC = () => {
     setNewExcerpt("")
   }
 
-  const handleDelete = (id: string, title: string) => {
+  const handleDelete = async (id: string, title: string) => {
     if (!user) return
-    if (confirm(`Delete article "${title}"? This cannot be undone.`)) {
+    if (confirm(`Archive article "${title}"? It will be removed from the public site.`)) {
+      const article = articles.find((item) => item.id === id)
+      if (!article) return
+      try {
+        await apiRequest(`/api/admin/content/blog/${encodeURIComponent(article.slug)}/status`, {
+          method: "PATCH",
+          body: JSON.stringify({ status: "archived" }),
+        })
+      } catch (error) {
+        window.alert(error instanceof Error ? error.message : "Could not archive the article.")
+        return
+      }
       adminCmsStore.deleteBlogArticle(id, user)
       if (selectedId === id) {
         setSelectedId(articles[0]?.id || "")
@@ -210,6 +260,12 @@ export const AdminBlogPage: React.FC = () => {
                     title="Delete Article"
                   >
                     <Trash2 className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => handleSavePublish("draft")}
+                    className="px-3 py-1.5 border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-xl text-xs font-semibold"
+                  >
+                    Save Draft
                   </button>
                   <button
                     onClick={() => handleSavePublish("published")}

@@ -1014,6 +1014,12 @@ class AdminCMSStore {
       const stored = localStorage.getItem(STORAGE_KEY)
       if (stored) {
         const parsed = JSON.parse(stored)
+        // Remove legacy content collections from the browser copy. They are loaded from the API.
+        delete parsed.pages
+        delete parsed.products
+        delete parsed.landingPages
+        delete parsed.blogArticles
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed))
         // Ensure all required collections exist
         return {
           users: parsed.users || DEFAULT_USERS,
@@ -1021,11 +1027,11 @@ class AdminCMSStore {
           settings: parsed.settings || DEFAULT_SETTINGS,
           navigation: parsed.navigation || DEFAULT_NAVIGATION,
           footer: parsed.footer || DEFAULT_FOOTER,
-          pages: parsed.pages || DEFAULT_PAGES,
-          products: parsed.products || seedProductsFromData(),
-          landingPages: parsed.landingPages || seedLandingPagesFromData(),
+          pages: DEFAULT_PAGES,
+          products: seedProductsFromData(),
+          landingPages: seedLandingPagesFromData(),
           mediaAssets: parsed.mediaAssets || DEFAULT_MEDIA,
-          blogArticles: parsed.blogArticles || DEFAULT_BLOG_ARTICLES,
+          blogArticles: DEFAULT_BLOG_ARTICLES,
           forms: parsed.forms || DEFAULT_FORMS,
           submissions: parsed.submissions || DEFAULT_SUBMISSIONS,
           versions: parsed.versions || [],
@@ -1059,7 +1065,8 @@ class AdminCMSStore {
 
   private saveToStorage(): void {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state))
+      const { pages: _pages, products: _products, landingPages: _landingPages, blogArticles: _blogArticles, ...localState } = this.state
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(localState))
     } catch (e) {
       console.error("Failed to save CMS state to localStorage:", e)
     }
@@ -1077,6 +1084,26 @@ class AdminCMSStore {
 
   public getState(): CMSMasterState {
     return this.state
+  }
+
+  public replacePages(items: CMSPage[]): void {
+    this.state.pages = [...this.state.pages.filter((page) => !items.some((item) => item.slug === page.slug)), ...items]
+    this.notify()
+  }
+
+  public replaceProducts(items: CMSProduct[]): void {
+    this.state.products = [...this.state.products.filter((product) => !items.some((item) => item.slug === product.slug)), ...items]
+    this.notify()
+  }
+
+  public replaceLandingPages(items: CMSLandingPage[]): void {
+    this.state.landingPages = [...this.state.landingPages.filter((page) => !items.some((item) => item.slug === page.slug)), ...items]
+    this.notify()
+  }
+
+  public replaceBlogArticles(items: BlogArticle[]): void {
+    this.state.blogArticles = [...this.state.blogArticles.filter((article) => !items.some((item) => item.slug === article.slug)), ...items]
+    this.notify()
   }
 
   // --- ACTIVITY LOGGING ---

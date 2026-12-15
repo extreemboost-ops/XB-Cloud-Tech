@@ -21,14 +21,41 @@ interface CampaignLandingTemplateProps {
 }
 
 export default function CampaignLandingTemplate({
-  campaign,
+  campaign: initialCampaign,
 }: CampaignLandingTemplateProps) {
+  const [campaign, setCampaign] = useState(initialCampaign)
   const [searchParams] = useSearchParams()
   const [openFaq, setOpenFaq] = useState<number | null>(0)
   const [formSubmitted, setFormSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [consent, setConsent] = useState(false)
   const [submitError, setSubmitError] = useState("")
+
+  useEffect(() => {
+    let active = true
+    setCampaign(initialCampaign)
+    apiRequest<{ item: { title: string; published_content: { content?: Record<string, unknown> } } }>(
+      `/api/public/content/campaigns/${encodeURIComponent(initialCampaign.slug)}`,
+    ).then(({ item }) => {
+      if (!active) return
+      const cms = item.published_content?.content
+      if (!cms) return
+      const productSlug = typeof cms.productSlug === "string" ? cms.productSlug : ""
+      const simulatorType: CampaignData["simulatorType"] = productSlug.includes("purchoon") ? "purchoon" : productSlug.includes("cambridge") ? "cambridge" : productSlug.includes("pharmacy") ? "pharmacy" : productSlug.includes("industrial") ? "industrial" : productSlug.includes("qistmarket") ? "custom" : initialCampaign.simulatorType
+      setCampaign({
+        ...initialCampaign,
+        name: typeof cms.title === "string" ? cms.title : item.title,
+        heroHeadline: typeof cms.headline === "string" ? cms.headline : initialCampaign.heroHeadline,
+        heroSubhead: typeof cms.subheadline === "string" ? cms.subheadline : initialCampaign.heroSubhead,
+        primaryCta: typeof cms.primaryCtaText === "string" ? cms.primaryCtaText : initialCampaign.primaryCta,
+        benefits: Array.isArray(cms.benefits) ? cms.benefits.filter((value): value is string => typeof value === "string") : initialCampaign.benefits,
+        productBadge: typeof cms.badge === "string" ? cms.badge : initialCampaign.productBadge,
+        whatsappNumber: typeof cms.whatsappNumber === "string" ? cms.whatsappNumber : initialCampaign.whatsappNumber,
+        simulatorType,
+      })
+    }).catch(() => { /* Keep the built-in campaign content if there is no published override. */ })
+    return () => { active = false }
+  }, [initialCampaign.slug])
 
   // Lead form state with preserved UTM parameters
   const [formData, setFormData] = useState({

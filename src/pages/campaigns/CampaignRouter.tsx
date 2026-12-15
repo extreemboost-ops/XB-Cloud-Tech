@@ -1,7 +1,9 @@
 import { useParams, Link } from "react-router-dom"
+import { useEffect, useState } from "react"
 import CampaignLandingTemplate from "../../components/CampaignLandingTemplate"
-import { CAMPAIGNS_DATA } from "../../data/campaigns"
+import { CAMPAIGNS_DATA, CampaignData } from "../../data/campaigns"
 import { AlertTriangle, ArrowRight } from "lucide-react"
+import { apiRequest } from "../../services/apiClient"
 
 export default function CampaignRouter() {
   const { slug } = useParams<{ slug: string }>()
@@ -10,7 +12,43 @@ export default function CampaignRouter() {
   const resolvedSlug =
     slug === "custom-erp-development" ? "custom-enterprise-software" : slug
 
-  const campaign = resolvedSlug ? CAMPAIGNS_DATA[resolvedSlug] : undefined
+  const [campaign, setCampaign] = useState<CampaignData | undefined>(() =>
+    resolvedSlug ? CAMPAIGNS_DATA[resolvedSlug] : undefined,
+  )
+
+  useEffect(() => {
+    if (!resolvedSlug) return
+    let active = true
+    apiRequest<{ item: { title: string; published_content: { content?: Record<string, unknown> } } }>(
+      `/api/public/content/campaigns/${encodeURIComponent(resolvedSlug)}`,
+    ).then(({ item }) => {
+      if (!active) return
+      const cms = item.published_content?.content
+      if (!cms) return
+      const fallback = CAMPAIGNS_DATA[resolvedSlug]
+      const productSlug = typeof cms.productSlug === "string" ? cms.productSlug : "storex-erp"
+      const simulatorType: CampaignData["simulatorType"] = productSlug.includes("purchoon") ? "purchoon" : productSlug.includes("cambridge") ? "cambridge" : productSlug.includes("pharmacy") ? "pharmacy" : productSlug.includes("industrial") ? "industrial" : productSlug.includes("qistmarket") ? "custom" : "storex"
+      setCampaign({
+        ...(fallback || {
+          id: resolvedSlug, slug: resolvedSlug, name: item.title, targetAudience: "Business owners and operations teams",
+          heroHeadline: item.title, heroSubhead: "Explore the solution built for your operation.", primaryCta: "Book a Demo",
+          benefits: [], productBadge: "Enterprise Solution", color: "text-blue-500", simulatorType,
+          problemSection: { title: "Operational Challenges", desc: "", problems: [] },
+          solutionSection: { title: "How We Help", desc: "", features: [] }, objectionFaqs: [],
+          whatsappNumber: "", whatsappPreFill: `I am interested in ${item.title}.`,
+        }),
+        name: typeof cms.title === "string" ? cms.title : item.title,
+        heroHeadline: typeof cms.headline === "string" ? cms.headline : fallback?.heroHeadline || item.title,
+        heroSubhead: typeof cms.subheadline === "string" ? cms.subheadline : fallback?.heroSubhead || "",
+        primaryCta: typeof cms.primaryCtaText === "string" ? cms.primaryCtaText : fallback?.primaryCta || "Book a Demo",
+        benefits: Array.isArray(cms.benefits) ? cms.benefits.filter((benefit): benefit is string => typeof benefit === "string") : fallback?.benefits || [],
+        productBadge: typeof cms.badge === "string" ? cms.badge : fallback?.productBadge || "Enterprise Solution",
+        whatsappNumber: typeof cms.whatsappNumber === "string" ? cms.whatsappNumber : fallback?.whatsappNumber || "",
+        simulatorType,
+      })
+    }).catch(() => { /* Static campaign data remains the fallback. */ })
+    return () => { active = false }
+  }, [resolvedSlug])
 
   if (!campaign) {
     return (

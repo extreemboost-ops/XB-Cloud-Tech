@@ -10,7 +10,7 @@ import {
 } from "lucide-react"
 
 export const AdminLoginPage: React.FC = () => {
-  const { login, isAuthenticated } = useAdminAuth()
+  const { login, completeMfa, cancelMfa, mfaPending, isAuthenticated } = useAdminAuth()
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -18,6 +18,7 @@ export const AdminLoginPage: React.FC = () => {
   const [password, setPassword] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+  const [verificationCode, setVerificationCode] = useState("")
 
   const rawDest = (location.state as any)?.from?.pathname
   const destination =
@@ -38,9 +39,15 @@ export const AdminLoginPage: React.FC = () => {
     setLoading(true)
 
     try {
-      const res = await login(email, password)
+      const res = mfaPending
+        ? await completeMfa(verificationCode)
+        : await login(email, password)
       if (res.success) {
-        navigate(destination, { replace: true })
+        if ("mfaRequired" in res && res.mfaRequired) {
+          setVerificationCode("")
+        } else {
+          navigate(destination, { replace: true })
+        }
       } else {
         setError(
           res.error ||
@@ -80,6 +87,13 @@ export const AdminLoginPage: React.FC = () => {
           )}
 
           <form className="space-y-4" onSubmit={handleSubmit}>
+            {mfaPending ? (
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Authenticator code or recovery code</label>
+                <input autoFocus required value={verificationCode} onChange={(event) => setVerificationCode(event.target.value)} inputMode="numeric" autoComplete="one-time-code" placeholder="123456" className="block w-full px-3 py-3 bg-slate-50 border border-slate-200 rounded-xl text-lg tracking-[0.3em] text-center focus:outline-none focus:ring-2 focus:ring-blue-600" />
+                <p className="mt-2 text-xs text-slate-500">Enter the six-digit code from your authenticator app, or one unused recovery code.</p>
+              </div>
+            ) : <>
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
                 Administrative Email
@@ -118,6 +132,7 @@ export const AdminLoginPage: React.FC = () => {
                 />
               </div>
             </div>
+            </>}
 
             <div className="pt-2">
               <button
@@ -125,11 +140,16 @@ export const AdminLoginPage: React.FC = () => {
                 disabled={loading}
                 className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 active:scale-[0.99] transition-all shadow-md shadow-blue-500/25 disabled:opacity-50"
               >
-                {loading ? "Authenticating..." : "Sign In to Administration"}
+                {loading ? "Authenticating..." : mfaPending ? "Verify and Sign In" : "Sign In to Administration"}
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </form>
+
+          {!mfaPending && <div className="mt-4 text-right">
+            <Link to="/admin/password-action?mode=reset" className="text-xs font-semibold text-blue-600 hover:underline">Forgot password?</Link>
+          </div>}
+          {mfaPending && <button type="button" onClick={() => { cancelMfa(); setVerificationCode(""); setError(null) }} className="mt-4 w-full text-center text-xs font-semibold text-slate-500 hover:text-blue-600">Start sign-in again</button>}
 
           <div className="mt-6 text-center">
             <Link

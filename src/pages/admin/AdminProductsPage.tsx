@@ -3,6 +3,8 @@ import { adminCmsStore } from "../../services/adminCmsStore"
 import { uploadToCloudinary } from "../../services/cloudinaryService"
 import { useAdminAuth } from "../../context/AdminAuthContext"
 import { CMSProduct, CMSProductScreenshot } from "../../types/adminCms"
+import { apiRequest } from "../../services/apiClient"
+import { loadAdminContent } from "../../services/adminContentApi"
 import {
   Boxes,
   ExternalLink,
@@ -32,6 +34,25 @@ export const AdminProductsPage: React.FC = () => {
     })
   }, [])
 
+  useEffect(() => {
+    if (!user) return
+    let active = true
+    loadAdminContent("products").then((records) => {
+      if (!active || !records.length) return
+      adminCmsStore.replaceProducts(records.map((record) => ({
+        ...(record.draft_content.content || {}),
+        id: record.id,
+        slug: record.slug,
+        name: record.title,
+        category: record.category || "Enterprise Software",
+        status: record.status,
+        updatedAt: record.updated_at,
+        updatedBy: user.name,
+      } as CMSProduct)))
+    }).catch((error) => console.error("Could not load CMS products from API:", error))
+    return () => { active = false }
+  }, [user?.id])
+
   const activeProduct =
     products.find((p) => p.slug === selectedSlug) || products[0]
 
@@ -40,15 +61,26 @@ export const AdminProductsPage: React.FC = () => {
     adminCmsStore.updateProduct(activeProduct.slug, updates, user)
   }
 
-  const handlePublishProduct = () => {
+  const handlePublishProduct = async () => {
     if (!user || !activeProduct) return
     const summary = prompt(
       "Enter a change summary for this product release:",
       "Updated copy and screenshot slots",
     )
     if (summary !== null) {
+      try {
+        const { id: _id, updatedAt: _updatedAt, updatedBy: _updatedBy, status: _status, ...content } = activeProduct
+        await apiRequest(`/api/admin/content/products/${encodeURIComponent(activeProduct.slug)}`, {
+          method: "PUT",
+          body: JSON.stringify({ title: activeProduct.name, category: activeProduct.category, content }),
+        })
+        await apiRequest(`/api/admin/content/products/${encodeURIComponent(activeProduct.slug)}/publish`, { method: "POST" })
+      } catch (error) {
+        setFeedback(error instanceof Error ? error.message : "Product publish failed.")
+        return
+      }
       adminCmsStore.publishProduct(activeProduct.slug, summary, user)
-      setFeedback(`Published updates for ${activeProduct.name}!`)
+      setFeedback(`Published ${activeProduct.name} to the content database.`)
       setTimeout(() => setFeedback(null), 3000)
     }
   }

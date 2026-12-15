@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react"
 import { useParams, Link } from "react-router-dom"
 import { adminCmsStore } from "../../services/adminCmsStore"
 import { useAdminAuth } from "../../context/AdminAuthContext"
+import { apiRequest } from "../../services/apiClient"
 import { CMSPage, PageSection, SectionType } from "../../types/adminCms"
 import {
   ArrowLeft,
@@ -73,8 +74,17 @@ export const VisualPageBuilderPage: React.FC = () => {
 
   const selectedSection = page.sections.find((s) => s.id === selectedSectionId)
 
-  const handleSaveDraft = () => {
+  const handleSaveDraft = async () => {
     if (!user) return
+    try {
+      await apiRequest(`/api/admin/content/pages/${encodeURIComponent(page.slug || "home")}`, {
+        method: "PUT",
+        body: JSON.stringify({ title: page.title, route: page.route, content: { sections: page.sections, seo: page.seo } }),
+      })
+    } catch (error) {
+      setSaveFeedback(error instanceof Error ? error.message : "Draft save failed.")
+      return
+    }
     adminCmsStore.updatePage(
       page.id,
       { sections: page.sections, seo: page.seo },
@@ -84,13 +94,23 @@ export const VisualPageBuilderPage: React.FC = () => {
     setTimeout(() => setSaveFeedback(null), 3000)
   }
 
-  const handlePublish = () => {
+  const handlePublish = async () => {
     if (!user) return
     const summary = prompt(
       "Enter a brief release note for this published version:",
       `Published version ${page.version + 1}`,
     )
     if (summary !== null) {
+      try {
+        await apiRequest(`/api/admin/content/pages/${encodeURIComponent(page.slug || "home")}`, {
+          method: "PUT",
+          body: JSON.stringify({ title: page.title, route: page.route, content: { sections: page.sections, seo: page.seo } }),
+        })
+        await apiRequest(`/api/admin/content/pages/${encodeURIComponent(page.slug)}/publish`, { method: "POST" })
+      } catch (error) {
+        setSaveFeedback(error instanceof Error ? error.message : "Page publish failed.")
+        return
+      }
       adminCmsStore.updatePage(
         page.id,
         { sections: page.sections, seo: page.seo },

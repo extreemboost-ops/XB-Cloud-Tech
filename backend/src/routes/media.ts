@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto"
 import type { FastifyInstance } from "fastify"
-import { adminMutationPreHandlers, rateLimit, requireRoles } from "../security.js"
+import { adminMutationPreHandlers, rateLimit } from "../security.js"
+import { requirePermission } from "../permissions.js"
 
 const bodySchema = {
   type: "object",
@@ -12,7 +13,7 @@ const bodySchema = {
 export async function registerMediaRoutes(app: FastifyInstance) {
   app.post<{ Body: { folder: string } }>(
     "/api/media/signature",
-    { schema: { body: bodySchema }, preHandler: [...adminMutationPreHandlers, requireRoles("super_admin", "admin", "editor", "marketing")] },
+    { schema: { body: bodySchema }, preHandler: [...adminMutationPreHandlers, requirePermission("manageMedia")] },
     async (request, reply) => {
       if (!(await rateLimit(request, reply, "media-signature", 30, 60))) return
 
