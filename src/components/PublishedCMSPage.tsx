@@ -8,7 +8,9 @@ interface PublishedPage {
   slug: string
   title: string
   route: string
-  published_content: { content?: { sections?: PageSection[]; seo?: PageSEO } }
+  published_content?: { content?: { sections?: PageSection[]; seo?: PageSEO } } | null
+  draft_content?: { content?: { sections?: PageSection[]; seo?: PageSEO } }
+  version?: number
 }
 
 function text(value: unknown, fallback = "") {
@@ -76,7 +78,7 @@ function Section({ section }: { section: PageSection }) {
   }
 }
 
-export default function PublishedCMSPage({ fallback }: { fallback?: ReactNode }) {
+export default function PublishedCMSPage({ fallback, previewSlug }: { fallback?: ReactNode; previewSlug?: string }) {
   const location = useLocation()
   const [page, setPage] = useState<PublishedPage | null>(null)
   const [loaded, setLoaded] = useState(false)
@@ -85,25 +87,33 @@ export default function PublishedCMSPage({ fallback }: { fallback?: ReactNode })
     let active = true
     setPage(null)
     setLoaded(false)
-    apiRequest<{ item: PublishedPage }>(`/api/public/content/pages?route=${encodeURIComponent(location.pathname)}`)
-      .then(({ item }) => { if (active && item.route === location.pathname) setPage(item) })
+    const endpoint = previewSlug
+      ? `/api/admin/content/pages/${encodeURIComponent(previewSlug)}/preview`
+      : `/api/public/content/pages?route=${encodeURIComponent(location.pathname)}`
+    apiRequest<{ item: PublishedPage }>(endpoint)
+      .then(({ item }) => {
+        if (active && (previewSlug ? item.slug === previewSlug : item.route === location.pathname)) setPage(item)
+      })
       .catch(() => { /* Use the built-in page or the site's not-found view. */ })
       .finally(() => { if (active) setLoaded(true) })
     return () => { active = false }
-  }, [location.pathname])
+  }, [location.pathname, previewSlug])
 
   useEffect(() => {
-    const seo = page?.published_content?.content?.seo
+    const seo = (previewSlug ? page?.draft_content?.content?.seo : page?.published_content?.content?.seo)
     if (!page || !seo) return
     document.title = seo.metaTitle || page.title
     let description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
     if (!description) { description = document.createElement("meta"); description.name = "description"; document.head.append(description) }
     description.content = seo.metaDescription || ""
-  }, [page])
+  }, [page, previewSlug])
 
   if (!page) return loaded ? <>{fallback ?? <main className="mx-auto max-w-3xl px-6 py-24 text-center"><h1 className="text-4xl font-bold">Page not found</h1><p className="mt-4 text-slate-600">This page is unavailable or has not been published.</p><Link to="/" className="mt-8 inline-flex rounded-xl bg-blue-600 px-6 py-3 font-bold text-white">Go to homepage</Link></main>}</> : <div className="min-h-[50vh]" aria-label="Loading page" />
-  const sections = page.published_content.content?.sections || []
-  return <main>{[...sections].sort((a, b) => a.order - b.order).map((section) => <Section key={section.id} section={section} />)}</main>
+  const sections = (previewSlug ? page.draft_content?.content?.sections : page.published_content?.content?.sections) || []
+  return <>
+    {previewSlug && <div className="sticky top-0 z-50 flex items-center justify-between gap-4 bg-amber-300 px-5 py-3 text-sm font-semibold text-amber-950"><span>Draft preview · v{page.version}</span><Link to="/admin/pages" className="rounded-lg bg-amber-950 px-3 py-1.5 text-white">Back to pages</Link></div>}
+    <main>{[...sections].sort((a, b) => a.order - b.order).map((section) => <Section key={section.id} section={section} />)}</main>
+  </>
 }
 
 function safeInternalPath(value: unknown) {

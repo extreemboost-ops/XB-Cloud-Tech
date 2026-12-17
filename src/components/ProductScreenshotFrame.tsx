@@ -648,9 +648,7 @@ export default function ProductScreenshotFrame({
               {/* Reset Option */}
               {isCmsConfigured && (
                 <div className="pt-2 border-t border-slate-800 flex justify-between items-center text-xs">
-                  <span className="text-slate-400">
-                    Want to remove custom image?
-                  </span>
+                  <span className="text-slate-400">Want to remove custom image?</span>
                   <button
                     type="button"
                     onClick={handleResetToDefault}

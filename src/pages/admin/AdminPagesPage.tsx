@@ -10,6 +10,7 @@ import {
   Plus,
   Search,
   ExternalLink,
+  Eye,
   Edit3,
   Trash2,
   CheckCircle2,
@@ -263,6 +264,15 @@ export const AdminPagesPage: React.FC = () => {
 
                   <td className="py-4 px-6 text-right">
                     <div className="flex items-center justify-end gap-2">
+                      <Link
+                        to={`/admin/preview/pages/${encodeURIComponent(page.slug)}`}
+                        target="_blank"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800 transition-colors hover:bg-amber-100"
+                        title="Preview the saved draft"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        Preview
+                      </Link>
                       <Link
                         to={`/admin/builder/${page.id}`}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-lg text-xs font-semibold transition-colors"

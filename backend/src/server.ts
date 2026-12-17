@@ -6,6 +6,7 @@ import { registerLeadRoutes } from "./routes/leads.js"
 import { registerMediaRoutes } from "./routes/media.js"
 import { registerUserRoutes } from "./routes/users.js"
 import { registerContentRoutes } from "./routes/content.js"
+import { registerActivityRoutes } from "./routes/activity.js"
 
 const trustRenderProxy = (_address: string, hop: number) => hop === 0
 const app = Fastify({ logger: true, trustProxy: trustRenderProxy, bodyLimit: 64 * 1024 })
@@ -65,6 +66,7 @@ await registerHealthRoutes(app)
 await registerAuthRoutes(app)
 await registerUserRoutes(app)
 await registerContentRoutes(app)
+await registerActivityRoutes(app)
 await registerLeadRoutes(app)
 await registerMediaRoutes(app)
 

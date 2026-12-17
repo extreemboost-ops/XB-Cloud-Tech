@@ -26,6 +26,19 @@ const contentSchema = {
 } as const
 
 export async function registerContentRoutes(app: FastifyInstance) {
+  app.get<{ Params: { slug: string } }>("/api/admin/content/pages/:slug/preview", {
+    schema: { params: { type: "object", required: ["slug"], properties: { slug: slugSchema } } },
+    preHandler: [requireAdmin, requirePermission("managePages")],
+  }, async (request, reply) => {
+    const result = await db.query(
+      `SELECT slug, title, route, draft_content, version, updated_at
+         FROM content_pages WHERE slug = $1`,
+      [request.params.slug],
+    )
+    if (!result.rowCount) return reply.code(404).send({ error: "Draft page not found." })
+    return { item: result.rows[0] }
+  })
+
   app.get<{ Params: { type: ContentType } }>("/api/admin/content/:type", {
     schema: { params: { type: "object", required: ["type"], properties: { type: typeSchema } } },
     preHandler: [requireAdmin],
