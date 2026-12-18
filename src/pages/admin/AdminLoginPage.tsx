@@ -14,7 +14,7 @@ export const AdminLoginPage: React.FC = () => {
   const navigate = useNavigate()
   const location = useLocation()
 
-  const [email, setEmail] = useState("ss360marketing@gmail.com")
+  const [email, setEmail] = useState("suhailabas5560@gmail.com")
   const [password, setPassword] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
@@ -107,7 +107,7 @@ export const AdminLoginPage: React.FC = () => {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="ss360marketing@gmail.com"
+                  placeholder="suhailabas5560@gmail.com"
                   className="block w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition-all"
                 />
               </div>
