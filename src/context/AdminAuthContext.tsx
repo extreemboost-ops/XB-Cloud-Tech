@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from "react"
+import { useLocation } from "react-router-dom"
 import {
   AdminUser,
   UserRole,
@@ -41,12 +42,19 @@ interface AuthResponse {
 export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
+  const location = useLocation()
   const [user, setUser] = useState<AdminUser | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [sessionExpiresAt, setSessionExpiresAt] = useState<number | null>(null)
   const [mfaChallengeToken, setMfaChallengeToken] = useState<string | null>(null)
+  const isAdminRoute = location.pathname.startsWith("/admin")
 
   useEffect(() => {
+    if (!isAdminRoute) {
+      setIsLoading(false)
+      return
+    }
+    setIsLoading(true)
     let active = true
     apiRequest<AuthResponse>("/api/auth/me")
       .then((session) => {
@@ -67,7 +75,7 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({
     return () => {
       active = false
     }
-  }, [])
+  }, [isAdminRoute])
 
   useEffect(() => {
     if (!sessionExpiresAt) return
