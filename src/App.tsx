@@ -96,6 +96,7 @@ const AdminVersionsPage = lazy(() => import("./pages/admin/AdminVersionsPage"))
 const AdminSettingsPage = lazy(() => import("./pages/admin/AdminSettingsPage"))
 const AdminSecurityPage = lazy(() => import("./pages/admin/AdminSecurityPage"))
 const AdminDraftPreviewPage = lazy(() => import("./pages/admin/AdminDraftPreviewPage"))
+const NeonAuthPage = lazy(() => import("./pages/NeonAuthPage"))
 
 function NotFound() {
   return (
@@ -164,6 +165,7 @@ export default function App() {
           <Route path="/lp/:slug" element={<CampaignRouter />} />
 
           {/* Dedicated Admin Login */}
+          <Route path="/auth" element={<NeonAuthPage />} />
           <Route path="/admin/login" element={<AdminLoginPage />} />
           <Route path="/admin/password-action" element={<AdminPasswordActionPage />} />
           <Route path="/admin/preview/pages/:slug" element={<AdminProtectedRoute requiredPermission="managePages"><AdminDraftPreviewPage /></AdminProtectedRoute>} />
