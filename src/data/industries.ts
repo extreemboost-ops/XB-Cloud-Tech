@@ -144,14 +144,14 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
     slug: "education",
     name: "Education & Academics",
     tagline:
-      "Student lifecycle, automated fee challans, Cambridge grading, and parent portal.",
+      "Student lifecycle, automated fee invoices, Cambridge grading, and student records.",
     heroHeadline:
       "Bring Academic Operations, Fee Administration & Parent Trust Together.",
     heroSubhead:
-      "From automated 3-copy bank fee challan batch generation to Cambridge/Board marksheet tabulation and biometric attendance SMS alerts, CambridgeDesk powers modern private schools and multi-campus networks.",
+      "From fee invoice generation to Cambridge/Board marksheet tabulation and attendance and leave management, CambridgeDesk powers modern private schools and multi-campus networks.",
     challenges: [
       {
-        challenge: "Manual Preparation of Monthly Bank Fee Vouchers",
+        challenge: "Manual Preparation of Monthly Fee Invoices",
         impact:
           "Accounts teams spend weeks manually calculating tuition, sibling discounts, and arrears, leading to delayed collections and error disputes.",
       },
@@ -169,7 +169,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
     ],
     solutions: [
       {
-        title: "Batch 3-Copy Bank Challan Generation",
+        title: "Batch Fee Invoice Generation",
         desc: "Generate monthly fee vouchers for thousands of students with automated sibling concessions and late fine rules.",
         details: [
           "Bank copy, School copy, and Student copy with unique barcode/QR verification",
@@ -187,11 +187,11 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
         ],
       },
       {
-        title: "Biometric Attendance & Parent Portal",
-        desc: "RFID/Biometric gate attendance with automated SMS alerts sent directly to guardians.",
+        title: "Attendance & Student Records",
+        desc: "Attendance and leave records maintained in one system.",
         details: [
-          "Instant unexcused absence SMS dispatched within 30 mins of gate closure",
-          "Mobile parent portal for fee download, daily homework, and exam timetables",
+          "Unexcused absences flagged for administration follow-up",
+          "Student records for fees, homework, and exam timetables",
           "Multi-child linking allowing parents to manage all siblings in one account",
         ],
       },
@@ -205,13 +205,13 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
       },
       {
         step: "02",
-        title: "Monthly Batch Challan Execution",
-        desc: "Accounts department executes billing run, generating printable vouchers and uploading digital copies to parent portals.",
+        title: "Monthly Batch Fee Invoice Run",
+        desc: "Accounts department executes billing run, generating printable vouchers and recording them against student accounts.",
       },
       {
         step: "03",
-        title: "Daily Biometric Gate Check & SMS",
-        desc: "Student taps RFID badge at school gate; unexcused absences trigger automatic SMS notifications to guardians.",
+        title: "Daily Attendance Check",
+        desc: "Attendance is recorded for the day; unexcused absences are flagged for administration follow-up.",
       },
       {
         step: "04",
@@ -448,7 +448,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
         desc: "Generate driver load sheets and reconcile daily cash and credit collections upon return.",
         details: [
           "Sequenced delivery route packing sheets for vans and trucks",
-          "Driver mobile collection handover with instant SMS confirmation to store owners",
+          "Driver mobile collection handover with digital confirmation records",
           "Van stock balance tracking for mobile sales representatives",
         ],
       },
@@ -537,10 +537,10 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
       },
       {
         title: "Mobile Field Recovery Officer Routing",
-        desc: "Empower collection agents with digitized customer route lists and instant SMS receipts.",
+        desc: "Empower collection agents with digitized customer route lists and digital receipts.",
         details: [
           "Area-wise account assignment grouped by neighborhood and recovery zone",
-          "Instant digital receipt dispatched to customer via SMS upon cash receipt",
+          "Digital receipt recorded upon cash receipt",
           "Portfolio at Risk (PAR 30, PAR 60, PAR 90) aging monitoring and legal notice generation",
         ],
       },
@@ -565,7 +565,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
       {
         step: "04",
         title: "Monthly Collection & Ledger Update",
-        desc: "Customer pays via branch or field agent; system updates ledger, sends SMS receipt, and updates aging metrics.",
+        desc: "Customer pays via branch or field agent; system updates the ledger, records the receipt, and updates aging metrics.",
       },
     ],
     caseHighlights: null,
@@ -573,7 +573,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
       {
         question: "Can recovery officers collect payments on mobile phones?",
         answer:
-          "Yes. Recovery officers use a mobile-friendly portal showing their daily route. When cash is collected, tapping 'Receive Payment' dispatches an instant SMS receipt to the customer and updates the branch ledger.",
+          "Yes. Recovery officers use a mobile-friendly portal showing their daily route. When cash is collected, tapping 'Receive Payment' records a digital receipt for the customer and updates the branch ledger.",
       },
     ],
     stats: [],

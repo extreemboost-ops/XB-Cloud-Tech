@@ -469,12 +469,12 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         iconName: "TrendingUp",
       },
       {
-        title: "Customer Udhar (Credit) Ledger & Khata SMS",
-        desc: "Comprehensive digital credit ledger with balance verification receipts and SMS dispatch.",
+        title: "Customer Udhar (Credit) Ledger & Khata",
+        desc: "Comprehensive digital credit ledger with balance verification receipts.",
         features: [
           "Customer credit profile with authorized family members and credit caps",
           "1-click credit checkout with instant printout of previous balance and new balance",
-          "Partial payment recording with automated digital receipt via SMS/WhatsApp",
+          "Partial payment recording with digital receipts",
           "Defaulter warning alerts when balance exceeds agreed credit days",
           "Khata statement printout in Urdu/English for balance clarity",
         ],
@@ -585,7 +585,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       ],
       database: "High-performance embedded SQLite / PostgreSQL engine",
       offlineCapability:
-        "Offline-capable counter sales with records syncing when connectivity returns.",
+        "Offline behavior has not been verified in a live tenant. Ask us to confirm the current behavior for your deployment.",
     },
     onboardingProcess: [
       {
@@ -600,7 +600,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         title: "Customer Khata Data Entry",
         time: "Days 3–4",
         details:
-          "Digitize existing paper Udhar books, verify opening balances with store owner, and configure SMS alerts.",
+          "Digitize existing paper Udhar books, verify opening balances with store owner, and configure balance receipts.",
       },
       {
         phase: "Phase 3",
@@ -690,7 +690,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         id: "purchoon-ledger",
         slotNumber: "03",
         slotLabel: "Customer Udhar & Supplier Ledger",
-        title: "Digital Udhar Khata, Credit Limits & WhatsApp Ledger",
+        title: "Digital Udhar Khata & Credit Limits",
         subtitle: "Automated Customer Balance & Supplier Reconciliation",
         dimensions: "1600 × 900 (16:9)",
         src: "/images/products/purchoon-ledger.svg",
@@ -728,7 +728,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       "Multi-Campus Networks",
     ],
     tagline:
-      "Academic curriculum management, automated fee challans, grading, and parent portal.",
+      "Academic curriculum management, automated fee invoices, grading, and student records.",
     heroHeadline:
       "Bring Academic Operations, Administration, and School Management Together.",
     heroSubhead:
@@ -745,9 +745,9 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
     ],
     businessProblems: [
       {
-        problem: "Manual Fee Challan Preparation & Delayed Collections",
+        problem: "Manual Fee Invoice Preparation & Delayed Collections",
         impact:
-          "Accountants spend weeks generating printed bank vouchers manually, leading to delayed fees, uncollected late fines, and untracked sibling discounts.",
+          "Accountants spend weeks generating printed fee invoices manually, leading to delayed fees, uncollected late fines, and untracked sibling discounts.",
       },
       {
         problem: "Error-Prone Examination Marksheet Tabulation",
@@ -766,7 +766,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       },
     ],
     solutionOverview:
-      "CambridgeDesk centralizes the entire student academic lifecycle: from digital admissions and automated bank fee challan generation, to curriculum gradebook calculation, biometric attendance, and a mobile-friendly parent communication portal.",
+      "CambridgeDesk centralizes the entire student academic lifecycle: from digital admissions and fee invoice generation, to curriculum gradebook calculation, attendance management, and a LMS classrooms for students.",
     modules: [
       {
         title: "Student Admissions & Lifecycle Records",
@@ -781,10 +781,10 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         iconName: "GraduationCap",
       },
       {
-        title: "Automated Fee Challan & Accounts Engine",
-        desc: "Batch generate bank vouchers, track collections, and enforce automated fine rules.",
+        title: "Automated Fee Invoice & Accounts Engine",
+        desc: "Batch generate fee invoices, track collections, and enforce automated fine rules.",
         features: [
-          "1-click batch generation of 3-copy bank fee challans (Bank, School, Student)",
+          "1-click batch generation of batch fee invoices (Bank, School, Student)",
           "Customizable fee heads: Tuition, Lab, Computer, Transport, Annual Sports, Admission",
           "Automated sibling discount policies and merit-based scholarship concessions",
           "Daily bank scroll reconciliation and real-time defaulter tracking",
@@ -805,11 +805,11 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         iconName: "BookOpen",
       },
       {
-        title: "Biometric Attendance & Leave Management",
-        desc: "Automated morning attendance logging with instant SMS notifications to guardians.",
+        title: "Attendance & Leave Management",
+        desc: "Morning attendance logging with absence tracking.",
         features: [
-          "RFID card & biometric fingerprint integration for students and staff",
-          "Automated absence SMS notification sent to parents within 30 minutes of school gate close",
+          "Attendance recording for students and staff",
+          "Absences flagged for administration follow-up",
           "Teacher daily attendance register with period-by-period attendance tracking",
           "Student leave request portal with administrator approval workflow",
           "Monthly attendance percentage reporting for examination admit card eligibility",
@@ -821,7 +821,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         desc: "Real-time visibility into attendance, exam marks, homework assignments, and fee status.",
         features: [
           "Secure parent login with multi-child toggle in a single account",
-          "Digital fee challan download and instant payment status updates",
+          "Digital fee invoice download and instant payment status updates",
           "Daily homework notices, event calendar, and circular notifications",
           "Direct two-way messaging between parents and school administration",
           "Push notifications for exam dates, parent-teacher meetings, and emergencies",
@@ -852,16 +852,16 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       },
       {
         step: "02",
-        title: "Batch Monthly Fee Challan Dispatch",
-        desc: "Accounts department executes monthly billing run. System generates 1,200 PDF bank challans with QR codes, uploaded to parent portals.",
+        title: "Batch Monthly Fee Invoice Dispatch",
+        desc: "Accounts department executes monthly billing run. System generates 1,200 PDF fee invoices with QR codes, recorded against student accounts.",
         input: "Monthly billing execution",
-        output: "Bank vouchers & SMS alert to parents",
+        output: "Fee invoices recorded against student accounts",
       },
       {
         step: "03",
         title: "Daily Attendance & Academic Tracking",
-        desc: "Students tap RFID badge at entrance. Gate attendance updates immediately, triggering automated SMS to parents of unexcused absent students.",
-        input: "RFID / Biometric scan",
+        desc: "Attendance is recorded for the day, and unexcused absences are flagged for administration follow-up.",
+        input: "Attendance record",
         output: "Class roster attendance & parent alerts",
       },
       {
@@ -874,7 +874,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
     ],
     featureOutcomes: [
       {
-        feature: "Automated Bank Fee Challan Generation",
+        feature: "Fee Invoice Generation",
         operationalShift:
           "Eliminates weeks of manual paper calculation and voucher writing.",
         businessOutcome:
@@ -888,7 +888,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
           "Generates report cards from recorded marks and grading rules.",
       },
       {
-        feature: "Automated Absence SMS Alerts",
+        feature: "Absence Tracking",
         operationalShift:
           "Dispatches automated notices to guardians immediately after school gates close.",
         businessOutcome:
@@ -909,9 +909,9 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         "Hybrid Setup: Local attendance/cashier workstation + Central cloud portal",
       ],
       hardware: [
-        "Biometric Fingerprint / RFID Card Readers (TCP/IP network enabled)",
-        "High-Speed Heavy Duty Laser Printers for Batch Challan Printing",
-        "SMS Gateway API Integration for Instant Parent Alerts",
+        "Attendance register setup confirmed during onboarding",
+        "Laser printers for batch fee invoice printing",
+        "Communication templates for school notices",
       ],
       security: [
         "Strict Role-Based Permissions (Principal, Accountant, Teacher, Parent, Student)",
@@ -920,7 +920,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       ],
       database: "PostgreSQL with enterprise multi-tenant isolation",
       offlineCapability:
-        "Local attendance capture and fee counters continue operating during internet outages.",
+        "Offline behavior has not been verified in a live tenant. Ask us to confirm the current behavior for your deployment.",
     },
     onboardingProcess: [
       {
@@ -946,10 +946,10 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       },
       {
         phase: "Phase 4",
-        title: "Parent Portal Launch & Live Term Kickoff",
+        title: "Term Kickoff & Live Operations",
         time: "Week 5 Onward",
         details:
-          "Distribute parent login credentials, launch automated fee challans, and provide on-site technical support for first term.",
+          "Distribute parent login credentials, launch automated fee invoices, and provide on-site technical support for first term.",
       },
     ],
     faqs: [
@@ -960,21 +960,21 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
           "Yes. CambridgeDesk has pre-built grading schemes for Cambridge assessment rubrics (A*, A, B, C, D, E, U) alongside percentage and GPA grading frameworks. Schools can customize grade boundaries according to internal academic policies.",
       },
       {
-        question: "How does batch fee challan generation work?",
+        question: "How does batch fee invoice generation work?",
         answer:
-          "Accounts staff can generate 3-part bank challans (Student copy, Bank copy, School copy) for the entire student body with one click. The system automatically computes tuition, lab fees, individual sibling concessions, and previous outstanding arrears.",
+          "Accounts staff can generate fee invoices (Student copy, Bank copy, School copy) for the entire student body with one click. The system automatically computes tuition, lab fees, individual sibling concessions, and previous outstanding arrears.",
       },
       {
         question:
           "Can parents view their children's progress on mobile phones?",
         answer:
-          "Yes. CambridgeDesk includes a responsive web and mobile portal where parents can log in securely to view real-time attendance, daily homework, upcoming examination schedules, downloadable report cards, and fee challan vouchers.",
+          "Yes. CambridgeDesk includes a responsive web and mobile portal where parents can log in securely to view real-time attendance, daily homework, upcoming examination schedules, downloadable report cards, and fee invoice vouchers.",
       },
       {
         question:
-          "Does the system integrate with school biometric attendance machines?",
+          "Does the system integrate with school attendance management machines?",
         answer:
-          "Yes. CambridgeDesk integrates with standard network-enabled RFID card readers and biometric fingerprint devices. Attendance logs sync automatically, and unexcused absence SMS alerts can be dispatched to parents automatically.",
+          "Attendance and leave are recorded in CambridgeDesk for students and staff, with absence tracking for administration follow-up.",
       },
       {
         question:
@@ -991,8 +991,8 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       "Unlike generic CRM tools adapted for schools, CambridgeDesk was designed specifically for academic institutions. It bridges the gap between classroom teaching, examination marksheet tabulation, and administrative fee collection into one coherent system.",
     differentiatorFeatures: [
       "Specialized Cambridge & Board grading schemes with GPA conversion",
-      "Batch 3-copy bank fee challan generation with automated late fines",
-      "Immediate absence alerts dispatched to parents via SMS gateway",
+      "Batch fee invoice generation with late-fee rules",
+      "Absence records for guardian follow-up",
       "Multi-campus executive reporting with strict departmental permissions",
     ],
     screenshots: [
@@ -1027,12 +1027,12 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       {
         id: "cambridge-challan",
         slotNumber: "03",
-        slotLabel: "Fee Challan & Banking System",
-        title: "3-Copy Automated Bank Fee Challan Generation",
+        slotLabel: "Fee Invoice System",
+        title: "Batch Fee Invoice Generation",
         subtitle: "Bank Copy, School Copy, Student Copy & Barcodes",
         dimensions: "1600 × 900 (16:9)",
         src: "/images/products/cambridge-challan.svg",
-        altText: "CambridgeDesk 3-Copy Automated Bank Fee Challan Generator",
+        altText: "CambridgeDesk Batch Fee Invoice Generator",
         caption:
           "Batch fee voucher generation with automatic sibling concessions, late payment fines, and direct bank reconciliation integration.",
         category: "Fee & Finance",
@@ -1040,13 +1040,13 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       {
         id: "cambridge-director",
         slotNumber: "04",
-        slotLabel: "Multi-Campus Console & Parent Portal",
-        title: "Executive Director Multi-Campus Overview & Parent App",
+        slotLabel: "Multi-Campus Console & Student Records",
+        title: "Executive Director Multi-Campus Overview",
         subtitle: "Cross-Campus Performance & Instant Attendance Push",
         dimensions: "1200 × 800 (16:10)",
         src: "/images/products/cambridge-director.svg",
         altText:
-          "CambridgeDesk Multi-Campus Director Telemetry and Parent Portal",
+          "CambridgeDesk Multi-Campus Director Overview",
         caption:
           "Central head-office command dashboard aggregating tuition collection, teacher workload, and parent mobile application communications.",
         category: "Governance & Mobile",
@@ -1244,7 +1244,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
     technicalSpecs: {
       deployment: [
         "Windows Desktop Station (High-speed local database for sub-second counter response)",
-        "Hybrid Setup: Offline-capable POS counters + Cloud central synchronization",
+        "Deployment setup confirmed during onboarding",
         "Multi-Branch Central Server (PostgreSQL on AWS / GCP / Private Cloud)",
       ],
       hardware: [
@@ -1260,7 +1260,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       ],
       database: "PostgreSQL / SQLite with automated local and cloud backups",
       offlineCapability:
-        "Offline-capable dispensing and billing, with records syncing when connectivity returns.",
+        "Offline behavior has not been verified in a live tenant. Ask us to confirm the current behavior for your deployment.",
     },
     onboardingProcess: [
       {
@@ -1321,7 +1321,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         question:
           "Can Pharmacy ERP work without an active internet connection?",
         answer:
-          "Yes. The local dispensary counter supports offline workflows. Records can sync when connectivity returns.",
+          "Offline behavior has not been verified in a live tenant. Ask us to confirm the current behavior for your deployment.",
       },
     ],
     relatedProducts: ["storex-erp", "purchoon-erp", "qistmarket-erp"],
@@ -1601,7 +1601,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       database:
         "PostgreSQL with enterprise transaction isolation and audit logging",
       offlineCapability:
-        "Shop floor terminals continue logging work order progress during network disruptions.",
+        "Offline behavior has not been verified in a live tenant. Ask us to confirm the current behavior for your deployment.",
     },
     onboardingProcess: [
       {
@@ -1784,7 +1784,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       },
     ],
     solutionOverview:
-      "Qistmarket ERP is an enterprise hire-purchase platform featuring automated installment plan generation, KYC and guarantor digital profiling, mobile-friendly recovery officer route ledgers, automated SMS receipts, and aging defaulter escalation workflows.",
+      "Qistmarket ERP is an enterprise hire-purchase platform featuring automated installment plan generation, KYC and guarantor digital profiling, mobile-friendly recovery officer route ledgers, digital receipts, and aging defaulter escalation workflows.",
     modules: [
       {
         title: "Dynamic Installment Plan Generator & Schedule Engine",
@@ -1799,7 +1799,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         iconName: "Calculator",
       },
       {
-        title: "Customer KYC & Biometric / Guarantor Profiling",
+        title: "Customer KYC & Guarantor Profiling",
         desc: "Rigorous verification framework preventing identity fraud and non-performing contracts.",
         features: [
           "National Identity (CNIC / ID) verification with residential address mapping",
@@ -1816,7 +1816,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         features: [
           "Geographic recovery route assignment: group accounts by neighborhood and recovery zone",
           "Mobile-friendly collection portal: view due installments, customer phone, and address",
-          "Instant digital receipt generation sent to customer via SMS/WhatsApp upon cash collection",
+          "Digital receipt generation upon cash collection",
           "Real-time cash collection reconciliation during end-of-day officer branch handover",
           "Recovery agent performance metrics: collection percentage against assigned target",
         ],
@@ -1826,7 +1826,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         title: "Automated Reminders & Late Penalty Management",
         desc: "Automate customer communications and ensure fair, consistent penalty enforcement.",
         features: [
-          "Automated SMS/WhatsApp payment due reminders 3 days before scheduled due date",
+          "Payment due reminder records before the scheduled due date",
           "Configurable grace period rules before late payment penalty activation",
           "Automated daily/monthly late fine calculation added to outstanding installment balance",
           "Special penalty waiver approval workflow with designated Manager authorization",
@@ -1839,7 +1839,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         desc: "Proactive aging bucket monitoring (30, 60, 90+ days) and asset repossession tracking.",
         features: [
           "Delinquency aging bucket analysis: 1–30 days, 31–60 days, 61–90 days, 90+ days overdue",
-          "Automated escalation triggers: from friendly SMS reminder to field visit to legal notice",
+          "Escalation tracking: from reminder to field visit to legal notice",
           "Asset repossession workflow: log repossession notice, warehouse intake, and resale valuation",
           "Legal notice generation with automated contract evidence compilation",
           "Blacklist registry sharing across all branches to prevent repeat default",
@@ -1885,7 +1885,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       {
         step: "04",
         title: "Monthly Recovery & Ledger Settlement",
-        desc: "Each month, customer pays via branch counter or field recovery agent. System updates ledger, sends SMS receipt, and adjusts aging metrics.",
+        desc: "Each month, customer pays via branch counter or field recovery agent. System updates the ledger, records the receipt, and adjusts aging metrics.",
         input: "Monthly installment tender",
         output: "Receipt & updated contract balance",
       },
@@ -1901,14 +1901,14 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       {
         feature: "Mobile Recovery Officer Routing",
         operationalShift:
-          "Provides field agents with digitized route lists and instant SMS receipts.",
+          "Provides field agents with digitized route lists and digital receipts.",
         businessOutcome:
           "Eliminates cash leakage and improves monthly field collection rates by 35%.",
       },
       {
         feature: "Automated Payment Reminders",
         operationalShift:
-          "Sends scheduled SMS notices before and on the installment due date.",
+          "Tracks reminder records before and on the installment due date.",
         businessOutcome:
           "Increases on-time monthly payments and reduces recovery officer dispatch loads.",
       },
@@ -1924,12 +1924,12 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       deployment: [
         "Cloud Enterprise Architecture (Secure multi-branch cloud hosting on AWS / GCP)",
         "Mobile-Responsive Web App for Field Recovery Officers (Android / iOS tablets and phones)",
-        "On-Premise Branch Gateway for offline cash collection receipt printing",
+        "Branch receipt printing for cash collections",
       ],
       hardware: [
         "Thermal Bluetooth Mobile Printers for Field Recovery Agents",
         "Document / CNIC Flatbed Scanners for customer identity archival",
-        "Biometric Thumbprint Scanners for customer contract authorization",
+        "Customer contract authorization records",
         "Standard Desktop POS Receipt Printers at branch cashier windows",
       ],
       security: [
@@ -1940,7 +1940,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       database:
         "PostgreSQL Enterprise with multi-branch synchronization and real-time replicas",
       offlineCapability:
-        "Mobile recovery officers can capture payments offline; records sync upon reconnection.",
+        "Offline behavior has not been verified in a live tenant. Ask us to confirm the current behavior for your deployment.",
     },
     onboardingProcess: [
       {
@@ -1969,7 +1969,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         title: "Live Branch Launch & Portfolio Monitoring",
         time: "Week 7 Onward",
         details:
-          "Go-live across all branch outlets, activate automated customer SMS gateways, and monitor Portfolio at Risk (PAR) metrics.",
+          "Go-live across all branch outlets, activate customer receipt records, and monitor Portfolio at Risk (PAR) metrics.",
       },
     ],
     faqs: [
@@ -1983,7 +1983,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         question:
           "Can field recovery officers collect cash and issue receipts at customers' homes?",
         answer:
-          "Yes. Recovery officers use a mobile-optimized interface showing their assigned daily customer route. When cash is collected, the officer taps 'Receive Payment,' and the system instantly dispatches an automated SMS/WhatsApp receipt to the customer's phone while updating the branch cash ledger.",
+          "Yes. Recovery officers use a mobile-optimized interface showing their assigned daily customer route. When cash is collected, the officer taps 'Receive Payment,' and the system records a digital receipt for the customer while updating the branch cash ledger.",
       },
       {
         question:
@@ -2013,7 +2013,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
     differentiatorFeatures: [
       "Dynamic installment schedule generator with tenure and markup options",
       "Digital KYC and guarantor verification vault with contract printing",
-      "Mobile-friendly field recovery routing with instant SMS receipting",
+      "Mobile-friendly field recovery routing with digital receipting",
       "Portfolio at Risk (PAR) monitoring and 30/60/90-day defaulter escalation",
     ],
     screenshots: [
@@ -2054,7 +2054,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         src: "/images/products/qistmarket-recovery.svg",
         altText: "Qistmarket ERP Field Recovery Routing and Delinquency Aging",
         caption:
-          "Field recovery dispatch module organizing daily customer visits by sector with automated client SMS reminders.",
+          "Field recovery dispatch module organizing daily customer visits by sector with client reminder records.",
         category: "Recovery & Aging",
       },
       {
@@ -2062,12 +2062,12 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         slotNumber: "04",
         slotLabel: "Mobile Recovery App & Repossession Audit",
         title: "Field Officer Bluetooth Receipts & Legal Repossession",
-        subtitle: "Doorstep Cash Collections & Instant Digital SMS Receipts",
+        subtitle: "Doorstep Cash Collections & Digital Receipts",
         dimensions: "1200 × 800 (16:10)",
         src: "/images/products/qistmarket-mobile.svg",
         altText: "Qistmarket ERP Mobile Recovery App and Doorstep Receipting",
         caption:
-          "Mobile field officer ledger generating real-time Bluetooth thermal slips and instant customer SMS collection confirmations.",
+          "Mobile field officer ledger generating real-time Bluetooth thermal slips and digital customer collection confirmations.",
         category: "Mobile Recovery",
       },
     ],

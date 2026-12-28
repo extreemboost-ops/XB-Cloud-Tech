@@ -239,15 +239,15 @@ export default function CambridgeRoleDashboards() {
       roleTitle: "School Accountant",
       targetUser: "Bursars, Cashiers & Finance Officers",
       focusArea:
-        "Fee Challan Batches, Bank File Imports & Ledger Reconciliations",
+        "Fee Invoice Batches & Ledger Reconciliations",
       primaryMetrics: [
-        { label: "Batch Challans", value: "1,286 Generated" },
+        { label: "Batch Fee Invoices", value: "1,286 Generated" },
         { label: "Cleared at Bank", value: "1,172 Paid" },
         { label: "Defaulter Notices", value: "48 Dispatched" },
         { label: "Bank Reconciliation", value: "Balanced" },
       ],
       keyResponsibilities: [
-        "Generate 3-copy bank fee challan vouchers with dynamic student barcodes",
+        "Generate fee invoices from student records",
         "Import daily bank clearance statement files to automatically mark vouchers as paid",
         "Manage sibling concessions, staff fee discounts, and partial payment plans",
       ],
@@ -263,7 +263,7 @@ export default function CambridgeRoleDashboards() {
             <div className="flex justify-between">
               <span>Monthly Batch Status:</span>
               <span className="text-emerald-400 font-bold">
-                December Tuition Challans Dispatched
+                December Tuition Invoices Generated
               </span>
             </div>
             <div className="flex justify-between">
@@ -283,7 +283,7 @@ export default function CambridgeRoleDashboards() {
         { label: "New Admissions", value: "64 Inquiries" },
         { label: "Transport Vans", value: "8 Routes Active" },
         { label: "Library Books Out", value: "148 Checked Out" },
-        { label: "RFID Cards Issued", value: "Complete" },
+        { label: "Attendance Records", value: "Complete" },
       ],
       keyResponsibilities: [
         "Admissions registration: inquiry tracking, admission tests, and enrollment files",

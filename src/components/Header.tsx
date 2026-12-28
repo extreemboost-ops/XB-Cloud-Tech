@@ -45,7 +45,7 @@ export const PRODUCTS_NAV = [
   {
     name: "CambridgeDesk",
     tagline: "School & College Management",
-    desc: "Admissions, fee automation, student grading, attendance & parent portal.",
+    desc: "Admissions, fee automation, student grading, attendance & student records.",
     badge: "Education",
     to: "/products/cambridgedesk",
     icon: GraduationCap,

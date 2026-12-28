@@ -145,7 +145,7 @@ const DEFAULT_NAVIGATION: GlobalNavigation = {
           id: "sub_cambridge",
           label: "CambridgeDesk ERP",
           href: "/products/cambridgedesk",
-          description: "School Lifecycle, Automated Fee Challans & LMS",
+          description: "School Lifecycle, Fee Invoices & LMS",
         },
         {
           id: "sub_pharmacy",
@@ -458,12 +458,12 @@ const DEFAULT_MEDIA: MediaAsset[] = [
   },
   {
     id: "med_10",
-    name: "CambridgeDesk Fee Challan",
+    name: "CambridgeDesk Fee Invoice",
     url: "/images/products/cambridgedesk-challan.svg",
     type: "svg",
     sizeBytes: 15800,
     dimensions: { width: 1600, height: 900 },
-    altText: "CambridgeDesk 3-Part Bank Fee Challan",
+    altText: "CambridgeDesk Fee Invoice",
     folder: "products",
     uploadedAt: "2026-11-15T12:00:00Z",
     usedInCount: 3,
@@ -487,7 +487,7 @@ const DEFAULT_MEDIA: MediaAsset[] = [
     type: "svg",
     sizeBytes: 13800,
     dimensions: { width: 1200, height: 800 },
-    altText: "CambridgeDesk Biometric RFID Student Attendance",
+    altText: "CambridgeDesk Student Attendance",
     folder: "products",
     uploadedAt: "2026-11-15T12:00:00Z",
     usedInCount: 2,
@@ -537,12 +537,12 @@ const DEFAULT_BLOG_ARTICLES: BlogArticle[] = [
       "Architecting Resilient Multi-Branch ERP Systems for Emerging Markets",
     slug: "architecting-resilient-multi-branch-erp-systems",
     excerpt:
-      "How offline-first synchronization, transactional integrity, and edge caching prevent catastrophic data loss in fluctuating connectivity environments.",
+      "How data synchronization and transactional integrity protect records in day-to-day operations.",
     content:
       "In emerging retail and wholesale economies, high-latency internet and power outages represent standard operating conditions rather than edge cases. This architecture paper dissects our event-sourcing SQLite edge replica design deployed across 1,200+ retail lanes.",
     author: { name: "Bilal Khan", role: "Principal Systems Architect" },
     category: "Architecture",
-    tags: ["Distributed Systems", "Offline First", "ERP", "PostgreSQL"],
+    tags: ["Distributed Systems", "ERP", "PostgreSQL"],
     featuredImage: "/images/products/storex-analytics.svg",
     readTimeMinutes: 7,
     status: "published",
@@ -552,13 +552,13 @@ const DEFAULT_BLOG_ARTICLES: BlogArticle[] = [
       metaTitle:
         "Architecting Resilient Multi-Branch ERP Systems | XB Cloud Tech",
       metaDescription:
-        "Deep dive into offline-first POS synchronization, transactional integrity, and edge caching for retail enterprises.",
+        "Deep dive into POS data synchronization and transactional integrity for retail enterprises.",
     },
   },
   {
     id: "art_2",
     title:
-      "Automating 3-Part Bank Challan Generation & Reconciliation at Scale",
+      "Automating Fee Invoice Generation & Reconciliation at Scale",
     slug: "automating-bank-challan-generation-at-scale",
     excerpt:
       "Eliminating fee fraud, duplicate receipts, and manual teller voucher stamping through dynamic Kuickpay and 1Link virtual IBAN routing.",
@@ -566,14 +566,14 @@ const DEFAULT_BLOG_ARTICLES: BlogArticle[] = [
       "School networks processing 50,000+ monthly fee vouchers face enormous reconciliation drag. Discover how CambridgeDesk integrates with national payment switches for sub-second verification.",
     author: { name: "Sarah Ahmed", role: "Fintech Solutions Lead" },
     category: "Fintech",
-    tags: ["Banking", "Challan", "Education ERP", "Payment Gateway"],
+    tags: ["Education ERP", "Fee Management"],
     featuredImage: "/images/products/cambridgedesk-challan.svg",
     readTimeMinutes: 5,
     status: "published",
     publishedAt: "2026-10-28T09:00:00Z",
     updatedAt: "2026-11-05T11:00:00Z",
     seo: {
-      metaTitle: "Automating 3-Part Bank Challan Generation | XB Cloud Tech",
+      metaTitle: "Automating Fee Invoice Generation | XB Cloud Tech",
       metaDescription:
         "Eliminating manual fee reconciliation with automated 1Link and virtual IBAN integrations.",
     },
@@ -867,7 +867,7 @@ const DEFAULT_PAGES: CMSPage[] = [
           headline:
             "Enterprise Software & Vertical ERP Systems Built for Heavy Operational Realities.",
           subheadline:
-            "XB Cloud Tech engineers specialized ERP platforms, offline-resilient retail POS networks, automated school operating systems, and bespoke multi-tenant SaaS.",
+            "XB Cloud Tech engineers specialized ERP platforms, retail POS systems, automated school operating systems, and bespoke multi-tenant SaaS.",
           primaryCta: "Explore Enterprise Products",
           primaryLink: "/products",
           secondaryCta: "Schedule Architecture Call",

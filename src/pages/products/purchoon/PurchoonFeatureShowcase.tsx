@@ -41,7 +41,7 @@ export default function PurchoonFeatureShowcase() {
         "Top 50 loose item hotkeys (Rice, Sugar, Lentils, Spices, Ghee)",
         "Reverse price calculator: enter cash amount to auto-compute grams",
         "Split payment settlement: part cash, part customer Udhar khata",
-        "offline desktop operation: counter never halts during broadband outages",
+        "counter billing workflow for daily shop operations",
       ],
       visualComponent: (
         <div className="bg-slate-900 text-white rounded-2xl p-5 border border-slate-800 space-y-4 font-mono text-xs shadow-xl">
@@ -242,7 +242,7 @@ export default function PurchoonFeatureShowcase() {
       bullets: [
         "1-click credit (Udhar) checkout during counter billing",
         "Automated printed balance disclosure on every customer receipt",
-        "WhatsApp / SMS balance reminder dispatch with 1 click",
+        "Balance reminder records for customer follow-up",
         "Defaulter warning alerts when balance exceeds authorized days",
         "Khata ledger statement printing in clean Urdu and English formats",
       ],
@@ -303,7 +303,7 @@ export default function PurchoonFeatureShowcase() {
           <div className="bg-emerald-950/60 border border-emerald-800/80 p-2.5 rounded-lg flex items-center justify-between text-[11px] text-emerald-300">
             <span>Customer WhatsApp Receipt:</span>
             <span className="font-bold underline cursor-pointer">
-              Sent via SMS/WA
+              Receipt Recorded
             </span>
           </div>
         </div>

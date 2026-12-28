@@ -19,7 +19,7 @@ const AboutPage = () => (
           <p className="text-sm uppercase tracking-widest text-primary font-bold mb-3">What we do</p>
           <h2 className="text-h2 mb-5">Software for the work businesses do every day.</h2>
           <p className="text-body text-neutral-600 mb-4">Our ERP products bring day-to-day records and processes into connected workflows. We also develop custom software for requirements that need a purpose-built system.</p>
-          <p className="text-body text-neutral-600">The product details focus on operational needs such as offline POS, Khata/Udhar ledgers, weight-based inventory, fee challans, batch and expiry tracking, bills of materials, and instalment recovery.</p>
+          <p className="text-body text-neutral-600">The product details focus on operational needs such as POS billing, Khata/Udhar ledgers, weight-based inventory, fee invoices, batch and expiry tracking, bills of materials, and instalment recovery.</p>
         </div>
         <div className="grid grid-cols-2 gap-3">
           {[

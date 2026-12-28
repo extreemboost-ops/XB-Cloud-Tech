@@ -38,9 +38,9 @@ export default function CambridgeHero() {
 
   // Simulation sequence:
   // 0: Academic overview
-  // 1: Attendance & Biometric Gate Sync
+  // 1: Attendance & Attendance Records
   // 2: Examination Performance & Gradebook
-  // 3: 3-Copy Bank Challan Batch Generation
+  // 3: Fee Invoice Batch Generation
   useEffect(() => {
     if (!isPlaying) return
     const interval = setInterval(() => {
@@ -178,7 +178,7 @@ export default function CambridgeHero() {
                       </div>
                       <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
                         <span className="text-[10px] text-slate-400 uppercase tracking-wider block">
-                          Bank Fee Clearance
+                          Fee Collection
                         </span>
                         <span className="text-sm font-bold text-[#00D4FF] font-mono">
                           91.2% Paid
@@ -206,17 +206,17 @@ export default function CambridgeHero() {
                               {animStep === 0 &&
                                 "Academic Term 1 Executive Health"}
                               {animStep === 1 &&
-                                "Biometric Gate Sync & Attendance SMS"}
+                                "Attendance & Leave Records"}
                               {animStep === 2 &&
                                 "Examination Marksheet & Cambridge GPA"}
                               {animStep === 3 &&
-                                "3-Copy Automated Bank Fee Challans"}
+                                "Batch Fee Invoices"}
                             </div>
                             <span className="text-xs text-slate-400 font-mono">
                               {animStep === 0 &&
                                 "Active Class: Grade 9, 10, O-Level & A-Level"}
                               {animStep === 1 &&
-                                "Live GSM Gateway: 42 Absence SMS Dispatched"}
+                                "Attendance: 42 Absences Recorded"}
                               {animStep === 2 &&
                                 "Grading Scheme: A*, A, B, C, D, E, U Thresholds"}
                               {animStep === 3 &&
@@ -258,7 +258,7 @@ export default function CambridgeHero() {
                         {animStep === 1 && (
                           <div className="space-y-1.5 text-slate-300">
                             <div className="flex justify-between">
-                              <span>Turnstile Gate Check:</span>
+                              <span>Attendance Check:</span>
                               <span className="text-emerald-400">
                                 1,240 Swipes Logged (07:45 - 08:15)
                               </span>
@@ -272,7 +272,7 @@ export default function CambridgeHero() {
                             <div className="flex justify-between">
                               <span>Parent Absence Alert:</span>
                               <span className="text-emerald-400 font-bold">
-                                SMS Sent at 08:30 AM
+                                Absence Recorded 08:30 AM
                               </span>
                             </div>
                           </div>
@@ -304,7 +304,7 @@ export default function CambridgeHero() {
                         {animStep === 3 && (
                           <div className="space-y-1.5 text-slate-300">
                             <div className="flex justify-between">
-                              <span>Batch Challan Run:</span>
+                              <span>Batch Fee Invoice Run:</span>
                               <span className="text-white">
                                 December 2026 Tuition Cycle
                               </span>

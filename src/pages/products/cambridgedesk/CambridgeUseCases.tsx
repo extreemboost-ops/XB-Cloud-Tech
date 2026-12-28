@@ -35,13 +35,13 @@ export default function CambridgeUseCases() {
       level: "Pre-K to Matriculation / Middle",
       icon: Layers,
       challenge:
-        "Manual handwriting of 3-copy bank fee challans every month wastes weeks of staff time, while unannounced absences cause parental friction.",
+        "Manual handwriting of batch fee invoices every month wastes weeks of staff time, while unannounced absences cause parental friction.",
       solution:
-        "1-click batch generation of 3-copy bank vouchers with dynamic student barcodes and automated biometric turnstile absence SMS alerts.",
+        "1-click batch generation of fee invoices with dynamic student barcodes and attendance and absence records.",
       keyModules: [
-        "3-Copy Fee Challans",
-        "Biometric Gate Sync",
-        "Parent SMS Alerts",
+        "Fee Invoices",
+        "Attendance Records",
+        "Absence Records",
       ],
     },
     {

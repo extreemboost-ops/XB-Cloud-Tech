@@ -24,11 +24,11 @@ export default function CambridgeFaqSection() {
     },
     {
       q: "Can schools manage student attendance?",
-      a: "Yes. It supports manual period attendance as well as direct integration with biometric turnstiles and RFID card readers, automatically dispatching absence notification SMS alerts to guardians.",
+      a: "Yes. It supports attendance and leave management for students and staff, with absence tracking for administration follow-up.",
     },
     {
       q: "Does it include fee management?",
-      a: "Yes. CambridgeDesk features automated batch generation of standardized 3-copy bank deposit slips (Bank Copy, School Copy, Student Copy) with dynamic student barcodes, late surcharges, and sibling concessions.",
+      a: "Yes. CambridgeDesk generates fee invoices in bulk by class, with fee plans, concessions, and late-fee rules applied from student records.",
     },
     {
       q: "Can different school staff use different dashboards?",
@@ -36,7 +36,7 @@ export default function CambridgeFaqSection() {
     },
     {
       q: "Does it support parent communication?",
-      a: "Yes. The platform includes a direct GSM SMS gateway for absence notifications, holiday alerts, and digital circulars, alongside a student portal for homework and grades.",
+      a: "Yes. Communication templates support school notices and circulars, alongside LMS classrooms for homework and grades.",
     },
     {
       q: "Can CambridgeDesk be customized for our school's specific policies?",

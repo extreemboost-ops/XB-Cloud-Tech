@@ -336,7 +336,7 @@ export const SEO_REGISTRY: Record<string, PageSEOMetadata> = {
   "/industries/education": {
     title: "School & Academic Software Solutions | XB Cloud Tech",
     description:
-      "Connected campus lifecycle management, 1-click batch bank fee challans, Cambridge marksheet grading engines, and biometric attendance SMS alerts.",
+      "Connected campus lifecycle management, batch fee invoices, Cambridge marksheet grading engines, and attendance and leave management.",
     canonicalUrl: `${BASE_URL}/industries/education`,
     ogType: "website",
   },
@@ -393,7 +393,7 @@ export const SEO_REGISTRY: Record<string, PageSEOMetadata> = {
   "/lp/cambridgedesk-schools": {
     title: "CambridgeDesk | School Management & Academic ERP Demo",
     description:
-      "Schedule a CambridgeDesk demo. Batch bank fee challan generation, Cambridge grading marksheets, and parent portal.",
+      "Schedule a CambridgeDesk demo. Batch fee invoice generation, Cambridge grading marksheets, and student records.",
     canonicalUrl: `${BASE_URL}/products/cambridgedesk`,
     noIndex: true,
   },

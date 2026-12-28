@@ -54,11 +54,11 @@ export default function PurchoonBenefits() {
     },
     {
       icon: ShieldCheck,
-      title: "Counter Offline Autonomy",
+      title: "Counter Billing Workflow",
       subtitle: "Local Database Resilience",
       description:
-        "The counter supports offline billing workflows with local records syncing when connectivity returns.",
-      tag: "Offline Billing Workflow",
+        "Counter billing workflows are confirmed for your deployment during the demo.",
+      tag: "Counter Billing",
     },
   ]
 
@@ -165,13 +165,13 @@ export default function PurchoonBenefits() {
 
             <div className="pt-4 md:pt-0">
               <div className="text-3xl sm:text-4xl font-extrabold text-amber-400 font-mono mb-1">
-                Offline
+                Counter
               </div>
               <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
-                Counter Resilience
+                Billing Workflow
               </div>
               <div className="text-[11px] text-slate-500 mt-1">
-                No Broadband Dependency
+                Daily Shop Operations
               </div>
             </div>
           </div>

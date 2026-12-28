@@ -108,22 +108,22 @@ export default function PurchoonTechSpecs() {
               </ul>
             </div>
 
-            {/* Offline Resilience */}
+            {/* Connectivity */}
             <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-3">
               <div className="w-10 h-10 rounded-xl bg-cyan-50 text-[#00D4FF] flex items-center justify-center font-bold">
                 <HardDrive className="w-5 h-5" />
               </div>
               <h3 className="text-base font-bold text-[#0A0F1E]">
-                Offline Database
+                Database
               </h3>
               <ul className="space-y-2 text-xs text-slate-600">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>Offline Local SQLite / PostgreSQL</span>
+                  <span>SQLite / PostgreSQL</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>Offline-capable counter billing</span>
+                  <span>Counter billing workflow</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />

@@ -188,7 +188,7 @@ export const CAMPAIGNS_DATA: Record<string, CampaignData> = {
         },
         {
           title: "Digital Udhar Khata Ledger",
-          desc: "Replace lost paper diaries with authenticated digital balances, printed balance receipts, and SMS alerts.",
+          desc: "Replace lost paper diaries with authenticated digital balances and printed balance receipts.",
         },
         {
           title: "Wholesale Tier Pricing",
@@ -228,14 +228,14 @@ export const CAMPAIGNS_DATA: Record<string, CampaignData> = {
     heroHeadline:
       "Bring Your School's Academic, Fee & Parent Communication Together.",
     heroSubhead:
-      "Manage student admissions, 1-click batch bank fee challan generation, Cambridge marksheet grading, and automated morning absence SMS alerts through one unified platform.",
+      "Manage student admissions, batch fee invoice generation, Cambridge marksheet grading, and attendance and absence records through one unified platform.",
     primaryCta: "Request a School Demo",
     benefits: [
-      "1-Click batch 3-copy bank fee challan generation (Student, Bank, School)",
+      "Batch fee invoice generation for all classes",
       "Automated sibling discount policies and scholarship concession rules",
       "Cambridge assessment rubrics (A* to U) and standard GPA grading engines",
-      "Gate RFID attendance with automated unexcused absence SMS to parents",
-      "Mobile-friendly parent portal for downloadable report cards and vouchers",
+      "Attendance and leave management in one system",
+      "Student records, report cards and fee invoices in one system",
     ],
     productBadge: "Academic ERP",
     color: "text-violet-500",
@@ -245,9 +245,9 @@ export const CAMPAIGNS_DATA: Record<string, CampaignData> = {
       desc: "Manual paperwork slows down academic terms and damages parent relationships:",
       problems: [
         {
-          problem: "Weeks Spent Preparing Monthly Bank Fee Vouchers",
+          problem: "Weeks Spent Preparing Monthly Fee Invoices",
           impact:
-            "Accountants spend hundreds of manual hours handwriting challans and reconciling bank scrolls.",
+            "Accountants spend hundreds of manual hours handwriting fee invoices and reconciling collections.",
         },
         {
           problem: "Error-Prone Term Examination Marksheets",
@@ -266,16 +266,16 @@ export const CAMPAIGNS_DATA: Record<string, CampaignData> = {
       desc: "CambridgeDesk automates the repetitive tasks so educators can focus on teaching:",
       features: [
         {
-          title: "Batch Bank Fee Challan Generation",
-          desc: "Generate 3-part bank vouchers with barcodes for the entire school in under 60 seconds.",
+          title: "Batch Fee Invoice Generation",
+          desc: "Generate fee invoices for the entire school from student records.",
         },
         {
           title: "Automated Grading & Report Cards",
           desc: "Input test scores and let the system compute weighted GPAs, rankings, and printable marksheets.",
         },
         {
-          title: "Instant Absence Alerts via SMS",
-          desc: "Gate attendance syncs with your SMS gateway, notifying parents within 30 minutes of school gate lock.",
+          title: "Absence Tracking",
+          desc: "Absences are recorded so administration can follow up with guardians.",
         },
         {
           title: "Multi-Campus Central Management",
@@ -379,7 +379,7 @@ export const CAMPAIGNS_DATA: Record<string, CampaignData> = {
       {
         question: "Can it run offline during internet outages?",
         answer:
-          "The local dispensary station supports offline counter billing and synchronises records when connectivity returns.",
+          "Offline behavior has not been verified in a live tenant. Ask us to confirm the current behavior for your deployment.",
       },
     ],
     whatsappNumber: siteConfig.contact.whatsappNumber,

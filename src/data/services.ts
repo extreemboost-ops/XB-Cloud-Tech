@@ -103,7 +103,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
         desc: "Lightning-fast user interfaces engineered for speed, low-latency data entry, and keyboard accessibility.",
         details: [
           "React, TypeScript, and modern desktop runtimes (Tauri / Electron)",
-          "Offline-first local caching for continued workflows during connectivity interruptions",
+          "Web-based access for day-to-day workflows",
           "High-density transactional grids with virtualized scrolling",
         ],
       },

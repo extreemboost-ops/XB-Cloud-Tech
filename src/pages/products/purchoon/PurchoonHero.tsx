@@ -131,7 +131,7 @@ export default function PurchoonHero() {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-left">
                 <div className="flex items-center gap-1.5 text-xs text-slate-700 bg-white/80 border border-slate-200 rounded-lg px-2.5 py-1.5 shadow-2xs">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  <span>Offline POS</span>
+                  <span>Counter POS</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-xs text-slate-700 bg-white/80 border border-slate-200 rounded-lg px-2.5 py-1.5 shadow-2xs">
                   <Scale className="w-3.5 h-3.5 text-[#0B5FFF] shrink-0" />

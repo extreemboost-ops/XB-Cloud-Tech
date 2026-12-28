@@ -298,7 +298,7 @@ export const AdminMediaPage: React.FC = () => {
                 <input
                   type="text"
                   required
-                  placeholder="e.g. CambridgeDesk RFID Gate"
+                  placeholder="e.g. CambridgeDesk Attendance"
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl"

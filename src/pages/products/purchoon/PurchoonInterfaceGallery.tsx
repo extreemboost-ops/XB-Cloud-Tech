@@ -113,7 +113,7 @@ export default function PurchoonInterfaceGallery() {
       tag: "Party Accounts",
       icon: CreditCard,
       description:
-        "Complete customer credit database with CNIC records, credit limit ceilings, running balance verification, and one-click WhatsApp/SMS statement dispatch.",
+        "Complete customer credit database with CNIC records, credit limit ceilings, running balance verification, and customer statement records.",
       renderInterface: () => (
         <div className="bg-[#0A0F1E] text-white p-5 rounded-xl font-mono text-xs space-y-4">
           <div className="flex justify-between items-center border-b border-slate-800 pb-2 text-slate-400">

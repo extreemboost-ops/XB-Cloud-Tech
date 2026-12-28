@@ -335,7 +335,7 @@ export default function CambridgeAcademicShowcase() {
       deliverables: [
         "Official 1-click batch PDF report card generation",
         "Teacher qualitative narrative remarks with spellcheck",
-        "Parent portal transcript access with tamper-proof verification QR",
+        "Transcript records with verification QR",
       ],
       sampleData: (
         <div className="space-y-2 text-xs font-mono">

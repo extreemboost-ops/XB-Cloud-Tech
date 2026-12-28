@@ -141,8 +141,8 @@ export default function CambridgeDemoSection() {
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     Our academic systems engineers will demonstrate curriculum
-                    mapping, 3-copy bank fee challan runs, examination marksheet
-                    tabulation, and biometric attendance setup customized for
+                    mapping, batch fee invoice runs, examination marksheet
+                    tabulation, and attendance setup customized for
                     your student body.
                   </p>
                 </div>
@@ -150,7 +150,7 @@ export default function CambridgeDemoSection() {
                 <div className="space-y-3 pt-2">
                   <div className="flex items-center gap-2.5 text-xs text-slate-700">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>3-copy bank challan layout customization</span>
+                    <span>fee invoice layout customization</span>
                   </div>
                   <div className="flex items-center gap-2.5 text-xs text-slate-700">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -365,7 +365,7 @@ export default function CambridgeDemoSection() {
                       </label>
                       <textarea
                         rows={2}
-                        placeholder="Mention curriculum wings (O-Level, Matric), bank fee partners, or biometric turnstiles..."
+                        placeholder="Mention curriculum wings (O-Level, Matric), fee structure, or attendance process..."
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         className="w-full p-3 rounded-xl border border-slate-300 text-xs text-slate-900 focus:border-[#0B5FFF] focus:ring-2 focus:ring-[#0B5FFF]/20 outline-none resize-none"

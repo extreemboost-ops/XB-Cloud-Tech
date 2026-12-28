@@ -33,23 +33,23 @@ export default function CambridgeOperationsShowcase() {
     {
       id: "fee",
       title: "Fee & Finance Management",
-      shortLabel: "1. Fee Challans",
+      shortLabel: "1. Fee Invoices",
       badge: "Financial Engine",
       icon: CreditCard,
       benefit: "Reduces fee reconciliation cycle from weeks to minutes.",
-      headline: "1-Click Batch Generation of 3-Copy Bank Fee Challans",
+      headline: "1-Click Batch Generation of Batch Fee Invoices",
       bullets: [
-        "Official 3-copy bank deposit slip layout: Bank Copy, School Copy, Student Copy",
+        "Fee invoice layout with student and class details",
         "Automated late fee fine calculation after due date threshold",
         "Automated sibling discount concessions and scholarship fee waivers",
         "Direct bank deposit file import (1LINK, standard Pakistani & international bank formats)",
-        "Defaulter escalation reports and automated parent reminder SMS",
+        "Defaulter escalation reports for fee follow-up",
       ],
       sampleUI: (
         <div className="bg-[#0A0F1E] text-white p-5 rounded-2xl border border-slate-800 space-y-4 font-mono text-xs shadow-xl">
           <div className="flex justify-between items-center border-b border-slate-800 pb-2 text-slate-400">
             <span className="text-[#00D4FF] font-bold">
-              3-COPY BANK FEE CHALLAN RUN
+              BATCH FEE INVOICE RUN
             </span>
             <span className="text-emerald-400">BARCODE VERIFIED</span>
           </div>
@@ -106,15 +106,15 @@ export default function CambridgeOperationsShowcase() {
       id: "attendance",
       title: "Attendance Management",
       shortLabel: "2. Attendance",
-      badge: "Biometric Integration",
+      badge: "Attendance Management",
       icon: Clock,
       benefit:
         "Notifies parents of unannounced absences within 30 minutes of school start.",
       headline:
-        "Biometric Turnstile Gate Synchronization & Instant SMS Gateway",
+        "Attendance Management & Absence Records",
       bullets: [
-        "Direct API integration with RFID card readers and biometric turnstiles",
-        "Automated parent SMS absence dispatch triggered at cutoff time (e.g. 08:30 AM)",
+        "Attendance and leave records for students and staff",
+        "Absence records available for administration follow-up",
         "Subject-wise class attendance logging for middle and senior schools",
         "Medical leave and official school event exemption logging",
         "Terminal attendance percentage calculation for exam eligibility validation",
@@ -122,7 +122,7 @@ export default function CambridgeOperationsShowcase() {
       sampleUI: (
         <div className="bg-[#0A0F1E] text-white p-5 rounded-2xl border border-slate-800 space-y-3 font-mono text-xs shadow-xl">
           <div className="flex justify-between items-center border-b border-slate-800 pb-2 text-slate-400">
-            <span className="text-white font-bold">BIOMETRIC GATE MONITOR</span>
+            <span className="text-white font-bold">ATTENDANCE MONITOR</span>
             <span className="text-emerald-400">08:30 AM CUTOFF LOGGED</span>
           </div>
 
@@ -147,7 +147,7 @@ export default function CambridgeOperationsShowcase() {
 
           <div className="bg-slate-950 p-2.5 rounded border border-slate-800 text-[10px] space-y-1">
             <div className="text-slate-400 uppercase">
-              Sample Automated SMS Dispatch
+              Sample Absence Record
             </div>
             <div className="text-slate-200 bg-slate-900 p-2 rounded border border-slate-700/80">
               "Dear Guardian, Student Hamza Tariq (O-Level 10-A) is marked
@@ -221,7 +221,7 @@ export default function CambridgeOperationsShowcase() {
         "Daily Assignment Dispatch, Submission Deadlines & Teacher Feedback",
       bullets: [
         "Teacher assignment posting with PDF/document attachment support",
-        "Daily homework summary feed pushed to parent portal & mobile app",
+        "Daily homework records in LMS classrooms",
         "Submission deadline tracking with missing homework alerts",
         "Extracurricular club activities and inter-house competition rosters",
       ],
@@ -266,18 +266,18 @@ export default function CambridgeOperationsShowcase() {
       badge: "Direct Engagement",
       icon: MessageSquare,
       benefit: "Builds parental trust with transparent academic visibility.",
-      headline: "Targeted SMS Broadcasts, Digital Circulars & Parent Portal",
+      headline: "Digital Circulars & Student Communication Records",
       bullets: [
         "Targeted messaging: Broadcast to entire school, specific wings, or single classes",
         "Digital circulars and parent-teacher meeting (PTM) appointment slots",
-        "Immediate emergency weather and holiday announcements via SMS",
+        "Emergency weather and holiday announcement records",
         "Parent inquiry logging with administrative resolution tracking",
       ],
       sampleUI: (
         <div className="bg-[#0A0F1E] text-white p-5 rounded-2xl border border-slate-800 space-y-3 font-mono text-xs shadow-xl">
           <div className="flex justify-between items-center border-b border-slate-800 pb-2 text-slate-400">
             <span className="text-white font-bold">
-              GSM SMS BROADCAST ENGINE
+              DIGITAL CIRCULAR RECORDS
             </span>
             <span className="text-emerald-400">GATEWAY CONNECTED</span>
           </div>
@@ -287,7 +287,7 @@ export default function CambridgeOperationsShowcase() {
             </span>
             <div className="text-slate-200">
               "Mid-Term Parent-Teacher Meeting (PTM) is scheduled for Saturday,
-              20 December. Book your teacher slot via the Parent Portal."
+              20 December. Book your teacher slot through the school office."
             </div>
             <div className="text-emerald-400 text-[10px] pt-1 flex justify-between">
               <span>Recipients: 1,286 Parents</span>
@@ -309,7 +309,7 @@ export default function CambridgeOperationsShowcase() {
         "Vehicle fleet records (Bus/Van registration, fitness certificates, road tax)",
         "Student route assignment with designated pickup and drop stops",
         "Driver and conductor credentials with emergency mobile contacts",
-        "Monthly transport fee billing synchronized directly with fee challans",
+        "Monthly transport fee billing synchronized directly with fee invoices",
       ],
       sampleUI: (
         <div className="bg-[#0A0F1E] text-white p-5 rounded-2xl border border-slate-800 space-y-2 text-xs font-mono shadow-xl">
@@ -410,7 +410,7 @@ export default function CambridgeOperationsShowcase() {
             <div className="flex justify-between p-1 bg-slate-900 rounded">
               <span>Accountant:</span>
               <span className="text-amber-400">
-                Challan & Ledger Access (No Grade Edit)
+                Fee Invoice & Ledger Access (No Grade Edit)
               </span>
             </div>
           </div>
@@ -483,7 +483,7 @@ export default function CambridgeOperationsShowcase() {
           </h2>
 
           <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-            From automated 3-copy bank fee challans to biometric attendance and
+            From automated batch fee invoices to attendance management and
             library book circulation, explore the 9 operational modules running
             daily campus administration.
           </p>
@@ -569,7 +569,7 @@ export default function CambridgeOperationsShowcase() {
                 Product interface preview
               </span>
               <h3 className="text-xl font-bold text-[#0A0F1E]">
-                CambridgeDesk • 3-Copy Automated Bank Fee Challan System
+                CambridgeDesk • Fee Invoice System
               </h3>
             </div>
             <span className="text-xs font-mono text-slate-500">
@@ -580,13 +580,13 @@ export default function CambridgeOperationsShowcase() {
             slot={{
               id: "cambridge-challan",
               slotNumber: "03",
-              slotLabel: "Fee Challan & Banking System",
-              title: "3-Copy Automated Bank Fee Challan Generation",
+              slotLabel: "Fee Invoice System",
+              title: "Batch Fee Invoice Generation",
               subtitle: "Bank Copy, School Copy, Student Copy & Barcodes",
               dimensions: "1600 × 900 (16:9)",
               src: "/images/products/cambridge-challan.svg",
               altText:
-                "CambridgeDesk 3-Copy Automated Bank Fee Challan Generator",
+                "CambridgeDesk Batch Fee Invoice Generator",
               caption:
                 "Batch fee voucher generation with automatic sibling concessions, late payment fines, and direct bank reconciliation integration.",
               category: "Fee & Finance",

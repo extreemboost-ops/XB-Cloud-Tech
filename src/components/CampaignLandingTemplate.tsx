@@ -216,7 +216,7 @@ export default function CampaignLandingTemplate({
 
               <div className="pt-2 flex items-center gap-4 text-xs text-neutral-400 font-mono">
                 <span className="flex items-center gap-1 text-emerald-400">
-                  <Check className="w-4 h-4" /> Offline-capable workflows
+                  <Check className="w-4 h-4" /> Confirm connectivity in demo
                 </span>
                 <span>•</span>
                 <span>Discuss licensing terms with our team</span>

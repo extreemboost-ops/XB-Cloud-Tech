@@ -60,7 +60,7 @@ export default function CambridgeInterfaceGallery() {
             </div>
             <div className="bg-slate-900 p-2.5 rounded border border-slate-800 text-center">
               <span className="text-[10px] text-slate-400 block">
-                CHALLAN REVENUE
+                FEE REVENUE
               </span>
               <span className="font-bold text-[#00D4FF] text-sm">
                 91.2% Cleared
@@ -93,17 +93,17 @@ export default function CambridgeInterfaceGallery() {
     },
     {
       id: "challans",
-      title: "3-Copy Bank Fee Challan Batch Generator",
+      title: "Batch Fee Invoice Generator",
       category: "Finance & Accounts",
       tag: "Voucher Engine",
       icon: CreditCard,
       description:
-        "Standardized 3-copy deposit vouchers (Bank Copy, School Copy, Student Copy) featuring student barcodes, sibling concessions, late fine thresholds, and direct bank reconciliations.",
+        "Fee invoices generated in bulk by class, with sibling concessions and late-fee rules applied from student records.",
       renderInterface: () => (
         <div className="bg-[#0A0F1E] text-white p-5 rounded-xl font-mono text-xs space-y-4">
           <div className="flex justify-between items-center border-b border-slate-800 pb-2 text-slate-400">
             <span className="text-white font-bold">
-              MONTHLY TUITION CHALLAN BATCH
+              MONTHLY TUITION INVOICE BATCH
             </span>
             <span className="text-emerald-400">1,286 VOUCHERS COMPILED</span>
           </div>
@@ -192,17 +192,17 @@ export default function CambridgeInterfaceGallery() {
     },
     {
       id: "attendance-ui",
-      title: "Biometric Attendance & Absence SMS Log",
+      title: "Attendance & Absence Log",
       category: "Student Safety",
       tag: "GSM Gateway",
       icon: Clock,
       description:
-        "Direct turnstile biometric gate logs synchronizing daily attendance and triggering immediate automated parent absence notifications.",
+        "Daily attendance records with absence tracking for school administration.",
       renderInterface: () => (
         <div className="bg-[#0A0F1E] text-white p-5 rounded-xl font-mono text-xs space-y-4">
           <div className="flex justify-between items-center border-b border-slate-800 pb-2 text-slate-400">
-            <span className="text-white font-bold">GATE SWIPE & SMS LOGS</span>
-            <span className="text-[#00D4FF]">LIVE TURNSTILE</span>
+            <span className="text-white font-bold">ATTENDANCE LOGS</span>
+            <span className="text-[#00D4FF]">LIVE ATTENDANCE</span>
           </div>
 
           <div className="space-y-2 text-[11px]">
@@ -216,7 +216,7 @@ export default function CambridgeInterfaceGallery() {
             </div>
             <div className="bg-rose-950/60 p-2 rounded border border-rose-800/80 flex justify-between text-rose-300">
               <span>08:30 AM - Card #8944 (Absentee Flagged)</span>
-              <span className="font-bold">SMS Sent to Parent</span>
+              <span className="font-bold">Absence Recorded</span>
             </div>
           </div>
         </div>
@@ -392,7 +392,7 @@ export default function CambridgeInterfaceGallery() {
                 Product interface preview
               </span>
               <h3 className="text-xl font-bold text-[#0A0F1E]">
-                CambridgeDesk • Multi-Campus Executive Director & Parent Portal
+                CambridgeDesk • Multi-Campus Executive Director Overview
               </h3>
             </div>
             <span className="text-xs font-mono text-slate-500">
@@ -403,13 +403,13 @@ export default function CambridgeInterfaceGallery() {
             slot={{
               id: "cambridge-director",
               slotNumber: "04",
-              slotLabel: "Multi-Campus Console & Parent Portal",
-              title: "Executive Director Multi-Campus Overview & Parent App",
+              slotLabel: "Multi-Campus Console & Student Records",
+              title: "Executive Director Multi-Campus Overview",
               subtitle: "Cross-Campus Performance & Instant Attendance Push",
               dimensions: "1200 × 800 (16:10)",
               src: "/images/products/cambridge-director.svg",
               altText:
-                "CambridgeDesk Multi-Campus Director Telemetry and Parent Portal",
+                "CambridgeDesk Multi-Campus Director Overview",
               caption:
                 "Central head-office command dashboard aggregating tuition collection, teacher workload, and parent mobile application communications.",
               category: "Governance & Mobile",

@@ -339,7 +339,7 @@ export const DesignSystemEditorPage: React.FC = () => {
                   >
                     Enterprise Product
                   </span>
-                  <span className="text-xs text-slate-400">Offline-First</span>
+                  <span className="text-xs text-slate-400">Web-Based</span>
                 </div>
                 <h4 className="font-bold text-slate-900 text-sm mb-1">
                   Storex POS Platform

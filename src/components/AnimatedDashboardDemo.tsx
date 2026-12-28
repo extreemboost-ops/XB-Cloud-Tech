@@ -90,8 +90,8 @@ const PRODUCTS: DemoProduct[] = [
     query: "Student / class",
     steps: [
       "Search a sample student or class",
-      "Open the sample fee challan",
-      "Review the challan amount and due",
+      "Open the sample fee invoice",
+      "Review the invoice amount and due",
       "Generate a sample receipt",
       "See the sample fee dashboard update",
       "View the illustrative owner report",

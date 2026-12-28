@@ -248,7 +248,7 @@ export default function ProductDirectoryPage() {
                       On-Prem
                     </span>
                     <span className="px-2 py-0.5 rounded bg-neutral-100">
-                      Offline Ready
+                      Web-Based Access
                     </span>
                   </div>
 
@@ -324,7 +324,7 @@ export default function ProductDirectoryPage() {
                   <th className="p-4">Target Sector</th>
                   <th className="p-4">Primary Differentiator</th>
                   <th className="p-4">Inventory Model</th>
-                  <th className="p-4">Offline POS</th>
+                  <th className="p-4">Connectivity</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-200">
@@ -360,7 +360,7 @@ export default function ProductDirectoryPage() {
                     </td>
                     <td className="p-4">
                       <span className="inline-flex items-center gap-1 text-emerald-600 font-bold">
-                        <CheckCircle2 className="w-3.5 h-3.5" /> Offline-capable workflows
+                        <CheckCircle2 className="w-3.5 h-3.5" /> Confirm connectivity in demo
                       </span>
                     </td>
                   </tr>

@@ -14,9 +14,9 @@ export default function CambridgeBusinessValue() {
     {
       icon: CreditCard,
       title: "Automated Fee Reconciliation",
-      subtitle: "3-Copy Bank Challan Engine",
+      subtitle: "Fee Invoice Engine",
       description:
-        "Replaces manual handwritten voucher preparation. Accountants generate batch 3-copy deposit slips with dynamic barcodes and import daily bank clearance statements in minutes.",
+        "Replaces manual handwritten voucher preparation. Accountants generate batch fee invoices from student records and track collections in one system.",
       tag: "Immediate Cash Velocity",
     },
     {
@@ -30,9 +30,9 @@ export default function CambridgeBusinessValue() {
     {
       icon: Clock,
       title: "30-Minute Absence Parent Notifications",
-      subtitle: "Biometric Turnstile Synchronization",
+      subtitle: "Attendance Management",
       description:
-        "Gate turnstiles synchronize morning arrivals in real time. Unannounced absentees trigger automated SMS alerts to parents by 08:30 AM, elevating campus safety.",
+        "Morning attendance is recorded in the system, and absences are tracked for follow-up by school administration.",
       tag: "Parent Trust & Safety",
     },
     {
@@ -133,7 +133,7 @@ export default function CambridgeBusinessValue() {
                 1-Click
               </div>
               <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
-                Batch 3-Copy Challans
+                Batch Fee Invoices
               </div>
               <div className="text-[11px] text-slate-500 mt-1">
                 Bank, School & Student Slips
@@ -160,7 +160,7 @@ export default function CambridgeBusinessValue() {
                 Absence Alert Turnaround
               </div>
               <div className="text-[11px] text-slate-500 mt-1">
-                Automated Parent SMS Gateway
+                Absence Record Tracking
               </div>
             </div>
 

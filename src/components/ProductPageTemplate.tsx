@@ -303,7 +303,7 @@ function PurchoonSimulator() {
 // 3. CambridgeDesk Simulator
 
 function CambridgeDeskSimulator() {
-  const [tab, setTab] = useState<"challan" | "marksheet" | "sms">("challan")
+  const [tab, setTab] = useState<"invoice" | "marksheet" | "absence">("invoice")
 
   return (
     <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 text-white font-sans shadow-2xl">
@@ -315,7 +315,7 @@ function CambridgeDeskSimulator() {
           </span>
         </div>
         <div className="flex rounded-lg bg-neutral-950 p-1 border border-neutral-800">
-          {(["challan", "marksheet", "sms"] as const).map((t) => (
+          {(["invoice", "marksheet", "absence"] as const).map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}
@@ -325,21 +325,21 @@ function CambridgeDeskSimulator() {
                   : "text-neutral-400 hover:text-white"
               }`}
             >
-              {t === "challan"
-                ? "Bank Challan"
+              {t === "invoice"
+                ? "Fee Invoice"
                 : t === "marksheet"
                   ? "Marksheet GPA"
-                  : "Parent SMS"}
+                  : "Absence Record"}
             </button>
           ))}
         </div>
       </div>
 
-      {tab === "challan" && (
+      {tab === "invoice" && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
           <div className="space-y-3 font-mono text-xs">
             <div className="text-neutral-300 font-bold text-sm">
-              Automated 3-Copy Bank Challan Generator
+              Batch Fee Invoice Generator
             </div>
             <p className="text-neutral-400 leading-relaxed font-sans text-xs">
               System compiles tuition, lab fees, and automatically detects
@@ -383,10 +383,10 @@ function CambridgeDeskSimulator() {
               SAMPLE SCHOOL
             </div>
             <div className="text-center text-[9px] text-neutral-500 mb-2">
-              BANK CHALLAN — STUDENT COPY (HBL A/C 0921-9941-01)
+              FEE INVOICE — STUDENT COPY
             </div>
             <div className="grid grid-cols-2 gap-1 text-[9px] mb-2">
-              <div>Challan #: CD-NOV-8812</div>
+              <div>Invoice #: CD-NOV-8812</div>
               <div>Issue Date: 01-Nov-2026</div>
               <div>Due Date: 10-Nov-2026</div>
               <div>Late Fine: Rs. 500</div>
@@ -511,12 +511,12 @@ function CambridgeDeskSimulator() {
         </div>
       )}
 
-      {tab === "sms" && (
+      {tab === "absence" && (
         <div className="bg-neutral-950 border border-neutral-800 rounded-xl p-5 max-w-lg mx-auto space-y-3">
           <div className="flex items-center justify-between text-xs text-neutral-400">
-            <span>Automated Gateway: Telenor/Jazz Bulk SMS</span>
+            <span>Absence Record Summary</span>
             <span className="text-emerald-400 font-bold">
-              Delivered (08:34 AM)
+              Recorded (08:34 AM)
             </span>
           </div>
           <div className="p-4 bg-neutral-900 rounded-xl border border-neutral-700 text-xs text-neutral-200 font-mono leading-relaxed">
@@ -525,7 +525,7 @@ function CambridgeDeskSimulator() {
             School Admin at 021-3991823."
           </div>
           <div className="text-[11px] text-neutral-500 text-center font-sans">
-            Dispatched automatically 30 minutes after gate attendance lock.
+            Recorded for administration follow-up with guardians.
           </div>
         </div>
       )}
@@ -950,7 +950,7 @@ function QistmarketSimulator() {
             <div className="space-y-2 text-[11px]">
               <div className="flex items-center gap-2 text-emerald-400">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
-                <span>Primary Applicant CNIC & Biometric Verified</span>
+                <span>Primary Applicant CNIC Recorded</span>
               </div>
               <div className="flex items-center gap-2 text-emerald-400">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -970,8 +970,8 @@ function QistmarketSimulator() {
           </div>
 
           <div className="mt-4 pt-3 border-t border-neutral-800 text-[10px] text-neutral-400 space-y-1">
-            <div>• Automated SMS Due Reminder: 3 Days Prior</div>
-            <div>• Field Officer Mobile Receipt with Instant Client SMS</div>
+            <div>• Due Reminder Record: 3 Days Prior</div>
+            <div>• Field Officer Mobile Receipt with Digital Record</div>
           </div>
         </div>
       </div>

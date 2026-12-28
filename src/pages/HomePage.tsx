@@ -77,9 +77,9 @@ const PRODUCTS = [
       "Bring academic operations, administration, and learning together.",
     desc: "Unifies admissions, tuition fee automation, student grading, examination assessments, attendance, and parent communication.",
     highlights: [
-      "Fee vouchers, challans & online receipts",
+      "Fee invoices & payment receipts",
       "Curriculum & marksheet generation",
-      "Automated attendance & SMS alerts",
+      "Attendance & leave management",
       "Multi-branch campus administration",
     ],
     badge: "Education",
@@ -137,7 +137,7 @@ const PRODUCTS = [
       "Dynamic installment payment plan generator",
       "Monthly recovery agent route ledgers",
       "Guarantor verification & legal contracts",
-      "Automated SMS payment reminders & receipts",
+      "Payment reminder records & receipts",
     ],
     badge: "Fintech",
     icon: CreditCard,
@@ -198,7 +198,7 @@ const INDUSTRIES = [
   },
   {
     name: "Education & Schools",
-    desc: "Student admissions, automated tuition challans, Cambridge marksheet grading, and parent portals.",
+    desc: "Student admissions, automated tuition invoices, Cambridge marksheet grading, and student recordss.",
     productLink: "CambridgeDesk",
     to: "/industries/education",
     productTo: "/products/cambridgedesk",
@@ -219,7 +219,7 @@ const INDUSTRIES = [
   },
   {
     name: "Installment & Credit Commerce",
-    desc: "Flexible hire-purchase schedules, customer credit ledgers, recovery tracking, and SMS notices.",
+    desc: "Flexible hire-purchase schedules, customer credit ledgers, recovery tracking, and reminder records.",
     productLink: "Qistmarket ERP",
     to: "/industries/financial-services",
     productTo: "/products/qistmarket-erp",
@@ -281,7 +281,7 @@ const WORKFLOWS = [
   },
   {
     id: "school",
-    title: "School Fee Challan & Grading",
+    title: "School Fee Invoices & Grading",
     product: "CambridgeDesk",
     steps: [
       {
@@ -291,8 +291,8 @@ const WORKFLOWS = [
       },
       {
         step: "02",
-        title: "Attendance & SMS Dispatch",
-        text: "Daily biometric sync triggers instant absent notices to parents.",
+        title: "Attendance & Absence Records",
+        text: "Daily attendance records help administration track absences.",
       },
       {
         step: "03",
@@ -857,7 +857,7 @@ export default function HomePage() {
             {[
               { slug: "storex-erp", client: "Storex ERP", outcome: "Retail POS and stock", desc: "Barcode search, inventory records, customer Khata, supplier purchases, and reports.", badge: "Retail" },
               { slug: "purchoon-erp", client: "Purchoon ERP", outcome: "Weight-based grocery workflows", desc: "Support for loose-item sales, wholesale operations, and customer and supplier ledgers.", badge: "Grocery & wholesale" },
-              { slug: "cambridgedesk", client: "CambridgeDesk", outcome: "School administration", desc: "Student records, fee challans, gradebooks, and campus operations in one system.", badge: "Education" },
+              { slug: "cambridgedesk", client: "CambridgeDesk", outcome: "School administration", desc: "Student records, fee invoices, gradebooks, and campus operations in one system.", badge: "Education" },
             ].map((c, i) => (
               <div
                 key={i}

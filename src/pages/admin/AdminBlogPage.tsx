@@ -386,7 +386,7 @@ export const AdminBlogPage: React.FC = () => {
                 <input
                   type="text"
                   required
-                  placeholder="e.g. Distributed Database Consistency in Offline POS"
+                  placeholder="e.g. Distributed Database Consistency in POS Systems"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl"

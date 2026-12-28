@@ -430,7 +430,7 @@ export const VisualPageBuilderPage: React.FC = () => {
                         headline:
                           "Accelerate Operations With Modern Cloud Architecture",
                         subheadline:
-                          "Engineered for resilience, offline operations, and sub-second checkout throughput.",
+                          "Engineered for reliable day-to-day operations and fast checkout throughput.",
                         primaryCta: "Request Guided Demo",
                         primaryLink: "/contact",
                       })
@@ -449,7 +449,7 @@ export const VisualPageBuilderPage: React.FC = () => {
                           "Architected to deliver uncompromising operational reliability.",
                         features: [
                           {
-                            title: "Offline-First Replication",
+                            title: "Reliable Data Sync",
                             desc: "Continuous checkout without internet interruptions.",
                           },
                           {
