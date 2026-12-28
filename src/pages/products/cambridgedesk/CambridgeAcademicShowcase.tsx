@@ -288,7 +288,7 @@ export default function CambridgeAcademicShowcase() {
       deliverables: [
         "Configurable grade boundaries and percentile scales",
         "Automated grace marks and moderation audit logs",
-        "Batch marksheet compilation with zero spreadsheet formula errors",
+        "Batch marksheet compilation with grading formula checks",
       ],
       sampleData: (
         <div className="space-y-2 text-xs font-mono">
@@ -317,7 +317,7 @@ export default function CambridgeAcademicShowcase() {
           <div className="flex justify-between text-slate-300 pt-1">
             <span>Pass Percentage:</span>
             <span className="text-emerald-400 font-bold">
-              100% (28/28 Passed)
+              (28/28 Passed)
             </span>
           </div>
         </div>

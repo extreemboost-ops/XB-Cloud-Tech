@@ -248,7 +248,7 @@ export default function ServicePageTemplate({
       </section>
 
       {/* ── REAL USE CASES ──────────────────────────────────────────────── */}
-      <section className="py-20 px-6 bg-white border-b border-neutral-200">
+      {service.useCases.length > 0 && <section className="py-20 px-6 bg-white border-b border-neutral-200">
         <div className="max-w-[1200px] mx-auto space-y-12">
           <div className="max-w-2xl space-y-3">
             <div className="text-xs text-primary font-bold uppercase tracking-widest">
@@ -295,7 +295,7 @@ export default function ServicePageTemplate({
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* ── 4-STAGE DELIVERY PROCESS ────────────────────────────────────── */}
       <section className="py-20 px-6 bg-light-base border-b border-neutral-200">
@@ -308,7 +308,7 @@ export default function ServicePageTemplate({
               Predictable, Staged Execution
             </h2>
             <p className="text-sm text-neutral-600">
-              Clear timelines, weekly demonstrations, and zero surprises:
+              Delivery checkpoints and milestones are agreed for each project.
             </p>
           </div>
 
@@ -521,8 +521,7 @@ export default function ServicePageTemplate({
                   Inquiry Received
                 </h4>
                 <p className="text-xs text-neutral-300">
-                  Our engineering team will review your requirements and respond
-                  within 24 hours.
+                  Thank you. Contact us by email or WhatsApp to discuss your project requirements.
                 </p>
               </div>
             ) : (

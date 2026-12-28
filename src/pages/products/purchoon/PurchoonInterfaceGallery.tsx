@@ -118,7 +118,7 @@ export default function PurchoonInterfaceGallery() {
         <div className="bg-[#0A0F1E] text-white p-5 rounded-xl font-mono text-xs space-y-4">
           <div className="flex justify-between items-center border-b border-slate-800 pb-2 text-slate-400">
             <span className="text-white font-bold">
-              CUSTOMER LEDGER: HAJI ASLAM (#104)
+              CUSTOMER LEDGER: ACCOUNT #104
             </span>
             <span className="text-amber-400">CREDIT LIMIT: Rs. 25,000</span>
           </div>
@@ -287,7 +287,7 @@ export default function PurchoonInterfaceGallery() {
             <div className="flex justify-between">
               <span className="text-slate-400">Supplier:</span>
               <span className="text-white font-bold">
-                Al-Madina Mandi Commission Agents
+                Sample Supplier
               </span>
             </div>
             <div className="flex justify-between">
@@ -333,7 +333,7 @@ export default function PurchoonInterfaceGallery() {
       icon: DollarSign,
       headline: "Daily Cash Balancing & Expense Closure",
       description:
-        "Perform zero-drift cash drawer balancing at the close of every shift. Compare expected cash against actual counted currency to eliminate cashier leakage.",
+        "Review cash drawer totals at shift close by comparing expected cash with the amount counted.",
       renderInterface: () => (
         <div className="bg-[#0A0F1E] text-white p-5 rounded-xl font-mono text-xs space-y-4">
           <div className="flex justify-between items-center border-b border-slate-800 pb-2 text-slate-400">
@@ -476,11 +476,10 @@ export default function PurchoonInterfaceGallery() {
             <div className="pt-2">{currentScreen.renderInterface()}</div>
           </div>
 
-          {/* Internal TODO Notice clearly marked as illustrative preview */}
+          {/* Informative preview note */}
           <div className="px-6 py-3 bg-slate-950/80 border-t border-slate-800 text-center text-[10px] text-slate-500 font-mono">
             * Illustrative UI Preview • Based on Purchoon ERP v3.4 Desktop POS
             Specification
-            {/* TODO: Replace with live operational hardware lab photography upon physical POS deployment */}
           </div>
         </div>
 
@@ -511,19 +510,19 @@ export default function PurchoonInterfaceGallery() {
             </div>
           </div>
         )}
-        {/* ── SCREENSHOT SLOT 04: WHOLESALE BORI & WAREHOUSE ── */}
+        {/* Product interface preview */}
         <div className="mt-14 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
             <div>
               <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-[#0B5FFF] block">
-                Original Product Screenshot • Slot 04
+                Product interface preview
               </span>
               <h3 className="text-xl font-bold text-[#0A0F1E]">
                 Purchoon ERP • Wholesale Bori Receiving & Warehouse Stacking
               </h3>
             </div>
             <span className="text-xs font-mono text-slate-500">
-              Admin Replaceable Slot • 1600 × 900 (16:9)
+              Product interface preview • 1600 × 900 (16:9)
             </span>
           </div>
           <ProductScreenshotFrame

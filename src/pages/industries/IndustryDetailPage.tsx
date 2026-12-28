@@ -37,5 +37,5 @@ export default function IndustryDetailPage({
     )
   }
 
-  return <IndustryPageTemplate industry={industry} />
+  return <IndustryPageTemplate industry={{ ...industry, stats: [] }} />
 }

@@ -14,10 +14,10 @@ export default function PurchoonBenefits() {
   const benefits = [
     {
       icon: Scale,
-      title: "Zero Mental Rounding Errors",
+      title: "Weight-based Calculations",
       subtitle: "Reverse Price-to-Weight Engine",
       description:
-        "When customers purchase loose commodities by rupee amount (e.g. 'Rs. 100 worth of daal'), cashiers no longer perform manual division on pocket calculators. The system calculates exact grams instantly, stopping daily shrinkage.",
+        "When customers purchase loose commodities by amount, the system calculates a corresponding weight for the cashier to review.",
       tag: "Immediate Financial Safeguard",
     },
     {
@@ -30,10 +30,10 @@ export default function PurchoonBenefits() {
     },
     {
       icon: CreditCard,
-      title: "Eliminate Paper Khata Disputes",
+      title: "Review Customer Khata Balances",
       subtitle: "Authenticated Customer Ledgers",
       description:
-        "Paper credit notebooks get spilled on, misplaced, or disputed by customers. Purchoon prints the verified previous balance, current transaction, and new total balance directly onto every thermal receipt.",
+        "Purchoon records previous balance, current transaction, and updated balance for customer account review.",
       tag: "Audit-Ready Receivables",
     },
     {
@@ -41,7 +41,7 @@ export default function PurchoonBenefits() {
       title: "Accelerate Rush-Hour Counter Throughput",
       subtitle: "Direct RS232 Weighing Scale Sync",
       description:
-        "Items placed on the counter scale register their weight in the POS in 0.1 seconds without typing. Average customer checkout drops from 45 seconds to under 12 seconds.",
+        "Items placed on a connected counter scale can send weight values to the POS for billing.",
       tag: "Queue Elimination",
     },
     {
@@ -49,16 +49,16 @@ export default function PurchoonBenefits() {
       title: "True Landed Cost Accounting",
       subtitle: "Mandi Carriage & Commission Ledgers",
       description:
-        "Factoring freight, vehicle carriage, and commission charges directly into incoming grain sack lots ensures you always know your actual margin before offering wholesale discounts.",
+        "Record freight, vehicle carriage, and commission charges against incoming grain sack lots when calculating costs.",
       tag: "Accurate Profit Margins",
     },
     {
       icon: ShieldCheck,
-      title: "100% Counter Offline Autonomy",
+      title: "Counter Offline Autonomy",
       subtitle: "Local Database Resilience",
       description:
-        "No reliance on internet connectivity for sales counters. The cash register, scale sync, thermal printer, and cash drawer continue operating at full speed even during local broadband dropouts.",
-      tag: "Zero Downtime Guarantee",
+        "The counter supports offline billing workflows with local records syncing when connectivity returns.",
+      tag: "Offline Billing Workflow",
     },
   ]
 
@@ -142,23 +142,21 @@ export default function PurchoonBenefits() {
             </div>
 
             <div className="pt-4 md:pt-0">
-              <div className="text-3xl sm:text-4xl font-extrabold text-emerald-400 font-mono mb-1">
-                100%
-              </div>
+                <div className="text-3xl sm:text-4xl font-extrabold text-emerald-400 font-mono mb-1">Scale</div>
               <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
-                Gram-Level Accuracy
+                Weight-based Billing
               </div>
               <div className="text-[11px] text-slate-500 mt-1">
-                Zero Decimal Drift
+                Scale Integration
               </div>
             </div>
 
             <div className="pt-4 md:pt-0">
               <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono mb-1">
-                Zero
+                Khata
               </div>
               <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
-                Paper Khata Loss
+                Customer Ledger
               </div>
               <div className="text-[11px] text-slate-500 mt-1">
                 Authenticated Ledger Receipts
@@ -179,19 +177,19 @@ export default function PurchoonBenefits() {
           </div>
         </div>
 
-        {/* ── SCREENSHOT SLOT 03: CUSTOMER UDHAR & SUPPLIER LEDGER ── */}
+        {/* Product interface preview */}
         <div className="mt-14 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
             <div>
               <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-[#0B5FFF] block">
-                Original Product Screenshot • Slot 03
+                Product interface preview
               </span>
               <h3 className="text-xl font-bold text-[#0A0F1E]">
                 Purchoon ERP • Customer Udhar Khata & Supplier Account Ledger
               </h3>
             </div>
             <span className="text-xs font-mono text-slate-500">
-              Admin Replaceable Slot • 1600 × 900 (16:9)
+              Product interface preview • 1600 × 900 (16:9)
             </span>
           </div>
           <ProductScreenshotFrame

@@ -50,6 +50,21 @@ export function useProductContent(slug: string): ResolvedProductContent {
       heroSubhead: cmsProduct.description || staticProduct.heroSubhead,
       category: cmsProduct.category || staticProduct.category,
       color: cmsProduct.accentColor || staticProduct.color,
+      screenshots: staticProduct.screenshots?.map((fallback, index) => {
+        const slotNumber = Number(fallback.slotNumber) as 1 | 2 | 3 | 4
+        const override = cmsProduct.screenshots?.find(
+          (screenshot) => screenshot.slotNumber === slotNumber,
+        )
+        return override?.image
+          ? {
+              ...fallback,
+              src: override.image,
+              title: override.title || fallback.title,
+              caption: override.caption || fallback.caption,
+              dimensions: override.recommendedResolution || fallback.dimensions,
+            }
+          : fallback
+      }),
     }
   }, [staticProduct, cmsProduct])
 

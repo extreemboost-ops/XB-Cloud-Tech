@@ -1,3 +1,5 @@
+import { siteConfig } from "./siteConfig"
+
 export interface PageSEOMetadata {
   title: string
   description: string
@@ -11,9 +13,9 @@ export interface PageSEOMetadata {
 export const BASE_URL = "https://xbcloudtech.com"
 
 export const DEFAULT_SEO: PageSEOMetadata = {
-  title: "XB Cloud Tech | Enterprise Software House & SaaS/ERP Solutions",
+  title: "XB Cloud Tech | ERP and Custom Software",
   description:
-    "XB Cloud Tech engineers industry-specific ERP platforms, high-scale business management software, and custom digital systems that run business operations worldwide.",
+    "XB Cloud Tech builds ERP platforms and custom software for business workflows.",
   canonicalUrl: BASE_URL,
   ogType: "website",
   keywords: [
@@ -33,18 +35,20 @@ export const DEFAULT_SEO: PageSEOMetadata = {
     url: BASE_URL,
     logo: `${BASE_URL}/logo.png`,
     description:
-      "Enterprise software house and ERP provider engineering industry-specific platforms and custom digital systems.",
+      "ERP platforms and custom software for business operations.",
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: "+1-555-019-2834",
-      contactType: "customer service",
-      availableLanguage: ["English", "Urdu"],
+      telephone: siteConfig.contact.phone,
+      email: siteConfig.contact.email,
+      contactType: "sales inquiries",
     },
-    sameAs: [
-      "https://linkedin.com/company/xbcloudtech",
-      "https://twitter.com/xbcloudtech",
-      "https://github.com/xbcloudtech",
-    ],
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: `${siteConfig.contact.address.office}, ${siteConfig.contact.address.street}`,
+      addressLocality: siteConfig.contact.address.city,
+      postalCode: siteConfig.contact.address.postalCode,
+      addressCountry: siteConfig.contact.address.countryCode,
+    },
   },
 }
 
@@ -55,7 +59,7 @@ export const SEO_REGISTRY: Record<string, PageSEOMetadata> = {
   "/about": {
     title: "About Us | Enterprise Software Engineering | XB Cloud Tech",
     description:
-      "Learn about XB Cloud Tech's product-led engineering principles, leadership, global development hubs, and mission to engineer reliable software that runs business operations.",
+      "Learn about XB Cloud Tech's ERP products and custom software for business operations.",
     canonicalUrl: `${BASE_URL}/about`,
     ogType: "website",
     jsonLd: {
@@ -69,7 +73,7 @@ export const SEO_REGISTRY: Record<string, PageSEOMetadata> = {
   "/services": {
     title: "Enterprise Software Engineering Services | XB Cloud Tech",
     description:
-      "Explore full-spectrum IT and enterprise engineering capabilities: custom software, enterprise ERP, SaaS platforms, process automation, AI integration, and legacy modernization.",
+      "Explore ERP products and custom software services for business operations.",
     canonicalUrl: `${BASE_URL}/services`,
     ogType: "website",
   },
@@ -77,7 +81,7 @@ export const SEO_REGISTRY: Record<string, PageSEOMetadata> = {
   "/pricing": {
     title: "Transparent Pricing & Software Licensing | XB Cloud Tech",
     description:
-      "Review transparent pricing models, dedicated VPS hosting packages, on-premise licensing tiers, and custom software quotation guidelines with zero hidden fees.",
+      "Explore ERP pricing information and request a quote based on product and rollout requirements.",
     canonicalUrl: `${BASE_URL}/pricing`,
     ogType: "website",
   },
@@ -85,7 +89,7 @@ export const SEO_REGISTRY: Record<string, PageSEOMetadata> = {
   "/portfolio": {
     title: "Case Studies & Production Deployments | XB Cloud Tech",
     description:
-      "Verified client case studies and measurable production outcomes across retail, healthcare, financial services, and manufacturing software deployments.",
+      "Explore XB Cloud Tech ERP products and business software workflows.",
     canonicalUrl: `${BASE_URL}/portfolio`,
     ogType: "website",
   },
@@ -93,7 +97,7 @@ export const SEO_REGISTRY: Record<string, PageSEOMetadata> = {
   "/blog": {
     title: "Engineering Insights & System Architecture | XB Cloud Tech",
     description:
-      "In-depth technical articles, database architecture guides, retail POS engineering tutorials, and cloud infrastructure best practices from our systems engineers.",
+      "Buyer resources for ERP selection, implementation, and business software workflows.",
     canonicalUrl: `${BASE_URL}/blog`,
     ogType: "website",
   },
@@ -101,7 +105,7 @@ export const SEO_REGISTRY: Record<string, PageSEOMetadata> = {
   "/contact": {
     title: "Contact Enterprise Sales & Technical Support | XB Cloud Tech",
     description:
-      "Schedule a dedicated software demo or discuss your custom enterprise software requirements with senior systems engineers at XB Cloud Tech.",
+      "Request a product demonstration or discuss an ERP and custom software requirement with XB Cloud Tech.",
     canonicalUrl: `${BASE_URL}/contact`,
     ogType: "website",
   },
@@ -109,7 +113,7 @@ export const SEO_REGISTRY: Record<string, PageSEOMetadata> = {
   "/privacy": {
     title: "Privacy Policy & Data Protection Safeguards | XB Cloud Tech",
     description:
-      "Our corporate commitment to data privacy, GDPR compliance, encryption standards, and customer confidentiality.",
+      "Privacy information for people who contact XB Cloud Tech about ERP and custom software.",
     canonicalUrl: `${BASE_URL}/privacy`,
     ogType: "website",
   },
@@ -117,7 +121,7 @@ export const SEO_REGISTRY: Record<string, PageSEOMetadata> = {
   "/terms": {
     title: "Terms of Service & Software Licensing | XB Cloud Tech",
     description:
-      "Terms and conditions governing enterprise software licensing, maintenance agreements, SLAs, and customer responsibilities.",
+      "General terms for ERP product inquiries and custom software projects.",
     canonicalUrl: `${BASE_URL}/terms`,
     ogType: "website",
   },
@@ -132,9 +136,9 @@ export const SEO_REGISTRY: Record<string, PageSEOMetadata> = {
   },
 
   "/products/storex-erp": {
-    title: "Storex ERP | Retail Management & Multi-Branch POS Software",
+    title: "Storex ERP | Retail POS, Inventory & Khata",
     description:
-      "Connected retail POS with sub-second barcode scanning, multi-branch stock synchronization, supplier purchase orders, and customer credit (Khata) ledgers.",
+      "Retail POS with barcode search, inventory records, supplier purchases, customer khata, analytics and CSV report exports.",
     canonicalUrl: `${BASE_URL}/products/storex-erp`,
     ogType: "product",
     jsonLd: {
@@ -256,7 +260,7 @@ export const SEO_REGISTRY: Record<string, PageSEOMetadata> = {
   "/services/custom-software-development": {
     title: "Custom Software Engineering | Bespoke Applications | XB Cloud Tech",
     description:
-      "Tailored digital platforms built from scratch around your exact business logic with 100% source code ownership and zero recurring user license fees.",
+      "Custom digital platforms built around business workflows, with project ownership and licensing terms documented in the agreement.",
     canonicalUrl: `${BASE_URL}/services/custom-software-development`,
     ogType: "website",
   },
@@ -305,9 +309,9 @@ export const SEO_REGISTRY: Record<string, PageSEOMetadata> = {
 
   "/services/legacy-modernization": {
     title:
-      "Legacy System Modernization & Zero-Downtime Migration | XB Cloud Tech",
+      "Legacy System Modernization | XB Cloud Tech",
     description:
-      "Upgrade fragile Visual FoxPro, Access, or legacy desktop systems into modern PostgreSQL architectures with zero operational data loss.",
+      "Plan a staged modernization of legacy desktop systems and databases into a modern software architecture.",
     canonicalUrl: `${BASE_URL}/services/legacy-modernization`,
     ogType: "website",
   },
@@ -356,7 +360,7 @@ export const SEO_REGISTRY: Record<string, PageSEOMetadata> = {
   "/industries/distribution": {
     title: "Distribution, Transit & Fleet Software Solutions | XB Cloud Tech",
     description:
-      "Multi-depot stock transit verification, delivery vehicle loading manifests, and driver cash collection reconciliation with zero leaks.",
+      "Multi-depot stock transit verification, delivery manifests, and driver cash collection reconciliation workflows.",
     canonicalUrl: `${BASE_URL}/industries/distribution`,
     ogType: "website",
   },
@@ -371,9 +375,9 @@ export const SEO_REGISTRY: Record<string, PageSEOMetadata> = {
 
   // ── PAID CAMPAIGN LANDING PAGES (NOINDEX TO PREVENT CANONICAL CONFUSION) ────
   "/lp/storex-retail": {
-    title: "Storex Retail ERP | High-Speed POS & Stock Sync Demo",
+    title: "Storex Retail ERP | POS & Inventory Demo",
     description:
-      "Book a Storex ERP demo for your retail store. Sub-second barcode POS, multi-branch stock sync, and offline resilience.",
+      "Request a Storex ERP walkthrough for barcode search, inventory, customer khata, supplier purchases and reports.",
     canonicalUrl: `${BASE_URL}/products/storex-erp`,
     noIndex: true,
   },
@@ -413,7 +417,7 @@ export const SEO_REGISTRY: Record<string, PageSEOMetadata> = {
   "/lp/custom-enterprise-software": {
     title: "Custom Enterprise Software Engineering Scoping Call",
     description:
-      "Schedule an architectural scoping workshop with senior systems engineers. Bespoke business applications with 100% IP ownership.",
+      "Discuss custom business applications and project ownership terms with the XB Cloud Tech team.",
     canonicalUrl: `${BASE_URL}/services/custom-software-development`,
     noIndex: true,
   },
@@ -421,7 +425,7 @@ export const SEO_REGISTRY: Record<string, PageSEOMetadata> = {
   "/lp/custom-erp-development": {
     title: "Custom Enterprise Software Engineering Scoping Call",
     description:
-      "Schedule an architectural scoping workshop with senior systems engineers. Bespoke business applications with 100% IP ownership.",
+      "Discuss custom business software requirements and project ownership terms with our team.",
     canonicalUrl: `${BASE_URL}/services/custom-software-development`,
     noIndex: true,
   },

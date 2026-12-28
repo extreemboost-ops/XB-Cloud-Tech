@@ -31,7 +31,7 @@ export const AdminFormsPage: React.FC = () => {
           submittedAt: lead.created_at, sourceUrl: lead.source_path,
           status: lead.status === "new" ? "unread" : lead.status === "contacted" ? "contacted" : lead.status === "spam" ? "archived" : lead.status === "qualified" ? "read" : "archived",
           data: {name: lead.name, email: lead.email, phone: lead.phone, company: lead.company,
-            product: lead.product, service: lead.service, businessType: lead.business_type,
+            product: lead.product, package: lead.package, service: lead.service, intent: lead.intent, businessType: lead.business_type,
             message: lead.message, utm: lead.utm, adClickIds: lead.ad_click_ids},
         }))
         setSubmissions(mapped)
@@ -82,6 +82,9 @@ export const AdminFormsPage: React.FC = () => {
       "Email",
       "Phone",
       "Company",
+      "Product",
+      "Package",
+      "Intent",
       "Source URL",
       "Status",
     ]
@@ -93,6 +96,9 @@ export const AdminFormsPage: React.FC = () => {
       `"${s.data.email || ""}"`,
       `"${s.data.phone || ""}"`,
       `"${s.data.company || ""}"`,
+      `"${s.data.product || ""}"`,
+      `"${s.data.package || ""}"`,
+      `"${s.data.intent || ""}"`,
       s.sourceUrl,
       s.status,
     ])
@@ -295,6 +301,17 @@ export const AdminFormsPage: React.FC = () => {
                     <span className="font-bold text-slate-800 flex items-center gap-1.5">
                       <Building className="w-3.5 h-3.5 text-slate-400" />
                       <span>{selectedSubm.data.company}</span>
+                    </span>
+                  </div>
+                )}
+
+                {(selectedSubm.data.product || selectedSubm.data.package || selectedSubm.data.intent) && (
+                  <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                    <span className="text-[10px] text-slate-400 font-semibold uppercase block mb-1">
+                      Product & Intent
+                    </span>
+                    <span className="font-semibold text-slate-700">
+                      {[selectedSubm.data.product, selectedSubm.data.package, selectedSubm.data.intent].filter(Boolean).join(" · ")}
                     </span>
                   </div>
                 )}

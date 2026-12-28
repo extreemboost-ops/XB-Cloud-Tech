@@ -285,12 +285,12 @@ export default function CambridgeExamExperience() {
           </p>
         </div>
 
-        {/* ── SCREENSHOT SLOT 02: CAMBRIDGE GRADEBOOK & MARKSHEETS ── */}
+        {/* Product interface preview */}
         <div className="mt-14 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
             <div>
               <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-[#0B5FFF] block">
-                Original Product Screenshot • Slot 02
+                Product interface preview
               </span>
               <h3 className="text-xl font-bold text-[#0A0F1E]">
                 CambridgeDesk • Cambridge O/A-Level Gradebook & Candidate
@@ -298,7 +298,7 @@ export default function CambridgeExamExperience() {
               </h3>
             </div>
             <span className="text-xs font-mono text-slate-500">
-              Admin Replaceable Slot • 1600 × 900 (16:9)
+              Product interface preview • 1600 × 900 (16:9)
             </span>
           </div>
           <ProductScreenshotFrame

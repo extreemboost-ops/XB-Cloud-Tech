@@ -350,11 +350,10 @@ export default function CambridgeInterfaceGallery() {
             <div className="pt-2">{currentScreen.renderInterface()}</div>
           </div>
 
-          {/* Internal TODO Notice clearly marked as illustrative preview */}
+          {/* Informative preview note */}
           <div className="px-6 py-3 bg-slate-950/80 border-t border-slate-800 text-center text-[10px] text-slate-500 font-mono">
             * Illustrative UI Preview • Based on CambridgeDesk Academic ERP
             Specification
-            {/* TODO: Replace with live campus deployment screenshots upon completion of on-site photography */}
           </div>
         </div>
 
@@ -385,19 +384,19 @@ export default function CambridgeInterfaceGallery() {
             </div>
           </div>
         )}
-        {/* ── SCREENSHOT SLOT 04: MULTI-CAMPUS DIRECTOR & PARENT PORTAL ── */}
+        {/* Product interface preview */}
         <div className="mt-14 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
             <div>
               <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-[#0B5FFF] block">
-                Original Product Screenshot • Slot 04
+                Product interface preview
               </span>
               <h3 className="text-xl font-bold text-[#0A0F1E]">
                 CambridgeDesk • Multi-Campus Executive Director & Parent Portal
               </h3>
             </div>
             <span className="text-xs font-mono text-slate-500">
-              Admin Replaceable Slot • 1200 × 800 (16:10)
+              Product interface preview • 1200 × 800 (16:10)
             </span>
           </div>
           <ProductScreenshotFrame

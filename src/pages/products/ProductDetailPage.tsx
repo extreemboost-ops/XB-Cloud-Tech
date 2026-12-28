@@ -4,6 +4,8 @@ import PurchoonPage from "./PurchoonPage"
 import CambridgeDeskPage from "./CambridgeDeskPage"
 import { PRODUCTS_DATA } from "../../data/products"
 import { AlertTriangle, ArrowRight } from "lucide-react"
+import ProductPricingSection from "../../components/ProductPricingSection"
+import { useProductContent } from "../../hooks/useProductContent"
 
 export default function ProductDetailPage({
   slugOverride,
@@ -17,6 +19,7 @@ export default function ProductDetailPage({
   const pathSlug = location.pathname.split("/").filter(Boolean).pop()
   const slug = slugOverride || paramSlug || pathSlug
   const product = slug ? PRODUCTS_DATA[slug] : undefined
+  const { product: resolvedProduct } = useProductContent(slug || "")
 
   if (!product) {
     return (
@@ -40,12 +43,12 @@ export default function ProductDetailPage({
   }
 
   if (slug === "purchoon-erp") {
-    return <PurchoonPage />
+    return <><PurchoonPage /><ProductPricingSection product={product} /></>
   }
 
   if (slug === "cambridgedesk") {
-    return <CambridgeDeskPage />
+    return <><CambridgeDeskPage /><ProductPricingSection product={product} /></>
   }
 
-  return <ProductPageTemplate product={product} />
+  return <ProductPageTemplate product={resolvedProduct} />
 }

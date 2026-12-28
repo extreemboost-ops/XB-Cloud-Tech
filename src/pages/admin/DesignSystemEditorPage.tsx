@@ -424,8 +424,7 @@ export const DesignSystemEditorPage: React.FC = () => {
                   Real-Time Operational Resilience
                 </h5>
                 <p className="text-slate-400 text-xs">
-                  Zero data loss architecture guaranteed across all active
-                  lanes.
+                  Resilience and data-handling terms are defined for each project.
                 </p>
               </div>
             </div>

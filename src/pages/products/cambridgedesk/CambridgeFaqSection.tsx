@@ -44,7 +44,7 @@ export default function CambridgeFaqSection() {
     },
     {
       q: "How can a school request a live demonstration?",
-      a: "You can request a demonstration by filling out the consultation form below, or by contacting our enterprise engineering team directly via WhatsApp at +1 (555) 019-2834.",
+      a: `You can request a demonstration using the form below or contact us on WhatsApp at ${siteConfig.contact.phoneDisplay}.`,
     },
   ]
 
@@ -131,3 +131,4 @@ export default function CambridgeFaqSection() {
     </section>
   )
 }
+import { siteConfig } from "../../../data/siteConfig"

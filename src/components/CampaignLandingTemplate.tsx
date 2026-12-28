@@ -15,6 +15,7 @@ import {
 import { CampaignData } from "../data/campaigns"
 import ProductPageTemplate from "./ProductPageTemplate"
 import { PRODUCTS_DATA } from "../data/products"
+import { siteConfig } from "../data/siteConfig"
 
 interface CampaignLandingTemplateProps {
   campaign: CampaignData
@@ -122,7 +123,7 @@ export default function CampaignLandingTemplate({
   }
 
   // Pre-fill WhatsApp message link
-  const whatsappUrl = `https://wa.me/${campaign.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(
     campaign.whatsappPreFill,
   )}`
 
@@ -215,10 +216,10 @@ export default function CampaignLandingTemplate({
 
               <div className="pt-2 flex items-center gap-4 text-xs text-neutral-400 font-mono">
                 <span className="flex items-center gap-1 text-emerald-400">
-                  <Check className="w-4 h-4" /> 100% Offline Resilience
+                  <Check className="w-4 h-4" /> Offline-capable workflows
                 </span>
                 <span>•</span>
-                <span>Zero Per-Seat License Fees</span>
+                <span>Discuss licensing terms with our team</span>
                 <span>•</span>
                 <span>Fast Onboarding</span>
               </div>
@@ -237,7 +238,7 @@ export default function CampaignLandingTemplate({
                   </h3>
                   <p className="text-xs text-neutral-400">
                     See how the software handles your specific items and daily
-                    workflow in 20 minutes.
+                    workflow during a guided walkthrough.
                   </p>
                 </div>
 
@@ -245,18 +246,16 @@ export default function CampaignLandingTemplate({
                   <div className="py-8 px-6 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl text-center space-y-3">
                     <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto" />
                     <h4 className="text-lg font-bold text-white">
-                      Demo Request Confirmed!
+                      Demo Request Received
                     </h4>
                     <p className="text-xs text-neutral-300 leading-relaxed">
                       Thank you,{" "}
                       <span className="font-bold text-white">
                         {formData.name || "Customer"}
                       </span>
-                      . Our systems engineer will contact you at{" "}
-                      <span className="font-bold text-white">
-                        {formData.phone}
-                      </span>{" "}
-                      within 2 business hours.
+                      . Our team will contact you using the details provided
+                      to agree on a suitable demo time. This request does not
+                      book a time automatically.
                     </p>
                     <div className="text-[11px] text-neutral-400 font-mono pt-2 border-t border-emerald-500/20">
                       Attribution parameters captured & logged.
@@ -361,13 +360,13 @@ export default function CampaignLandingTemplate({
                       disabled={submitting}
                       className="w-full py-3.5 bg-primary hover:bg-primary/90 text-white rounded-xl font-bold text-xs transition-all shadow-md cursor-pointer flex items-center justify-center gap-1.5 mt-2"
                     >
-                      <Calendar className="w-4 h-4 text-secondary" /> Confirm My
+                      <Calendar className="w-4 h-4 text-secondary" /> Request a
                       Demo Walkthrough
                     </button>
 
                     <div className="flex items-center justify-between text-[11px] text-neutral-500 pt-2">
                       <span className="flex items-center gap-1">
-                        <Lock className="w-3 h-3" /> 100% Confidential
+                        <Lock className="w-3 h-3" /> Privacy policy applies
                       </span>
                       <span>No Spam Guarantee</span>
                     </div>
@@ -535,7 +534,7 @@ export default function CampaignLandingTemplate({
             Stop Relying on Broken Registers & Manual Books
           </h2>
           <p className="text-sm md:text-base text-neutral-300 max-w-xl mx-auto leading-relaxed">
-            Schedule your live 20-minute demonstration today, or speak directly
+            Request a guided demonstration, or speak directly
             with an implementation specialist via WhatsApp.
           </p>
 

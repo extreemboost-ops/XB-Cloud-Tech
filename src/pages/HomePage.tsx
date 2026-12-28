@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { siteConfig } from "../data/siteConfig"
 import {
   ShoppingBag,
   Store,
@@ -32,16 +33,16 @@ const PRODUCTS = [
     id: "storex",
     slug: "storex-erp",
     name: "Storex ERP",
-    category: "Retail & Multi-Branch POS",
+    category: "Retail POS & Inventory",
     tagline: "Take control of your store, stock, and business operations.",
-    desc: "Connected retail platform with real-time inventory synchronization, barcode POS, supplier purchase orders, and multi-store customer ledgers.",
+    desc: "Retail platform with barcode search, inventory records, supplier purchases, customer khata and reports.",
     highlights: [
-      "Multi-branch real-time stock sync",
-      "Barcode POS with receipt designer",
-      "Supplier purchase & return ledgers",
-      "Customer credit (Udhar) tracking",
+      "Barcode search and product grid",
+      "Inventory and low-stock indicators",
+      "Supplier purchases and payable balances",
+      "Customer khata and due dates",
     ],
-    badge: "Popular",
+    badge: "Retail",
     icon: ShoppingBag,
     color: "from-blue-600 to-indigo-600",
     iconColor: "text-blue-500 bg-blue-500/10",
@@ -92,7 +93,7 @@ const PRODUCTS = [
     slug: "pharmacy-erp",
     name: "Pharmacy ERP",
     category: "Healthcare & Drug Dispensary",
-    tagline: "Zero-error drug dispensing, expiry alerts, and medical retail.",
+    tagline: "Medicine inventory, expiry alerts, and pharmacy workflows.",
     desc: "Complete pharmacy software featuring mandatory batch number tracking, expiry date alarms, formula lookups, and distributor invoices.",
     highlights: [
       "Batch number & expiry date safety locks",
@@ -180,7 +181,7 @@ const CAPABILITIES = [
   },
   {
     title: "Legacy Modernization & Cloud",
-    desc: "Zero-downtime database upgrades, automated cloud deployment pipelines, and high-availability database replication.",
+    desc: "Planned database upgrades and deployment pipeline improvements.",
     icon: Repeat,
     to: "/services/legacy-modernization",
   },
@@ -393,10 +394,10 @@ export default function HomePage() {
             {/* Operational Indicators */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-14 pt-12 border-t border-white/10">
               {[
-                { n: "6 Core", l: "Ready ERP Platforms" },
-                { n: "99.99%", l: "Target Operational SLA" },
-                { n: "Zero", l: "Vendor Lock-in" },
-                { n: "Full-Stack", l: "Dedicated Engineering" },
+                { n: "6", l: "ERP Platforms" },
+                { n: `${siteConfig.metrics.yearsInBusiness}+`, l: "Years Building Software" },
+                { n: `${siteConfig.metrics.deployments}+`, l: "Deployments" },
+                { n: `${siteConfig.metrics.teamSize}`, l: "Team Members" },
               ].map((s, i) => (
                 <div key={i} className="text-center">
                   <div className="text-2xl md:text-3xl font-bold text-white mb-1 font-mono">
@@ -426,9 +427,8 @@ export default function HomePage() {
               Ready-to-Deploy ERP Platforms
             </h2>
             <p className="text-neutral-600 text-base md:text-lg leading-relaxed">
-              Tested, production-grade business management solutions designed
-              for specific industry workflows. Deploy on your private cloud or
-              on-premise infrastructure.
+              Business management solutions designed around specific industry
+              workflows, from retail checkout to school fee collection.
             </p>
           </div>
 
@@ -478,7 +478,7 @@ export default function HomePage() {
                       onClick={() => navigate(prod.actionRoute)}
                       className="w-full py-2.5 px-3 bg-primary text-white rounded-xl text-xs font-bold hover:bg-primary/90 transition-all shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
                     >
-                      <Calendar className="w-3.5 h-3.5 text-secondary" /> Book
+                      <Calendar className="w-3.5 h-3.5 text-secondary" /> Request
                       Demo
                     </button>
                     <button
@@ -681,26 +681,10 @@ export default function HomePage() {
             {/* Credibility Metric Cards */}
             <div className="grid grid-cols-2 gap-4">
               {[
-                {
-                  icon: <Award className="w-7 h-7" />,
-                  n: "8+ Years",
-                  l: "Engineering Experience",
-                },
-                {
-                  icon: <Building2 className="w-7 h-7" />,
-                  n: "500+",
-                  l: "Business Deployments",
-                },
-                {
-                  icon: <Globe className="w-7 h-7" />,
-                  n: "3 Hubs",
-                  l: "Global Delivery Team",
-                },
-                {
-                  icon: <Star className="w-7 h-7" />,
-                  n: "99.99%",
-                  l: "Production Reliability",
-                },
+                { icon: <Award className="w-7 h-7" />, n: `${siteConfig.metrics.yearsInBusiness}`, l: "Years in Business" },
+                { icon: <Building2 className="w-7 h-7" />, n: `${siteConfig.metrics.deployments}+`, l: "Deployments" },
+                { icon: <Globe className="w-7 h-7" />, n: `${siteConfig.metrics.teamSize}`, l: "Team Members" },
+                { icon: <Star className="w-7 h-7" />, n: "ERP", l: "Built for Operations" },
               ].map((s, i) => (
                 <div
                   key={i}
@@ -832,7 +816,7 @@ export default function HomePage() {
               {
                 n: "04",
                 title: "Deployment & Support",
-                desc: "Data migration, on-site or remote staff training, zero-downtime cutover, and 24/7 SLA maintenance.",
+                desc: "Data migration planning, staff training, deployment coordination, and ongoing support options.",
               },
             ].map((p, idx) => (
               <div
@@ -859,41 +843,25 @@ export default function HomePage() {
         <div className="max-w-[1200px] mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <div className="text-xs text-primary font-bold uppercase tracking-widest mb-3">
-              Proven Outcomes
+              ERP Workflows
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-4 tracking-tight">
-              Built for Scale &amp; High Availability
+              Software shaped around daily work
             </h2>
             <p className="text-neutral-600 text-base md:text-lg">
-              Read how organizations leverage XB Cloud Tech platforms to reduce
-              overhead and eliminate downtime.
+              Explore the operational workflows supported by our ERP platforms.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              {
-                client: "ShopGlobal Enterprise",
-                outcome: "5x Traffic Spike Handled with Zero Downtime",
-                desc: "Automated Kubernetes scaling and Storex ERP integration supported peak sales without degraded performance.",
-                badge: "Retail",
-              },
-              {
-                client: "MediCore Health Network",
-                outcome: "100% HIPAA & Batch Compliance",
-                desc: "Centralized patient records and pharmacy batch expiry workflows across 14 hospital dispensaries.",
-                badge: "Healthcare",
-              },
-              {
-                client: "FinEdge Capital Platform",
-                outcome: "Sub-second Ledger Reconciliation",
-                desc: "Custom automated loan recovery engine tracking installment schedules with automated SMS compliance.",
-                badge: "Fintech",
-              },
+              { slug: "storex-erp", client: "Storex ERP", outcome: "Retail POS and stock", desc: "Barcode search, inventory records, customer Khata, supplier purchases, and reports.", badge: "Retail" },
+              { slug: "purchoon-erp", client: "Purchoon ERP", outcome: "Weight-based grocery workflows", desc: "Support for loose-item sales, wholesale operations, and customer and supplier ledgers.", badge: "Grocery & wholesale" },
+              { slug: "cambridgedesk", client: "CambridgeDesk", outcome: "School administration", desc: "Student records, fee challans, gradebooks, and campus operations in one system.", badge: "Education" },
             ].map((c, i) => (
               <div
                 key={i}
-                onClick={() => navigate("/portfolio")}
+                onClick={() => navigate(`/products/${c.slug}`)}
                 className="bg-light-base rounded-2xl p-8 border border-neutral-200 hover:border-primary/40 hover:shadow-lg transition-all cursor-pointer flex flex-col group"
               >
                 <div className="text-xs font-bold text-primary uppercase tracking-wider mb-3">
@@ -906,10 +874,8 @@ export default function HomePage() {
                   {c.desc}
                 </p>
                 <div className="pt-4 border-t border-neutral-200 flex items-center justify-between text-xs font-semibold">
-                  <span className="text-neutral-500">{c.client}</span>
-                  <span className="text-primary flex items-center gap-1 group-hover:gap-1.5 transition-all">
-                    Read study <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
+                  <span className="text-neutral-500">Product workflow</span>
+                  <span className="text-primary flex items-center gap-1 group-hover:gap-1.5 transition-all">Explore product <ArrowRight className="w-3.5 h-3.5" /></span>
                 </div>
               </div>
             ))}
@@ -917,10 +883,10 @@ export default function HomePage() {
 
           <div className="text-center mt-12">
             <button
-              onClick={() => navigate("/portfolio")}
+              onClick={() => navigate("/products")}
               className="text-primary font-bold text-sm hover:underline flex items-center justify-center gap-1.5 mx-auto cursor-pointer"
             >
-              <span>Explore all case studies</span>
+              <span>Explore all ERP products</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

@@ -58,7 +58,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
     heroHeadline:
       "Have a Complex Business Workflow? Let's Engineer the Right Software.",
     heroSubhead:
-      "XB Cloud Tech designs and develops bespoke business applications, enterprise portals, and connected operational systems engineered around your actual organizational workflows with zero vendor lock-in.",
+      "XB Cloud Tech designs business applications, enterprise portals, and connected operational systems around your organizational workflows.",
     targetAudience: [
       "Enterprises with proprietary business logic that off-the-shelf software cannot satisfy",
       "Fast-growing companies outgrowing disconnected Excel sheets and disparate legacy tools",
@@ -103,7 +103,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
         desc: "Lightning-fast user interfaces engineered for speed, low-latency data entry, and keyboard accessibility.",
         details: [
           "React, TypeScript, and modern desktop runtimes (Tauri / Electron)",
-          "Offline-first local caching for zero network-latency interruptions",
+          "Offline-first local caching for continued workflows during connectivity interruptions",
           "High-density transactional grids with virtualized scrolling",
         ],
       },
@@ -112,31 +112,12 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
         desc: "Robust schema architecture optimized for high-concurrency read/write operations and strict data consistency.",
         details: [
           "PostgreSQL & high-availability database cluster configurations",
-          "Zero-data-loss backup strategies and point-in-time disaster recovery",
+          "Backup strategies and point-in-time recovery options",
           "Automated database migrations and schema change governance",
         ],
       },
     ],
-    useCases: [
-      {
-        title: "Automated Supply Chain & Multi-Warehouse Dispatch",
-        clientContext:
-          "Regional FMCG distributor managing 4 warehouses with manual paper dispatch manifests.",
-        solution:
-          "Engineered a centralized multi-warehouse dispatch portal with automated order routing and driver delivery tracking.",
-        impact:
-          "Reduced order fulfillment time by 48% and eliminated inventory count reconciliation discrepancies.",
-      },
-      {
-        title: "Custom Legal & Contract Management Engine",
-        clientContext:
-          "Corporate legal consultancy managing thousands of active regulatory filings.",
-        solution:
-          "Built a customized document lifecycle platform with automated expiry alarms and role-based document access.",
-        impact:
-          "Zero missed compliance deadlines across 12 consecutive operational quarters.",
-      },
-    ],
+    useCases: [],
     deliveryProcess: [
       {
         step: "01",
@@ -182,7 +163,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
         question:
           "Who owns the intellectual property (IP) and source code of the custom software?",
         answer:
-          "You do. Upon project completion and final milestone settlement, 100% of the source code, repository commits, documentation, and database schemas are transferred to your organization with full intellectual property rights.",
+          "Source code, documentation, database schema, and intellectual property terms are documented in the project agreement.",
       },
       {
         question:
@@ -199,16 +180,11 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
       {
         question: "What post-launch support is included after deployment?",
         answer:
-          "Every custom software project includes a mandatory 60-day warranty period covering bug fixes, performance tuning, and operational stabilization, with optional ongoing SLA maintenance packages thereafter.",
+          "Warranty, support, and maintenance terms are documented in the project agreement.",
       },
     ],
     relatedProducts: ["storex-erp", "industrial-erp", "qistmarket-erp"],
-    stats: [
-      { value: "100%", label: "IP & Code Ownership" },
-      { value: "Zero", label: "Per-User License Fees" },
-      { value: "Private", label: "On-Prem / Cloud Hosting" },
-      { value: "Agile", label: "Bi-Weekly Sprint Demos" },
-    ],
+    stats: [],
   },
 
   "enterprise-erp": {
@@ -279,17 +255,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
         ],
       },
     ],
-    useCases: [
-      {
-        title: "Multi-Brand Automobile Dealership Network",
-        clientContext:
-          "12 regional showroom locations managing vehicle stock, service center parts, and customer financing.",
-        solution:
-          "Deployed a centralized ERP connecting parts inventory, service job cards, and customer financing ledgers.",
-        impact:
-          "Unified vehicle parts turnover visibility, reducing slow-moving inventory by 32%.",
-      },
-    ],
+    useCases: [],
     deliveryProcess: [
       {
         step: "01",
@@ -333,7 +299,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
         question:
           "How does your custom ERP compare in cost to SAP or Microsoft Dynamics?",
         answer:
-          "Custom ERP development from XB Cloud Tech typically requires an upfront development investment comparable to 1–2 years of tier-1 licensing fees, but carries zero ongoing user license penalties thereafter, delivering drastic long-term savings.",
+          "ERP licensing and development costs vary by product scope and rollout needs. Contact our team for a quote.",
       },
       {
         question:
@@ -343,12 +309,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
       },
     ],
     relatedProducts: ["industrial-erp", "storex-erp", "qistmarket-erp"],
-    stats: [
-      { value: "Zero", label: "Recurring User Seat Fees" },
-      { value: "Double-Entry", label: "Audit-Grade Accounting" },
-      { value: "Multi-Branch", label: "Consolidated Ledgers" },
-      { value: "100%", label: "Customizable Workflow" },
-    ],
+    stats: [],
   },
 
   "saas-development": {
@@ -392,7 +353,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
     capabilities: [
       {
         title: "Multi-Tenant Cloud Architecture",
-        desc: "Proven multi-tenant partitioning strategies guaranteeing zero cross-tenant data access.",
+        desc: "Multi-tenant partitioning strategies to separate tenant data access.",
         details: [
           "PostgreSQL Row-Level Security (RLS) and isolated tenant connection pools",
           "Subdomain or custom domain routing (tenant.yourdomain.com)",
@@ -418,17 +379,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
         ],
       },
     ],
-    useCases: [
-      {
-        title: "B2B Medical Practice Scheduling SaaS",
-        clientContext:
-          "Medical group converting internal clinic appointment system into commercial SaaS.",
-        solution:
-          "Engineered multi-tenant clinic management SaaS with SMS appointment reminders and online booking.",
-        impact:
-          "Onboarded 85 active clinics across the first 6 months of public release.",
-      },
-    ],
+    useCases: [],
     deliveryProcess: [
       {
         step: "01",
@@ -476,12 +427,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
       },
     ],
     relatedProducts: ["cambridgedesk", "storex-erp", "pharmacy-erp"],
-    stats: [
-      { value: "100%", label: "Multi-Tenant Isolation" },
-      { value: "Automated", label: "Stripe & Subscriptions" },
-      { value: "<200ms", label: "Average API Response" },
-      { value: "Scale-Ready", label: "Cloud Native Engine" },
-    ],
+    stats: [],
   },
 
   "business-process-automation": {
@@ -503,7 +449,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
       {
         challenge: "Human Bottlenecks in Repetitive Data Entry",
         consequence:
-          "Valuable knowledge workers spend 30%–40% of their working hours copying data between portals, introducing high error rates and slowing fulfillment.",
+          "Valuable knowledge workers spend time copying data between portals, introducing errors and slowing fulfillment.",
       },
       {
         challenge: "Lack of Asynchronous Failure Handling",
@@ -537,17 +483,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
         ],
       },
     ],
-    useCases: [
-      {
-        title: "Automated Bank Scroll & Challan Reconciliation",
-        clientContext:
-          "Educational trust collecting fees from 8,000 students across 3 commercial banks.",
-        solution:
-          "Engineered automated parser reading daily bank CSV/TXT scrolls and updating student ledgers.",
-        impact:
-          "Reduced monthly reconciliation time from 5 days to 8 minutes with 100% mathematical accuracy.",
-      },
-    ],
+    useCases: [],
     deliveryProcess: [
       {
         step: "01",
@@ -588,12 +524,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
       },
     ],
     relatedProducts: ["purchoon-erp", "cambridgedesk", "storex-erp"],
-    stats: [
-      { value: "90%", label: "Manual Effort Reduction" },
-      { value: "100%", label: "Queue Durability" },
-      { value: "Zero", label: "Lost Transaction Events" },
-      { value: "<1s", label: "Trigger-to-Action Latency" },
-    ],
+    stats: [],
   },
 
   "ai-integration": {
@@ -606,7 +537,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
     heroHeadline:
       "Practical Artificial Intelligence. Engineered for Real Business Processes.",
     heroSubhead:
-      "We integrate modern LLMs, predictive algorithms, and computer vision into existing enterprise software where they deliver concrete ROI — with rigorous human oversight and zero hallucination risk.",
+      "We integrate language models, predictive algorithms, and computer vision into existing software for defined use cases, with human review where appropriate.",
     targetAudience: [
       "Companies wanting to automate customer inquiry triage, classification, and drafting",
       "Enterprises needing private document intelligence across thousands of internal contracts and policies",
@@ -650,17 +581,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
         ],
       },
     ],
-    useCases: [
-      {
-        title: "Automated Pharmaceutical Chemical Salt Assistant",
-        clientContext:
-          "Retail pharmacy network needing instant generic medicine alternative matching.",
-        solution:
-          "Integrated medical entity recognition and salt matching engine into the POS counter.",
-        impact:
-          "Allowed pharmacy dispensers to identify bio-equivalent alternatives in under 200ms.",
-      },
-    ],
+    useCases: [],
     deliveryProcess: [
       {
         step: "01",
@@ -697,16 +618,11 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
         question:
           "Will our proprietary business data be used to train public AI models?",
         answer:
-          "Never. We only use enterprise zero-data-retention APIs or self-hosted open-weights models (such as Llama 3) running in your private infrastructure. Your data remains strictly within your enterprise security boundary.",
+          "Data handling depends on the selected model and hosting arrangement and should be confirmed for each project.",
       },
     ],
     relatedProducts: ["pharmacy-erp", "storex-erp", "cambridgedesk"],
-    stats: [
-      { value: "Zero", label: "Data Retention on Public APIs" },
-      { value: "100%", label: "Source-Cited Answers" },
-      { value: "Human-led", label: "Approval Controls" },
-      { value: "Practical", label: "Proven ROI Focus" },
-    ],
+    stats: [],
   },
 
   "api-system-integration": {
@@ -755,17 +671,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
         ],
       },
     ],
-    useCases: [
-      {
-        title: "Courier & Cash-on-Delivery (COD) Reconciliation",
-        clientContext:
-          "Retail brand managing 15,000 monthly shipments across 3 courier partners.",
-        solution:
-          "Engineered unified shipping gateway that books orders and reconciles COD payments against bank deposits.",
-        impact:
-          "Eliminated uncollected courier COD balances, recovering Rs. 1.8M in untracked disbursements.",
-      },
-    ],
+    useCases: [],
     deliveryProcess: [
       {
         step: "01",
@@ -806,12 +712,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
       },
     ],
     relatedProducts: ["storex-erp", "purchoon-erp", "qistmarket-erp"],
-    stats: [
-      { value: "100%", label: "Idempotent Webhooks" },
-      { value: "Multi-API", label: "Unified Middleware" },
-      { value: "Real-Time", label: "Bi-Directional Sync" },
-      { value: "Secure", label: "TLS / HMAC Authentication" },
-    ],
+    stats: [],
   },
 
   "legacy-modernization": {
@@ -820,11 +721,11 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
     title: "Legacy System Modernization",
     category: "System Migration",
     tagline:
-      "Assess existing systems and execute a controlled, zero-downtime upgrade or migration.",
+      "Assess existing systems and plan a controlled upgrade or migration.",
     heroHeadline:
       "Upgrade Legacy Infrastructure Without Halting Daily Operations.",
     heroSubhead:
-      "We modernize fragile desktop applications, outdated FoxPro / Access databases, and monolithic systems into fast, secure web and cloud architectures with zero operational data loss.",
+      "We modernize desktop applications, legacy databases, and monolithic systems into web architectures through a planned migration process.",
     targetAudience: [
       "Businesses running critical operations on legacy software (Visual Basic, FoxPro, Access, Delphi)",
       "Companies whose original software developer is no longer available to maintain the system",
@@ -858,7 +759,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
         ],
       },
       {
-        title: "Zero-Downtime Strangler Migration",
+        title: "Staged System Migration",
         desc: "Migrate functionality incrementally rather than attempting risky 'big-bang' cutovers.",
         details: [
           "Run legacy and modern systems in parallel with real-time bi-directional data sync",
@@ -866,17 +767,7 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
         ],
       },
     ],
-    useCases: [
-      {
-        title: "Visual FoxPro to Web ERP Migration",
-        clientContext:
-          "Wholesale grain merchant using a 1998 Visual FoxPro system on an aging Windows 7 PC.",
-        solution:
-          "Extracted 20 years of customer khata ledgers, rebuilt system in React + PostgreSQL, and enabled multi-branch access.",
-        impact:
-          "Zero minutes of operational downtime during migration; enabled remote management from smartphone.",
-      },
-    ],
+    useCases: [],
     deliveryProcess: [
       {
         step: "01",
@@ -924,11 +815,6 @@ export const SERVICES_DATA: Record<string, ServiceData> = {
       },
     ],
     relatedProducts: ["storex-erp", "purchoon-erp", "industrial-erp"],
-    stats: [
-      { value: "Zero", label: "Data Loss Guarantee" },
-      { value: "Parallel", label: "Zero-Downtime Migration" },
-      { value: "Modern", label: "PostgreSQL ACID Core" },
-      { value: "Preserved", label: "Keyboard Speed Hotkeys" },
-    ],
+    stats: [],
   },
 }

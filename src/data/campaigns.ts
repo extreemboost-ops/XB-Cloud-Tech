@@ -46,18 +46,18 @@ export const CAMPAIGNS_DATA: Record<string, CampaignData> = {
     slug: "storex-retail",
     name: "Storex Retail ERP",
     targetAudience:
-      "Retail store owners, multi-branch merchants, and inventory managers",
+      "Retail store owners, shop managers, and inventory teams",
     heroHeadline:
       "Stop Losing Track of Your Stock, Daily Sales, and Cashier Cash.",
     heroSubhead:
-      "Manage real-time inventory, sub-second barcode checkout, customer credit (Khata), and supplier bills through one connected retail ERP built for continuous counter uptime.",
-    primaryCta: "Book a Storex Demo",
+      "Manage retail inventory, barcode search, customer khata and supplier purchases through one connected operations platform.",
+    primaryCta: "Request a Storex Demo",
     benefits: [
-      "Sub-second barcode scanning with keyboard shortcuts",
-      "Real-time multi-branch stock sync with zero reconciliation drift",
-      "Digital customer Khata ledger with automated balance tracking",
-      "100% offline-ready: keep billing even when the internet drops",
-      "Shift Z-Reports preventing end-of-day cashier drawer leakage",
+      "Barcode search, category filters and product grid",
+      "Inventory records with low-stock and expiry indicators",
+      "Customer khata balances and due dates",
+      "Supplier purchases and payable balances",
+      "Analytics and CSV report exports",
     ],
     productBadge: "High-Speed Retail POS",
     color: "text-blue-500",
@@ -84,50 +84,50 @@ export const CAMPAIGNS_DATA: Record<string, CampaignData> = {
       ],
     },
     solutionSection: {
-      title: "Storex ERP Fixes Every Friction Point",
-      desc: "Engineered from real retail store floor audits:",
+      title: "Explore Storex Retail Workflows",
+      desc: "Review the retail operations features currently available in the product:",
       features: [
         {
-          title: "Sub-Second Barcode Scanning",
-          desc: "Scan barcodes rapidly with split payment options (Cash, Card, Khata) and automatic thermal receipt cutting.",
+          title: "Barcode Product Search",
+          desc: "Search by barcode, category or the product grid, then review the selected items.",
         },
         {
-          title: "Automated Reorder Thresholds",
-          desc: "System alerts managers the moment stock reaches minimum safety counts, preventing sudden stockouts.",
+          title: "Inventory Monitoring",
+          desc: "Review stock records alongside low-stock and expiring-soon indicators.",
         },
         {
-          title: "Digital Customer Khata with SMS Receipts",
-          desc: "Enforce individual credit caps, track customer debt aging, and print ledger statements on demand.",
+          title: "Customer Khata and Supplier Ledgers",
+          desc: "Review customer balances and due dates alongside supplier payable records.",
         },
         {
-          title: "Zero-Leakage Shift Z-Reports",
-          desc: "Enforce physical cash drawer count entry at every cashier change, highlighting variances instantly.",
+          title: "Payments, Analytics and Reports",
+          desc: "Review payments, accounting views, analytics and CSV report exports.",
         },
       ],
     },
     objectionFaqs: [
       {
         question: "Can we continue billing if the internet disconnects?",
-        answer:
-          "Yes. Storex ERP is offline-resilient. You can continue scanning barcodes, printing receipts, and ringing up sales without internet. Everything synchronizes automatically once connection returns.",
+          answer:
+          "Offline billing and sync have not been verified in a live tenant. Ask us to confirm the current behavior for your deployment.",
       },
       {
         question: "Can we import our existing inventory from Excel?",
         answer:
-          "Yes. We provide pre-formatted CSV/Excel templates. Our deployment engineers validate and import your item catalog, categories, supplier records, and opening balances before launch.",
+          "Storex includes Excel import for inventory. Migration scope and supported records are confirmed during setup planning.",
       },
       {
         question: "What hardware is required?",
-        answer:
-          "Any standard PC or POS terminal running Windows 10/11. Storex connects seamlessly with industry-standard USB/Ethernet thermal receipt printers (58mm/80mm), barcode scanners, and cash drawers.",
+          answer:
+          "Supported devices and peripherals are confirmed for your product setup and rollout.",
       },
       {
         question: "Is staff training included?",
-        answer:
-          "Yes. We provide hands-on training sessions for cashiers and store managers, covering billing, returns, supplier GRNs, and shift reconciliations.",
+          answer:
+          "Staff training is included in the one-time setup package. We confirm the migration and training scope before go-live.",
       },
     ],
-    whatsappNumber: "+15550192834",
+    whatsappNumber: siteConfig.contact.whatsappNumber,
     whatsappPreFill:
       "Hi, I am interested in Storex ERP for my retail store. Can you share a quick demo?",
   },
@@ -142,7 +142,7 @@ export const CAMPAIGNS_DATA: Record<string, CampaignData> = {
       "Selling Sugar, Rice, Daal, or Loose Items by Weight? Manage It Smarter.",
     heroSubhead:
       "Handle weight-based sales, automatic price-to-weight reverse calculations, loose commodity bori (sacks), and customer Udhar through software built specifically for grocery operations.",
-    primaryCta: "Book a Purchoon Demo",
+    primaryCta: "Request a Purchoon Demo",
     benefits: [
       "Direct digital electronic weighing scale sync (RS232/USB)",
       "Instant reverse calculation: type Rs. 100 -> computes exact grams",
@@ -214,7 +214,7 @@ export const CAMPAIGNS_DATA: Record<string, CampaignData> = {
           "We help you migrate existing customer balances from your paper khata into digital customer profiles during onboarding.",
       },
     ],
-    whatsappNumber: "+15550192834",
+    whatsappNumber: siteConfig.contact.whatsappNumber,
     whatsappPreFill:
       "Hi, I run a grocery/wholesale business and need Purchoon ERP with weight scale integration.",
   },
@@ -229,7 +229,7 @@ export const CAMPAIGNS_DATA: Record<string, CampaignData> = {
       "Bring Your School's Academic, Fee & Parent Communication Together.",
     heroSubhead:
       "Manage student admissions, 1-click batch bank fee challan generation, Cambridge marksheet grading, and automated morning absence SMS alerts through one unified platform.",
-    primaryCta: "Schedule a School Demo",
+    primaryCta: "Request a School Demo",
     benefits: [
       "1-Click batch 3-copy bank fee challan generation (Student, Bank, School)",
       "Automated sibling discount policies and scholarship concession rules",
@@ -301,7 +301,7 @@ export const CAMPAIGNS_DATA: Record<string, CampaignData> = {
           "Parents receive private login credentials to a responsive web portal where they can view attendance, report cards, and fee vouchers.",
       },
     ],
-    whatsappNumber: "+15550192834",
+    whatsappNumber: siteConfig.contact.whatsappNumber,
     whatsappPreFill:
       "Hello, I am interested in CambridgeDesk ERP for our school administration.",
   },
@@ -379,10 +379,10 @@ export const CAMPAIGNS_DATA: Record<string, CampaignData> = {
       {
         question: "Can it run offline during internet outages?",
         answer:
-          "Yes. The local dispensary station runs 100% offline, allowing fast counter billing with zero downtime.",
+          "The local dispensary station supports offline counter billing and synchronises records when connectivity returns.",
       },
     ],
-    whatsappNumber: "+15550192834",
+    whatsappNumber: siteConfig.contact.whatsappNumber,
     whatsappPreFill:
       "Hi, I would like to schedule a demonstration of Pharmacy ERP for our medical store.",
   },
@@ -464,7 +464,7 @@ export const CAMPAIGNS_DATA: Record<string, CampaignData> = {
           "Yes. We support local on-premise industrial servers operating within your plant LAN with redundant off-site backups.",
       },
     ],
-    whatsappNumber: "+15550192834",
+    whatsappNumber: siteConfig.contact.whatsappNumber,
     whatsappPreFill:
       "Hello, I am interested in discussing Industrial ERP for our manufacturing plant.",
   },
@@ -481,8 +481,8 @@ export const CAMPAIGNS_DATA: Record<string, CampaignData> = {
       "XB Cloud Tech designs and develops bespoke business applications, enterprise ERP platforms, and connected digital workflows tailored to your exact operational requirements with full source code ownership.",
     primaryCta: "Discuss Your Project",
     benefits: [
-      "100% intellectual property & source code ownership upon delivery",
-      "Zero per-seat recurring user license fees: scale your workforce freely",
+      "Project ownership and source code transfer terms are defined in the written agreement",
+      "Discuss licensing and user-related fees for your project with our team",
       "Private on-premise or dedicated private cloud deployment (AWS/GCP/Linux)",
       "Domain-driven architecture tailored to your unique business logic",
       "Bi-weekly agile sprint demos with transparent technical delivery",
@@ -537,7 +537,7 @@ export const CAMPAIGNS_DATA: Record<string, CampaignData> = {
       {
         question: "Who owns the source code upon completion?",
         answer:
-          "You own 100% of the intellectual property, source code repositories, database schemas, and documentation with zero licensing claims.",
+          "Intellectual property, source code, database schema, and licensing terms are defined in the written agreement.",
       },
       {
         question: "How do you scope timelines and development costs?",
@@ -547,11 +547,12 @@ export const CAMPAIGNS_DATA: Record<string, CampaignData> = {
       {
         question: "What post-launch warranty and support is provided?",
         answer:
-          "Every custom development project includes a 60-day stabilization warranty covering bug fixes and performance tuning, followed by optional SLA maintenance.",
+          "Support, warranty, and maintenance terms are confirmed in the written project agreement.",
       },
     ],
-    whatsappNumber: "+15550192834",
+    whatsappNumber: siteConfig.contact.whatsappNumber,
     whatsappPreFill:
       "Hi, I have a custom enterprise software project and would like to schedule an engineering scoping call.",
   },
 }
+import { siteConfig } from "./siteConfig"

@@ -110,7 +110,7 @@ export default function PurchoonHero() {
                 onClick={scrollToDemo}
                 className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#0B5FFF] hover:bg-[#094ccc] text-white font-semibold shadow-lg shadow-[#0B5FFF]/25 hover:shadow-xl hover:shadow-[#0B5FFF]/35 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2 group cursor-pointer"
               >
-                <span>Book a Live Demo</span>
+                <span>Request a Demo</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
 
@@ -131,7 +131,7 @@ export default function PurchoonHero() {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-left">
                 <div className="flex items-center gap-1.5 text-xs text-slate-700 bg-white/80 border border-slate-200 rounded-lg px-2.5 py-1.5 shadow-2xs">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  <span>100% Offline POS</span>
+                  <span>Offline POS</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-xs text-slate-700 bg-white/80 border border-slate-200 rounded-lg px-2.5 py-1.5 shadow-2xs">
                   <Scale className="w-3.5 h-3.5 text-[#0B5FFF] shrink-0" />
@@ -149,7 +149,7 @@ export default function PurchoonHero() {
             </div>
           </div>
 
-          {/* Right Column: Hero Original Screenshot Placeholder by Admin (Slot 01) */}
+          {/* Right Column: Hero Product interface preview */}
           <div className="lg:col-span-6">
             <div className="relative mx-auto max-w-lg lg:max-w-none">
               {/* Outer decorative card glow */}

@@ -14,7 +14,9 @@ const leadBodySchema = {
     phone: { type: "string", maxLength: 40 },
     company: { type: "string", maxLength: 160 },
     product: { type: "string", maxLength: 160 },
+    package: { type: "string", maxLength: 120 },
     service: { type: "string", maxLength: 160 },
+    intent: { type: "string", maxLength: 120 },
     businessType: { type: "string", maxLength: 160 },
     message: { type: "string", maxLength: 5000 },
     sourcePath: { type: "string", minLength: 1, maxLength: 500 },
@@ -56,7 +58,9 @@ export async function registerLeadRoutes(app: FastifyInstance) {
         phone?: string
         company?: string
         product?: string
+        package?: string
         service?: string
+        intent?: string
         businessType?: string
         message?: string
         sourcePath: string
@@ -79,11 +83,11 @@ export async function registerLeadRoutes(app: FastifyInstance) {
 
       const result = await db.query(
         `INSERT INTO leads
-          (form_id, name, email, phone, company, product, service, business_type,
+          (form_id, name, email, phone, company, product, product_package, service, intent, business_type,
            message, source_path, campaign_slug, utm, ad_click_ids, consent,
            consented_at, consent_version)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14,
-                 CASE WHEN $14 THEN now() ELSE NULL END, CASE WHEN $14 THEN 'website-inquiry-v1' ELSE NULL END)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16,
+                 CASE WHEN $16 THEN now() ELSE NULL END, CASE WHEN $16 THEN 'website-inquiry-v1' ELSE NULL END)
          RETURNING id, created_at`,
         [
           body.formId.trim(),
@@ -92,7 +96,9 @@ export async function registerLeadRoutes(app: FastifyInstance) {
           phone,
           body.company?.trim() || null,
           body.product?.trim() || null,
+          body.package?.trim() || null,
           body.service?.trim() || null,
+          body.intent?.trim() || null,
           body.businessType?.trim() || null,
           body.message?.trim() || null,
           body.sourcePath,
@@ -117,7 +123,7 @@ export async function registerLeadRoutes(app: FastifyInstance) {
       const search = request.query.search?.trim() || null
       const result = await db.query(
         `SELECT id, form_id, name, email, phone, company, product, service,
-                business_type, message, source_path, campaign_slug, utm,
+                product_package AS package, intent, business_type, message, source_path, campaign_slug, utm,
                 ad_click_ids, consent, status, assigned_to, created_at, updated_at
            FROM leads
           WHERE ($1::text IS NULL OR status = $1)

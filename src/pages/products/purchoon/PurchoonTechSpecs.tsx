@@ -119,11 +119,11 @@ export default function PurchoonTechSpecs() {
               <ul className="space-y-2 text-xs text-slate-600">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>100% Offline Local SQLite / PostgreSQL</span>
+                  <span>Offline Local SQLite / PostgreSQL</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>Zero internet requirement for counter billing</span>
+                  <span>Offline-capable counter billing</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />

@@ -14,7 +14,7 @@ export default function PurchoonComparison() {
       manualApproach:
         "Staff looks at digital scale screen, then manually types numbers into POS. Prone to typos, customer disputes, and slow counter pace.",
       purchoonApproach:
-        "Direct RS232 / USB scale connection feeds stable weight in 0.1s. Zero typing required for weighed items.",
+        "Direct RS232 / USB scale connection can send weight values to the register.",
     },
     {
       workflow: "Bulk Sacks (Bori) to Retail Sales",

@@ -7,6 +7,8 @@ import PurchoonInterfaceGallery from "./purchoon/PurchoonInterfaceGallery"
 import PurchoonComparison from "./purchoon/PurchoonComparison"
 import PurchoonTechSpecs from "./purchoon/PurchoonTechSpecs"
 import PurchoonDemoSection from "./purchoon/PurchoonDemoSection"
+import ProductPricingSection from "../../components/ProductPricingSection"
+import { PRODUCTS_DATA } from "../../data/products"
 
 export default function PurchoonPage() {
   return (
@@ -37,6 +39,7 @@ export default function PurchoonPage() {
 
       {/* 9. Demo Conversion Section with Validated Lead Dispatch */}
       <PurchoonDemoSection />
+      <ProductPricingSection product={PRODUCTS_DATA["purchoon-erp"]} />
     </div>
   )
 }

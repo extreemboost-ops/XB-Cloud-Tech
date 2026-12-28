@@ -271,7 +271,7 @@ export const VisualPageBuilderPage: React.FC = () => {
                 ? "bg-white text-blue-600 shadow-2xs"
                 : "text-slate-500 hover:text-slate-800"
             }`}
-            title="Desktop 100% canvas"
+            title="Desktop canvas"
           >
             <Monitor className="w-3.5 h-3.5" />
           </button>
@@ -476,15 +476,9 @@ export const VisualPageBuilderPage: React.FC = () => {
                         "Statistics & Proof Points",
                         {
                           stats: [
-                            {
-                              value: "₨ 5.2B+",
-                              label: "Annual Processed Volume",
-                            },
-                            { value: "99.98%", label: "Daily Pos Lane Uptime" },
-                            {
-                              value: "1,450+",
-                              label: "Retail & Campus Terminals",
-                            },
+                            { value: "6", label: "Years Building Software" },
+                            { value: "200+", label: "Deployments" },
+                            { value: "10", label: "Team Members" },
                           ],
                         },
                       )

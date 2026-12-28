@@ -37,5 +37,5 @@ export default function ServiceDetailPage({
     )
   }
 
-  return <ServicePageTemplate service={service} />
+  return <ServicePageTemplate service={{ ...service, useCases: [], stats: [] }} />
 }

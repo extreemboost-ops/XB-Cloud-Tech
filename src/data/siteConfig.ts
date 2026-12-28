@@ -1,0 +1,135 @@
+/**
+ * Owner-confirmed public business facts. Keep unconfirmed facts null and omit
+ * their UI rather than substituting a placeholder.
+ */
+export const siteConfig = {
+  company: {
+    brandName: "XB Cloud Tech",
+    primaryBusiness: "ERP and custom software",
+    tagline: "Business software built around the way your team works.",
+  },
+  contact: {
+    email: "info@xbcloudtech.com",
+    phone: "+923081445547",
+    phoneDisplay: "+92 308 1445547",
+    whatsappNumber: "923081445547",
+    address: {
+      office: "Office 402",
+      street: "Plot 31-C, Street 5, Badar Commercial, DHA Phase 5",
+      city: "Karachi",
+      postalCode: "75500",
+      country: "Pakistan",
+      countryCode: "PK",
+    },
+  },
+  support: {
+    hours: null as string | null,
+    timezone: null as string | null,
+    languages: null as string[] | null,
+    responseTimePromise: null as string | null,
+  },
+  metrics: {
+    yearsInBusiness: 6,
+    deployments: 200,
+    customers: null as number | null,
+    teamSize: 10,
+    regions: null as number | null,
+  },
+  pricing: {
+    currency: "PKR",
+    currencyDisplay: "Rs",
+    billingPeriod: "month",
+    annualMonthsCharged: 10,
+    annualMonthsCovered: 12,
+    trialDays: 14,
+    setupFee: 15000,
+    setupFeeWaivedOnAnnual: ["business", "multi-branch"],
+    packages: [
+      {
+        id: "starter",
+        name: "Starter",
+        badge: null,
+        availability: "public",
+        monthlyPrice: 2999,
+        branchLimit: "1 branch",
+        userLimit: "Up to 3 users",
+        counterLimit: "1 counter",
+        features: [
+          "POS billing",
+          "Stock and inventory",
+          "Khata / udhaar",
+          "Customer and supplier records",
+          "Basic reports",
+          "Barcode labels",
+        ],
+      },
+      {
+        id: "business",
+        name: "Business",
+        badge: "Most popular",
+        availability: "public",
+        monthlyPrice: 4999,
+        branchLimit: "1 branch",
+        userLimit: "Up to 10 users",
+        counterLimit: "2 counters",
+        features: [
+          "Everything in Starter",
+          "Payments, Cash and Bank",
+          "Party ledger",
+          "Accounting: P&L, balance, AR/AP",
+          "Analytics",
+          "WhatsApp catalogue QR",
+          "Bulk import",
+        ],
+      },
+      {
+        id: "multi-branch",
+        name: "Multi-Branch",
+        badge: null,
+        monthlyPrice: 7999,
+        branchLimit: "Up to 3 branches",
+        userLimit: "Up to 15 users",
+        counterLimit: null,
+        availability: "custom-quote",
+        features: [
+          "Everything in Business",
+          "Multi-branch stock and reporting, subject to live confirmation",
+          "Node-specific staff permissions",
+          "Priority support",
+        ],
+      },
+    ],
+    addOns: [
+      { id: "extra-branch", name: "Extra branch", monthlyPrice: 2000, detail: null },
+      { id: "extra-counter", name: "Extra counter", monthlyPrice: 1000, detail: null },
+      { id: "extra-user", name: "Extra user", monthlyPrice: 500, detail: null },
+      { id: "pharmacy-pack", name: "Pharmacy pack", monthlyPrice: 1000, detail: "Master Medicines catalogue and batch/expiry workflows" },
+    ],
+    taxes: null as string | null,
+    paymentMethods: null as string[] | null,
+    support: null as string | null,
+    fbrStatus: null as string | null,
+  },
+  terms: {
+    trialDays: null as number | null,
+    moneyBack: null as string | null,
+    freeCredits: null as string | null,
+    slaPercent: null as number | null,
+    refundSummary: null as string | null,
+  },
+  social: {
+    linkedin: null as string | null,
+    facebook: null as string | null,
+    instagram: null as string | null,
+    x: null as string | null,
+    youtube: null as string | null,
+  },
+  proof: {
+    caseStudies: [] as unknown[],
+    testimonials: [] as unknown[],
+    certifications: [] as { name: string; evidenceUrl: string }[],
+  },
+} as const
+
+export const formatBusinessAddress = () =>
+  `${siteConfig.contact.address.office}, ${siteConfig.contact.address.street}, ${siteConfig.contact.address.city} ${siteConfig.contact.address.postalCode}, ${siteConfig.contact.address.country}`

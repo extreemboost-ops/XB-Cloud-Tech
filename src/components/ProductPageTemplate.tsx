@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { lazy, Suspense, useState } from "react"
 
 import { Link, useNavigate } from "react-router-dom"
 
@@ -38,10 +38,13 @@ import {
 import { PRODUCTS_DATA, ProductData } from "../data/products"
 import { adminCmsStore } from "../services/adminCmsStore"
 import Breadcrumb from "./ui/Breadcrumb"
+import ProductPricingSection from "./ProductPricingSection"
 
 import ProductScreenshotFrame, {
   ScreenshotSlot,
 } from "./ProductScreenshotFrame"
+
+const AnimatedDashboardDemo = lazy(() => import("./AnimatedDashboardDemo"))
 
 // Helper to resolve icon by string name
 
@@ -86,212 +89,6 @@ const ICON_MAP: Record<string, React.ElementType> = {
 }
 
 // ── PRODUCT SIMULATORS ────────────────────────────────────────────────────────
-
-// 1. Storex POS Simulator
-
-function StorexSimulator() {
-  const [items, setItems] = useState([
-    {
-      name: "Oxford Slim-Fit Shirt (M)",
-
-      sku: "SH-8841",
-
-      price: 2400,
-
-      qty: 1,
-
-      barcode: "8964001284",
-    },
-
-    {
-      name: "Denim Chino Trousers (32)",
-
-      sku: "TR-5520",
-
-      price: 3200,
-
-      qty: 1,
-
-      barcode: "8964009923",
-    },
-  ])
-
-  const [tender, setTender] = useState<"cash" | "card" | "khata">("cash")
-
-  const [receiptGenerated, setReceiptGenerated] = useState(false)
-
-  const subtotal = items.reduce((acc, curr) => acc + curr.price * curr.qty, 0)
-
-  const tax = Math.round(subtotal * 0.05)
-
-  const total = subtotal + tax
-
-  const addItem = () => {
-    setItems([
-      ...items,
-
-      {
-        name: "Casual Leather Belt (Black)",
-
-        sku: "AC-1029",
-
-        price: 950,
-
-        qty: 1,
-
-        barcode: "8964007712",
-      },
-    ])
-  }
-
-  return (
-    <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 text-white font-sans shadow-2xl">
-      <div className="flex items-center justify-between border-b border-neutral-800 pb-4 mb-4">
-        <div className="flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="text-xs font-mono uppercase text-emerald-400 font-bold tracking-wider">
-            Storex Retail POS Terminal #01 — Operational Simulator
-          </span>
-        </div>
-        <span className="text-xs text-neutral-400 font-mono">
-          Cashier: Ahmed R. (Shift #4)
-        </span>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left: Cart & Scanning */}
-        <div className="lg:col-span-2 space-y-4">
-          <div className="flex items-center gap-2">
-            <input
-              type="text"
-              readOnly
-              value="SCANNER READY: [8964007712] Casual Leather Belt (Black)"
-              className="w-full bg-neutral-950 border border-neutral-700 rounded-xl px-4 py-2.5 text-xs font-mono text-secondary focus:outline-none"
-            />
-            <button
-              onClick={addItem}
-              className="px-4 py-2.5 bg-primary hover:bg-primary/90 text-white rounded-xl text-xs font-bold shrink-0 transition-colors cursor-pointer"
-            >
-              + Scan Item
-            </button>
-          </div>
-
-          <div className="border border-neutral-800 rounded-xl overflow-hidden">
-            <table className="w-full text-left text-xs font-mono">
-              <thead className="bg-neutral-950 text-neutral-400 border-b border-neutral-800">
-                <tr>
-                  <th className="p-3">SKU & Item Description</th>
-                  <th className="p-3 text-right">Price</th>
-                  <th className="p-3 text-center">Qty</th>
-                  <th className="p-3 text-right">Total</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-neutral-800">
-                {items.map((it, idx) => (
-                  <tr key={idx} className="hover:bg-neutral-800/50">
-                    <td className="p-3">
-                      <div className="font-semibold text-neutral-200">
-                        {it.name}
-                      </div>
-                      <div className="text-[10px] text-neutral-400">
-                        Barcode: {it.barcode}
-                      </div>
-                    </td>
-                    <td className="p-3 text-right text-neutral-300">
-                      Rs. {it.price.toLocaleString()}
-                    </td>
-                    <td className="p-3 text-center text-primary font-bold">
-                      {it.qty}
-                    </td>
-                    <td className="p-3 text-right text-white font-bold">
-                      Rs. {(it.price * it.qty).toLocaleString()}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="flex items-center justify-between text-xs text-neutral-400 pt-2">
-            <span>Items: {items.length} units</span>
-            <span>Tax (5% GST): Rs. {tax.toLocaleString()}</span>
-            <span className="text-sm font-bold text-white font-mono">
-              Grand Total: Rs. {total.toLocaleString()}
-            </span>
-          </div>
-        </div>
-
-        {/* Right: Tender & Thermal Output */}
-        <div className="bg-neutral-950 border border-neutral-800 rounded-xl p-4 flex flex-col justify-between">
-          <div>
-            <div className="text-xs font-bold text-neutral-300 uppercase tracking-wider mb-3">
-              Payment Tender
-            </div>
-            <div className="grid grid-cols-3 gap-2 mb-4">
-              {(["cash", "card", "khata"] as const).map((t) => (
-                <button
-                  key={t}
-                  onClick={() => setTender(t)}
-                  className={`py-2 px-2 rounded-lg text-xs font-semibold capitalize border transition-all cursor-pointer ${
-                    tender === t
-                      ? "bg-primary text-white border-primary shadow-xs"
-                      : "bg-neutral-900 text-neutral-400 border-neutral-800 hover:text-white"
-                  }`}
-                >
-                  {t === "khata" ? "Khata Ledger" : t}
-                </button>
-              ))}
-            </div>
-
-            {tender === "khata" && (
-              <div className="p-2.5 bg-blue-500/10 border border-blue-500/30 rounded-lg text-[11px] text-blue-300 mb-3 space-y-1">
-                <div className="font-bold">
-                  Customer: Tariq Mahmood (#C-892)
-                </div>
-                <div>Current Balance: Rs. 4,200 | Credit Limit: Rs. 15,000</div>
-                <div className="text-emerald-400">✓ Credit Approved</div>
-              </div>
-            )}
-
-            <button
-              onClick={() => setReceiptGenerated(true)}
-              className="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition-all shadow-md cursor-pointer flex items-center justify-center gap-1.5"
-            >
-              <CheckCircle2 className="w-4 h-4" /> Print Thermal Receipt (F12)
-            </button>
-          </div>
-
-          {receiptGenerated && (
-            <div className="mt-4 p-3 bg-white text-neutral-900 rounded-lg font-mono text-[10px] space-y-1 border border-neutral-300 animate-in fade-in duration-200">
-              <div className="text-center font-bold border-b border-dashed border-neutral-400 pb-1">
-                STOREX RETAIL POS
-              </div>
-              <div className="flex justify-between text-[9px] text-neutral-600">
-                <span>Date: 15-Nov-2026</span>
-                <span>Bill #ST-9041</span>
-              </div>
-              <div className="border-b border-dashed border-neutral-400 py-1">
-                {items.map((it, i) => (
-                  <div key={i} className="flex justify-between">
-                    <span className="truncate max-w-[120px]">{it.name}</span>
-                    <span>Rs. {it.price * it.qty}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="flex justify-between font-bold pt-1">
-                <span>TOTAL PAID ({tender.toUpperCase()})</span>
-                <span>Rs. {total}</span>
-              </div>
-              <div className="text-center text-[9px] text-neutral-500 pt-1 border-t border-dashed border-neutral-300">
-                Stock auto-deducted • Synchronized
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
-  )
-}
 
 // 2. Purchoon Grocery Weight Simulator
 
@@ -475,7 +272,7 @@ function PurchoonSimulator() {
               <div className="font-bold text-white">
                 Khata #G-104: Haji Usman
               </div>
-              <div className="text-neutral-400">Phone: 0300-5551928</div>
+              <div className="text-neutral-400">Phone: Customer contact details</div>
               <div className="text-rose-400">Previous Udhar: Rs. 3,850</div>
               <div className="text-emerald-400">
                 Credit Allowed: Up to Rs. 20,000
@@ -583,7 +380,7 @@ function CambridgeDeskSimulator() {
 
           <div className="bg-white text-neutral-900 rounded-xl p-4 font-mono text-[10px] border border-neutral-300 shadow-md">
             <div className="text-center font-bold text-xs border-b border-neutral-400 pb-1">
-              ALLIED CAMBRIDGE GRAMMAR SCHOOL
+              SAMPLE SCHOOL
             </div>
             <div className="text-center text-[9px] text-neutral-500 mb-2">
               BANK CHALLAN — STUDENT COPY (HBL A/C 0921-9941-01)
@@ -1010,7 +807,7 @@ function IndustrialSimulator() {
               <div className="flex justify-between pt-2 border-t border-neutral-800 font-bold">
                 <span className="text-neutral-300">Wastage Variance:</span>
                 <span className="text-emerald-400">
-                  +0.24% (Within 0.5% SLA)
+                  +0.24% sample variance
                 </span>
               </div>
             </div>
@@ -1248,7 +1045,7 @@ export default function ProductPageTemplate({
 
     adminCmsStore.addSubmission(
       `form_demo_${product.slug}`,
-      `Book a Demo (${product.name})`,
+      `Demo request (${product.name})`,
       {
         product: product.name,
         slug: product.slug,
@@ -1275,10 +1072,7 @@ export default function ProductPageTemplate({
 
   const renderSimulator = () => {
     switch (product.slug) {
-      case "storex-erp":
-        return <StorexSimulator />
-
-      case "purchoon-erp":
+case "purchoon-erp":
         return <PurchoonSimulator />
 
       case "cambridgedesk":
@@ -1323,6 +1117,28 @@ export default function ProductPageTemplate({
         <div className="absolute inset-0 bg-radial-gradient from-primary/10 via-transparent to-transparent pointer-events-none" />
 
         <div className="max-w-[1240px] mx-auto relative z-10">
+          {product.slug === "storex-erp" ? (
+            <Suspense
+              fallback={
+                <div className="xb-demo-fallback" role="img" aria-label="Static Storex POS demo with illustrative sample data">
+                  <div>
+                    <span>BRANDED SOFTWARE DEMO</span>
+                    <h2>See a sale move through Storex POS</h2>
+                    <p>Static final-state preview · all figures are illustrative sample data.</p>
+                  </div>
+                  <div className="xb-fallback-screen">
+                    <b>Storex ERP · Sample branch · Counter 01</b>
+                    <span>Sample sale recorded</span>
+                    <strong>Rs 1,425 <small>Illustrative total</small></strong>
+                    <i>Owner report · Bills · Stock · Khata</i>
+                  </div>
+                  <small>STEP 6 / 6 · View the illustrative owner report</small>
+                </div>
+              }
+            >
+              <AnimatedDashboardDemo product="storex-erp" />
+            </Suspense>
+          ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             {/* Left Column: Product Value Proposition */}
             <div className="lg:col-span-6 space-y-6">
@@ -1353,7 +1169,7 @@ export default function ProductPageTemplate({
                   onClick={() => setDemoModalOpen(true)}
                   className="px-6 py-3.5 bg-primary hover:bg-primary/90 text-white rounded-xl font-bold text-sm transition-all shadow-lg hover:shadow-primary/20 flex items-center gap-2 cursor-pointer"
                 >
-                  <Calendar className="w-4 h-4 text-secondary" /> Book a{" "}
+                  <Calendar className="w-4 h-4 text-secondary" /> Request a{" "}
                   {product.name} Demo
                 </button>
                 <a
@@ -1364,29 +1180,15 @@ export default function ProductPageTemplate({
                 </a>
               </div>
 
-              {/* Quick Operational Metrics */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/10">
-                {product.stats.map((st, i) => (
-                  <div key={i} className="space-y-1">
-                    <div className="text-lg sm:text-xl font-bold font-mono text-white">
-                      {st.value}
-                    </div>
-                    <div className="text-[10px] text-neutral-400 font-medium uppercase tracking-wider">
-                      {st.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
             </div>
 
-            {/* Right Column: Hero Original Screenshot Placeholder by Admin (Slot 01) */}
+            {/* Right Column: Hero Product interface preview */}
             <div className="lg:col-span-6">
               <ProductScreenshotFrame
                 slot={slot01}
                 productSlug={product.slug}
                 slotNumber={1}
                 variant="hero"
-                fallbackUI={renderSimulator()}
                 interactiveToggle={{
                   activeMode: heroMode,
 
@@ -1397,10 +1199,14 @@ export default function ProductPageTemplate({
               />
             </div>
           </div>
+          )}
         </div>
       </section>
 
+      <ProductPricingSection product={product} />
+
       {/* ── SECTION 3: OPERATIONAL SIMULATOR SHOWCASE ───────────────────────── */}
+      {product.slug !== "storex-erp" && (
       <section className="py-16 bg-neutral-950 px-6 border-b border-neutral-900">
         <div className="max-w-[1200px] mx-auto space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -1423,6 +1229,7 @@ export default function ProductPageTemplate({
           {renderSimulator()}
         </div>
       </section>
+      )}
 
       {/* ── SECTION 4: TARGET AUDIENCE & OPERATIONAL FRICTION ───────────────── */}
       <section className="py-20 px-6 bg-white border-b border-neutral-200">
@@ -1552,20 +1359,20 @@ export default function ProductPageTemplate({
             })}
           </div>
 
-          {/* ── SCREENSHOT SLOT 02: CORE OPERATIONS & TRANSACTIONS ── */}
-          {slot02 && (
+          {/* Product interface preview */}
+          {slot02 && product.slug !== "storex-erp" && (
             <div className="pt-12 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-neutral-200 pb-3">
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-primary block">
-                    Product Screen Capture • Slot 02
+                    Product interface preview
                   </span>
                   <h3 className="text-xl font-bold text-neutral-900">
                     {slot02.title}
                   </h3>
                 </div>
                 <span className="text-xs font-mono text-neutral-500">
-                  Admin Replaceable Slot • {slot02.dimensions}
+                  Product interface preview • {slot02.dimensions}
                 </span>
               </div>
               <ProductScreenshotFrame
@@ -1669,20 +1476,20 @@ export default function ProductPageTemplate({
             ))}
           </div>
 
-          {/* ── SCREENSHOT SLOT 03: FINANCIAL AUDITING & REPORTING ── */}
-          {slot03 && (
+          {/* Product interface preview */}
+          {slot03 && product.slug !== "storex-erp" && (
             <div className="pt-12 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-neutral-200 pb-3">
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-primary block">
-                    Product Screen Capture • Slot 03
+                    Product interface preview
                   </span>
                   <h3 className="text-xl font-bold text-neutral-900">
                     {slot03.title}
                   </h3>
                 </div>
                 <span className="text-xs font-mono text-neutral-500">
-                  Admin Replaceable Slot • {slot03.dimensions}
+                  Product interface preview • {slot03.dimensions}
                 </span>
               </div>
               <ProductScreenshotFrame
@@ -1757,7 +1564,7 @@ export default function ProductPageTemplate({
             <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 space-y-3">
               <RefreshCw className="w-6 h-6 text-amber-400" />
               <h4 className="text-sm font-bold text-white">
-                Offline & Database
+                Connectivity & Data
               </h4>
               <div className="text-xs text-neutral-400 space-y-2">
                 <div>
@@ -1768,7 +1575,7 @@ export default function ProductPageTemplate({
                 </div>
                 <div>
                   <span className="text-neutral-300 font-bold block">
-                    Offline Resilience:
+                    Connectivity status:
                   </span>
                   {product.technicalSpecs.offlineCapability}
                 </div>
@@ -1776,20 +1583,20 @@ export default function ProductPageTemplate({
             </div>
           </div>
 
-          {/* ── SCREENSHOT SLOT 04: CLOUD, MOBILE & MULTI-BRANCH TELEMETRY ── */}
-          {slot04 && (
+          {/* Product interface preview */}
+          {slot04 && product.slug !== "storex-erp" && (
             <div className="pt-12 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-neutral-800 pb-3">
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-secondary block">
-                    Product Screen Capture • Slot 04
+                    Product interface preview
                   </span>
                   <h3 className="text-xl font-bold text-white">
                     {slot04.title}
                   </h3>
                 </div>
                 <span className="text-xs font-mono text-neutral-400">
-                  Admin Replaceable Slot • {slot04.dimensions}
+                  Product interface preview • {slot04.dimensions}
                 </span>
               </div>
               <ProductScreenshotFrame
@@ -1896,7 +1703,7 @@ export default function ProductPageTemplate({
             Ready to Upgrade Your Operations?
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-white tracking-tight">
-            Schedule a Live Walkthrough of {product.name}
+            Request a Walkthrough of {product.name}
           </h2>
           <p className="text-sm md:text-base text-neutral-300 max-w-xl mx-auto leading-relaxed">
             See how {product.name} handles your specific transactions, inventory
@@ -1908,7 +1715,7 @@ export default function ProductPageTemplate({
               onClick={() => setDemoModalOpen(true)}
               className="px-8 py-4 bg-primary hover:bg-primary/90 text-white rounded-xl font-bold text-sm transition-all shadow-lg hover:shadow-primary/30 flex items-center gap-2 cursor-pointer"
             >
-              <Calendar className="w-4 h-4 text-secondary" /> Book a Dedicated
+              <Calendar className="w-4 h-4 text-secondary" /> Request a Dedicated
               Demo
             </button>
             <button
@@ -1987,7 +1794,7 @@ export default function ProductPageTemplate({
 
             <div className="mb-6 space-y-1">
               <div className="text-xs font-bold text-secondary uppercase tracking-wider flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5" /> Book a Product Walkthrough
+                <Sparkles className="w-3.5 h-3.5" /> Request a Product Walkthrough
               </div>
               <h3 className="text-2xl font-bold text-white tracking-tight">
                 {product.name} Demo
@@ -2005,8 +1812,7 @@ export default function ProductPageTemplate({
                   Demo Request Received
                 </h4>
                 <p className="text-xs text-neutral-300">
-                  Our product implementation specialist will reach out within 2
-                  business hours.
+                  Thank you. Contact us by email or WhatsApp to arrange a suitable demo time.
                 </p>
               </div>
             ) : (

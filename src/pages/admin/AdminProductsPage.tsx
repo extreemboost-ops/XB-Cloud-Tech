@@ -103,7 +103,7 @@ export const AdminProductsPage: React.FC = () => {
     if (!file || !activeProduct || !user) return
 
     setUploadingSlot(index)
-    setFeedback(`Uploading Slot 0${index + 1} to Cloudinary CDN...`)
+    setFeedback(`Uploading Image ${index + 1} to Cloudinary CDN...`)
 
     try {
       const res = await uploadToCloudinary(
@@ -118,7 +118,7 @@ export const AdminProductsPage: React.FC = () => {
       // Automatically catalog asset into Media Assets Library
       adminCmsStore.addMediaAsset(
         {
-          name: `${activeProduct.name} - Slot 0${index + 1} (${file.name})`,
+          name: `${activeProduct.name} - Image ${index + 1} (${file.name})`,
           url: cdnUrl,
           type: file.type.startsWith("image/svg") ? "svg" : "image",
           sizeBytes: res.bytes || file.size,
@@ -126,13 +126,13 @@ export const AdminProductsPage: React.FC = () => {
             res.width && res.height
               ? { width: res.width, height: res.height }
               : { width: 1920, height: 1080 },
-          altText: `${activeProduct.name} screenshot slot 0${index + 1}`,
+          altText: `${activeProduct.name} screenshot image ${index + 1}`,
           folder: "products",
         },
         user,
       )
 
-      setFeedback(`Slot 0${index + 1} uploaded to Cloudinary CDN & saved!`)
+      setFeedback(`Image ${index + 1} uploaded to Cloudinary CDN & saved!`)
     } catch (err: any) {
       console.warn("Cloudinary upload fallback to dataURL:", err)
       const reader = new FileReader()
@@ -140,7 +140,7 @@ export const AdminProductsPage: React.FC = () => {
         const dataUrl = e.target?.result as string
         if (dataUrl) {
           handleUpdateScreenshot(index, { image: dataUrl })
-          setFeedback(`Slot 0${index + 1} screenshot applied!`)
+          setFeedback(`Image ${index + 1} screenshot applied!`)
         }
       }
       reader.readAsDataURL(file)

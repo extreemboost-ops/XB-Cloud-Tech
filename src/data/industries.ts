@@ -33,7 +33,7 @@ export interface IndustryData {
     client: string
     scenario: string
     outcome: string
-  }
+  } | null
   faqs: IndustryFAQ[]
   stats: {
     value: string
@@ -49,19 +49,19 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
     tagline:
       "Omni-channel stock, point-of-sale, weight scales, and customer ledgers.",
     heroHeadline:
-      "Software Engineered for Fast Counters, Multi-Store Sync & True Stock Control.",
+      "Retail Software for Checkout, Inventory and Customer Ledgers.",
     heroSubhead:
-      "Whether you operate an apparel boutique chain, a high-velocity supermarket, or a bulk Mandi wholesale trade desk, XB Cloud Tech delivers connected POS and ERP software that eliminates inventory shrinkage and accelerates checkout.",
+      "Whether you operate an apparel boutique chain, a high-velocity supermarket, or a bulk Mandi wholesale trade desk, XB Cloud Tech delivers connected POS and ERP software for inventory and checkout workflows.",
     challenges: [
       {
-        challenge: "Inventory Reconciliation Drift Across Multi-Branch Stores",
+        challenge: "Stock Visibility Across Growing Store Groups",
         impact:
           "Stores sell out of stock while central warehouses hold excess stock due to delayed manual updates between retail branches.",
       },
       {
         challenge: "Unrecorded Shrinkage in Weight-Based & Loose Commodities",
         impact:
-          "Selling loose items (grains, flour, spices) without direct scale integration or moisture tracking causes 3%–5% unrecorded gross shrinkage.",
+          "Selling loose items (grains, flour, spices) without direct scale integration or moisture tracking can make shrinkage harder to measure.",
       },
       {
         challenge: "Untracked Customer Credit (Udhar / Khata) Ledgers",
@@ -71,29 +71,29 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
     ],
     solutions: [
       {
-        title: "Sub-Second Barcode POS & Thermal Billing",
-        desc: "High-speed barcode scanning with keyboard shortcuts, split payment tenders, and instant receipt printing.",
+        title: "Barcode POS & Retail Billing",
+        desc: "Barcode search, category filters, a product grid and order controls support checkout workflows.",
         details: [
-          "100% offline-capable billing with automatic cloud synchronization",
-          "Automated cash drawer kick and shift-end Z-Report reconciliation",
-          "Item return & exchange processing with receipt barcode validation",
+          "Inventory records with low-stock and expiring-soon indicators",
+          "Customer khata and supplier payable ledgers",
+          "Payments, analytics and CSV report exports",
         ],
       },
       {
         title: "Direct Digital Weight Scale Integration",
         desc: "Eliminate manual calculator division with instant price-to-weight calculation for loose items.",
         details: [
-          "Direct RS232 / USB scale integration with zero decimal keying errors",
+          "Direct RS232 / USB scale integration for captured weight values",
           "Reverse price-to-weight mode: enter Rs. 100 -> system auto-computes exact grams",
           "Bori (sack) unpack conversion with shrinkage margin tracking",
         ],
       },
       {
-        title: "Centralized Multi-Location Stock Visibility",
-        desc: "Monitor inventory levels, inter-branch stock transfers, and automated reorder points from central headquarters.",
+        title: "Inventory and Supplier Records",
+        desc: "Review item records, available stock indicators, purchases and supplier balances.",
         details: [
-          "Real-time stock valuation and minimum-threshold reorder alerts",
-          "Branch-to-branch dispatch notes with transit tracking",
+          "Bulk Excel import for inventory records",
+          "Purchase invoices update stock, cost and price records",
           "Supplier payment ledgers and purchase return management",
         ],
       },
@@ -102,38 +102,32 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
     workflowSteps: [
       {
         step: "01",
-        title: "Item Scan or Scale Weight Sync",
-        desc: "Counter operator scans barcode or weighs loose commodity on digital scale with instant price computation.",
+        title: "Item Search and Order Entry",
+        desc: "Counter staff search for items by barcode or product category and build an order.",
       },
       {
         step: "02",
-        title: "Split Tender or Digital Khata Settlement",
-        desc: "Customer pays via cash, card, or digital Udhar ledger with customer credit limit verification.",
+        title: "Order Review and Party Records",
+        desc: "Staff review selected items and can consult customer or supplier ledger records.",
       },
       {
         step: "03",
-        title: "Thermal Receipt & Live Stock Deduction",
-        desc: "Receipt prints instantly with updated customer Khata balance; warehouse inventory updates across all branches.",
+        title: "Sales and Inventory Records",
+        desc: "Review completed order and inventory records as part of daily retail workflows.",
       },
       {
         step: "04",
-        title: "Shift Z-Report & Audit Balancing",
-        desc: "Drawer opens/closes with strict cash counting verification, preventing cashier shrinkage.",
+        title: "Payments and Ledger Review",
+        desc: "Review payment records, customer balances and supplier payables alongside reports.",
       },
     ],
-    caseHighlights: {
-      client: "Al-Madina Departmental Chain (5 Locations)",
-      scenario:
-        "Managed 18,000 SKUs across 5 stores using disconnected desktop software with frequent inventory mismatches.",
-      outcome:
-        "Deployed Storex ERP with central cloud sync, reducing stockout incidents by 82% and cutting shift balancing time from 90 mins to 12 mins.",
-    },
+    caseHighlights: null,
     faqs: [
       {
         question:
           "Can our checkout counters continue selling if the store internet goes down?",
         answer:
-          "Yes. Both Storex ERP and Purchoon ERP are built with offline-first architecture. Cashiers can continue scanning, weighing, billing, and printing receipts without internet. Records queue locally and sync automatically when connection returns.",
+          "Offline billing and sync have not been verified in a live tenant. Ask us to confirm the current behavior for your deployment.",
       },
       {
         question:
@@ -142,12 +136,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
           "Yes. Cashiers can scan a packaged barcode item, then click a loose item hotkey (e.g. Basmati Rice), weigh it on the scale, and print both on a single thermal receipt.",
       },
     ],
-    stats: [
-      { value: "0.2s", label: "Barcode Scan Response" },
-      { value: "100%", label: "Offline Resilience" },
-      { value: "Multi-Store", label: "Central Stock Sync" },
-      { value: "Zero", label: "Khata Reconciliation Loss" },
-    ],
+    stats: [],
   },
 
   education: {
@@ -230,13 +219,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
         desc: "Teachers input test scores; system tabulates weighted GPA and outputs official verified report cards.",
       },
     ],
-    caseHighlights: {
-      client: "Crescent Cambridge Academy (3 Campuses, 2,800 Students)",
-      scenario:
-        "Struggled with 3-week delays in term report card compilation and paper fee voucher reconciliation across 3 campuses.",
-      outcome:
-        "Deployed CambridgeDesk, achieving 1-click batch challan generation and same-day electronic report card distribution to parents.",
-    },
+    caseHighlights: null,
     faqs: [
       {
         question:
@@ -245,12 +228,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
           "Yes. The grading engine supports Cambridge assessment rubrics (A* to U) alongside percentage and GPA systems, with fully customizable grade boundary thresholds.",
       },
     ],
-    stats: [
-      { value: "1-Click", label: "Batch Challan Run" },
-      { value: "100%", label: "Marksheet Accuracy" },
-      { value: "<30min", label: "Absence SMS Alerts" },
-      { value: "Multi-Campus", label: "Unified Executive Portal" },
-    ],
+    stats: [],
   },
 
   pharmacy: {
@@ -262,7 +240,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
     heroHeadline:
       "Clinical Safety & Speed for Modern Dispensaries and Pharmacy Chains.",
     heroSubhead:
-      "Prevent expired medicine losses, eliminate counter walkouts with instant generic chemical salt substitutions, and maintain regulatory compliance with Pharmacy ERP.",
+      "Track expiry workflows, review generic chemical salt alternatives, and manage regulatory compliance workflows with Pharmacy ERP.",
     challenges: [
       {
         challenge: "Expired Medicine Losses & Regulatory Penalties",
@@ -332,13 +310,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
         desc: "Thermal receipt prints batch numbers and expiry dates for patient safety and regulatory audit.",
       },
     ],
-    caseHighlights: {
-      client: "MediCare Pharmacy Network (8 Outlets)",
-      scenario:
-        "Suffered Rs. 1.2M in annual expired drug write-offs due to lack of batch expiry tracking across branches.",
-      outcome:
-        "Implemented Pharmacy ERP with automated FEFO dispensing and 60-day supplier return claims, reducing expired medicine waste by 91%.",
-    },
+    caseHighlights: null,
     faqs: [
       {
         question: "Does Pharmacy ERP alert staff before medicines expire?",
@@ -346,12 +318,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
           "Yes. The system provides visual color-coded warnings for medicines expiring in 90, 60, and 30 days, and automatically generates return claim sheets to send back to distributors before the expiry date.",
       },
     ],
-    stats: [
-      { value: "0.2s", label: "Medicine Search Speed" },
-      { value: "FEFO", label: "Automated Batch Selection" },
-      { value: "-90%", label: "Expired Waste Reduction" },
-      { value: "25k+", label: "Pre-Loaded Pharmaceuticals" },
-    ],
+    stats: [],
   },
 
   manufacturing: {
@@ -433,26 +400,15 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
         desc: "Quality inspection approves finished units; batch cost ledger calculates exact final cost per unit.",
       },
     ],
-    caseHighlights: {
-      client: "Pak-Gearbox Engineering (Industrial Machining)",
-      scenario:
-        "Suffered frequent machining line halts and 7% unexplained scrap loss using manual paper job sheets.",
-      outcome:
-        "Deployed Industrial ERP, cutting line material shortages to zero and identifying two CNC machines responsible for 60% of scrap offcuts.",
-    },
+    caseHighlights: null,
     faqs: [
       {
         question: "Can shop floor machine operators easily use the system?",
         answer:
-          "Yes. Operators use rugged barcode scanners and touchscreen terminals to scan traveler job cards. They simply scan the stage barcode when starting and completing a batch, requiring zero complex computer typing.",
+          "Operators use barcode scanners and touchscreen terminals to scan job cards and record batch stages.",
       },
     ],
-    stats: [
-      { value: "Multi-Level", label: "BOM Tree Hierarchy" },
-      { value: "Zero", label: "Material Shortage Halts" },
-      { value: "-18%", label: "Average Scrap Reduction" },
-      { value: "Exact", label: "Unit Cost Roll-Up" },
-    ],
+    stats: [],
   },
 
   distribution: {
@@ -469,7 +425,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
       {
         challenge: "Lost Inventory During Inter-Warehouse Transit",
         impact:
-          "Stock dispatched from main warehouses fails to match intake at regional depots, with zero digital audit trail of who authorized transit.",
+          "Stock dispatched from warehouses may be difficult to reconcile with depot intake without a digital transit record.",
       },
       {
         challenge: "Unreconciled Driver Cash Collections",
@@ -480,7 +436,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
     solutions: [
       {
         title: "Inter-Warehouse Transfer Verification",
-        desc: "Two-step dispatch and receipt confirmation ensuring zero stock vanishes in transit.",
+        desc: "Two-step dispatch and receipt confirmation records stock movements in transit.",
         details: [
           "Transfer orders with gate pass and truck vehicle number logging",
           "Destination intake verification scanning barcodes upon arrival",
@@ -520,13 +476,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
         desc: "Branch cashier reconciles driver collections against manifest in under 10 minutes.",
       },
     ],
-    caseHighlights: {
-      client: "Apex Beverages & Wholesale Distribution",
-      scenario:
-        "Managed 22 delivery vans across 3 districts with unrecorded cash variances averaging Rs. 150k monthly.",
-      outcome:
-        "Deployed digital driver dispatch manifests and live collection handovers, eliminating cash discrepancies completely.",
-    },
+    caseHighlights: null,
     faqs: [
       {
         question:
@@ -535,12 +485,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
           "Yes. Van inventory is treated as a mobile warehouse. Drivers can issue spot invoices, deduct van inventory in real time, and reconcile remaining stock at the depot at the end of the day.",
       },
     ],
-    stats: [
-      { value: "100%", label: "Transit Verification" },
-      { value: "Zero", label: "Driver Cash Leaks" },
-      { value: "Multi-Van", label: "Fleet Manifest Tracking" },
-      { value: "Real-Time", label: "Depot Replenishment" },
-    ],
+    stats: [],
   },
 
   "financial-services": {
@@ -623,13 +568,7 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
         desc: "Customer pays via branch or field agent; system updates ledger, sends SMS receipt, and updates aging metrics.",
       },
     ],
-    caseHighlights: {
-      client: "Star Electronics & Home Appliances (4 Outlets)",
-      scenario:
-        "Operated 1,400 active installment accounts with paper files, experiencing a 14% bad-debt default rate.",
-      outcome:
-        "Deployed Qistmarket ERP with guarantor verification and field recovery routing, reducing defaults to under 4.2% within 9 months.",
-    },
+    caseHighlights: null,
     faqs: [
       {
         question: "Can recovery officers collect payments on mobile phones?",
@@ -637,11 +576,6 @@ export const INDUSTRIES_DATA: Record<string, IndustryData> = {
           "Yes. Recovery officers use a mobile-friendly portal showing their daily route. When cash is collected, tapping 'Receive Payment' dispatches an instant SMS receipt to the customer and updates the branch ledger.",
       },
     ],
-    stats: [
-      { value: "3-36 Mo", label: "Dynamic Tenures" },
-      { value: "2-Guarantor", label: "KYC Compliance Vault" },
-      { value: "-55%", label: "Default Rate Reduction" },
-      { value: "20-Role", label: "Enterprise Security Model" },
-    ],
+    stats: [],
   },
 }

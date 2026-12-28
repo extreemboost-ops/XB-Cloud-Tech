@@ -26,7 +26,7 @@ export default function PurchoonWorkflowJourney() {
         "Record incoming delivery vehicle number, count of 50kg/100kg burlap sacks (bori), gross weight, freight transport charges, and supplier credit invoice.",
       outcome: "Raw sack inventory created with accurate landed cost per sack.",
       metricLabel: "Cost Accuracy",
-      metricValue: "100% Landed Costing",
+      metricValue: "Landed Costing",
       previewContent: (
         <div className="space-y-3 font-mono text-xs">
           <div className="flex items-center justify-between text-slate-400 border-b border-slate-800 pb-2">
@@ -37,7 +37,7 @@ export default function PurchoonWorkflowJourney() {
             <div className="flex justify-between">
               <span className="text-slate-400">Supplier:</span>
               <span className="text-white font-bold">
-                Al-Madina Mandi Commission Agents
+                Sample Supplier
               </span>
             </div>
             <div className="flex justify-between">
@@ -112,7 +112,7 @@ export default function PurchoonWorkflowJourney() {
       subtitle: "Digital Scale Sync & Reverse Rupee Calculation",
       role: "Counter Cashier",
       action:
-        "Customer requests Rs. 200 worth of rice. Cashier taps the hotkey and enters '200'. System prompts for 625 grams. Scale passes exact grams via RS232 with zero keying errors.",
+        "Customer requests Rs. 200 worth of rice. Cashier enters the amount, and the system calculates the corresponding weight. A connected scale can send the measured weight to the register.",
       outcome: "Item added to bill in 0.3 seconds with exact decimal accuracy.",
       metricLabel: "Checkout Velocity",
       metricValue: "<12s Per Customer",
@@ -143,7 +143,7 @@ export default function PurchoonWorkflowJourney() {
             </div>
           </div>
           <div className="p-2 bg-slate-800 rounded text-slate-300 text-[11px]">
-            No mental division required. Zero cash register variance.
+            The system calculates the weight and records the transaction in the register.
           </div>
         </div>
       ),
@@ -158,7 +158,7 @@ export default function PurchoonWorkflowJourney() {
       outcome:
         "Dispute-free credit management with immediate balance disclosure.",
       metricLabel: "Khata Recovery",
-      metricValue: "100% Traceability",
+      metricValue: "Traceability",
       previewContent: (
         <div className="space-y-3 font-mono text-xs">
           <div className="flex items-center justify-between text-slate-400 border-b border-slate-800 pb-2">
@@ -209,7 +209,7 @@ export default function PurchoonWorkflowJourney() {
       outcome:
         "Complete financial transparency with automated encrypted cloud backup.",
       metricLabel: "Financial Audit",
-      metricValue: "Zero Cash Leakage",
+      metricValue: "Cash Reconciliation",
       previewContent: (
         <div className="space-y-3 font-mono text-xs">
           <div className="flex items-center justify-between text-slate-400 border-b border-slate-800 pb-2">

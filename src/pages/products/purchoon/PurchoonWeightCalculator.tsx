@@ -396,7 +396,7 @@ export default function PurchoonWeightCalculator() {
                   Calculated Output
                 </span>
                 <span className="text-[11px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800 px-2 py-0.5 rounded">
-                  Zero Rounding Error
+                  Weight and price calculation preview
                 </span>
               </div>
 
@@ -470,7 +470,7 @@ export default function PurchoonWeightCalculator() {
                       Weight Mode in Action:
                     </strong>{" "}
                     Counter registers {calculatedWeightKg} kg. System applies
-                    price per gram with zero decimal drift.
+                    price per gram using the selected rate.
                   </p>
                 )}
               </div>

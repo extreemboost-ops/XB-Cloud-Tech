@@ -3,17 +3,17 @@
 import React, { useState, useEffect } from "react"
 import { useSearchParams } from "react-router-dom"
 import { apiRequest } from "../services/apiClient"
+import { getLeadAttribution } from "../services/leadAttribution"
+import { formatBusinessAddress, siteConfig } from "../data/siteConfig"
+import { PRODUCTS_DATA } from "../data/products"
 import { Link } from "react-router-dom"
 import {
   ChevronDown,
   ChevronRight,
-  Globe,
   ArrowRight,
   MapPin,
   Phone,
   Mail,
-  Clock,
-  MessageSquare,
   Plus,
   Minus,
   AlertCircle,
@@ -35,6 +35,8 @@ const ContactPage = () => {
     company: "",
     phone: "",
     service: searchParams.get("product") || "storex-erp",
+    package: searchParams.get("package") || "",
+    intent: searchParams.get("intent") || "",
     message: "",
   })
   const [formErrors, setFormErrors] = useState<Record<string, string>>({})
@@ -43,37 +45,41 @@ const ContactPage = () => {
 
   useEffect(() => {
     const prod = searchParams.get("product")
-    if (prod) {
-      setFormData((prev) => ({ ...prev, service: prod }))
-    }
+    const intent = searchParams.get("intent") || ""
+    const packageId = searchParams.get("package") || ""
+    setFormData((prev) => ({ ...prev, ...(prod ? { service: prod } : {}), package: packageId, intent }))
   }, [searchParams])
 
   const faqs = [
     {
-      q: "How quickly can I expect a response?",
-      a: "For sales and general inquiries, our team typically responds within 2-4 hours during business days. If you are an existing customer with technical issues, please open a ticket in the Console for SLA-backed response times.",
+      q: "How can I request a product demonstration?",
+      a: `Send us your requirements using this form, email ${siteConfig.contact.email}, or message us on WhatsApp. Our team will follow up to discuss a suitable time.`,
     },
 
     {
-      q: "Do you offer custom enterprise pricing?",
-      a: "Yes. For workloads exceeding $5,000/month or requiring custom compliance agreements, our sales engineering team can design a tailored contract and volume discount.",
+      q: "How is ERP pricing determined?",
+      a: "Pricing depends on the product and rollout requirements. Contact us with your branch, user, and implementation needs for a quote.",
     },
 
     {
-      q: "Can I get technical support over the phone?",
-      a: "Phone support is available 24/7 exclusively for customers on our Professional and Enterprise support tiers. Standard users receive priority email and ticket support.",
+      q: "Can I contact the team by phone or WhatsApp?",
+      a: `Yes. Call or message ${siteConfig.contact.phoneDisplay}. Support hours and response times are confirmed with customers directly.`,
     },
 
     {
-      q: "Where are your offices located?",
-      a: "Our global headquarters is in San Francisco, CA. We also have major engineering hubs in London, UK and Singapore to support our global data center footprint.",
+      q: "Where is XB Cloud Tech based?",
+      a: formatBusinessAddress(),
     },
   ]
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
   ) => {
-    setFormData((prev) => ({ ...prev, [e.target.id]: e.target.value }))
+    setFormData((prev) => ({
+      ...prev,
+      [e.target.id]: e.target.value,
+      ...(e.target.id === "service" ? { package: "" } : {}),
+    }))
     if (formErrors[e.target.id]) {
       setFormErrors((prev) => ({ ...prev, [e.target.id]: "" }))
     }
@@ -102,12 +108,19 @@ const ContactPage = () => {
 
     setSubmitError("")
     try {
+      const attribution = getLeadAttribution(window.location.pathname, window.location.search)
+      const selectedProduct = Object.prototype.hasOwnProperty.call(PRODUCTS_DATA, formData.service)
+        ? formData.service
+        : undefined
       await apiRequest("/api/public/leads", {
         method: "POST",
         body: JSON.stringify({
           formId: "form_contact", name: formData.name, email: formData.email,
-          company: formData.company, phone: formData.phone, service: formData.service,
-          message: formData.message, sourcePath: window.location.pathname, consent: true,
+          company: formData.company, phone: formData.phone,
+          product: selectedProduct,
+          package: formData.service === "storex-erp" ? formData.package || undefined : undefined,
+          service: formData.service, intent: attribution.intent || formData.intent || undefined,
+          message: formData.message, sourcePath: attribution.sourcePath, consent: true,
         }),
       })
       setFormState("success")
@@ -118,6 +131,8 @@ const ContactPage = () => {
         company: "",
         phone: "",
         service: "sales",
+        package: "",
+        intent: "",
         message: "",
       })
     } catch (error) {
@@ -149,11 +164,10 @@ const ContactPage = () => {
         <div className="container-custom relative z-10">
           <div className="max-w-2xl">
             <h1 className="text-h1 mb-6 text-white leading-tight">
-              Let's talk about your infrastructure.
+              Let's discuss your ERP or software requirements.
             </h1>
             <p className="text-body-lg text-neutral-400 mb-0">
-              Whether you are looking to scale, need custom pricing, or have a
-              technical question, our team of cloud experts is here to help.
+              Tell us about your business workflow, the product you are considering, or the custom system you need.
             </p>
           </div>
         </div>
@@ -172,8 +186,7 @@ const ContactPage = () => {
                   </div>
                   <h3 className="text-h2 mb-4">Message Sent!</h3>
                   <p className="text-neutral-500 mb-8 max-w-md">
-                    Thank you for reaching out. One of our cloud engineers will
-                    get back to you within the next 2-4 hours.
+                    Thank you for reaching out. Your inquiry has been received.
                   </p>
                   <button
                     onClick={() => setFormState("idle")}
@@ -289,7 +302,7 @@ const ContactPage = () => {
                           } rounded-xl text-neutral-900 focus:outline-none focus:bg-white focus:ring-1 transition-all placeholder-transparent ${
                             formErrors.phone ? "pr-10" : ""
                           }`}
-                          placeholder="+1 234 567 890"
+                          placeholder="Your phone number"
                         />
                         <label
                           htmlFor="phone"
@@ -366,6 +379,26 @@ const ContactPage = () => {
                       <ChevronDown className="absolute right-4 top-1/2 w-5 h-5 text-neutral-500 pointer-events-none" />
                     </div>
 
+                    {formData.service === "storex-erp" && (
+                      <div className="relative">
+                        <select
+                          id="package"
+                          value={formData.package}
+                          onChange={handleChange}
+                          className="w-full appearance-none rounded-xl border border-neutral-200 bg-light-base px-4 py-4 pr-11 text-sm font-medium text-neutral-900 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                        >
+                          <option value="">Select a Storex package</option>
+                          {siteConfig.pricing.packages.map((plan) => (
+                            <option key={plan.id} value={plan.id}>
+                              {plan.name}{plan.availability === "custom-quote" ? " — Custom quote" : ` — Rs ${plan.monthlyPrice.toLocaleString("en-PK")}/month`}
+                            </option>
+                          ))}
+                        </select>
+                        <label htmlFor="package" className="absolute -top-2 left-3 bg-white px-1 text-[10px] font-semibold uppercase tracking-wide text-neutral-500">Selected package</label>
+                        <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-neutral-500" />
+                      </div>
+                    )}
+
                     <div className="relative">
                       <textarea
                         id="message"
@@ -435,10 +468,10 @@ const ContactPage = () => {
                     For general queries, including partnership opportunities.
                   </p>
                   <a
-                    href="mailto:hello@xbcloud.tech"
+                    href={`mailto:${siteConfig.contact.email}`}
                     className="text-primary font-semibold hover:underline"
                   >
-                    hello@xbcloud.tech
+                    {siteConfig.contact.email}
                   </a>
                 </div>
               </div>
@@ -450,129 +483,46 @@ const ContactPage = () => {
                 <div>
                   <h4 className="font-bold text-neutral-900 mb-1">Call Us</h4>
                   <p className="text-sm text-neutral-500 mb-2">
-                    Mon-Fri from 8am to 5pm PST.
+                    Call or message us using the confirmed contact number.
                   </p>
                   <a
-                    href="tel:+18005550199"
+                    href={`tel:${siteConfig.contact.phone}`}
                     className="text-primary font-semibold hover:underline"
                   >
-                    +1 (800) 555-0199
+                    {siteConfig.contact.phoneDisplay}
                   </a>
                 </div>
               </div>
 
               <div className="bg-white rounded-2xl border border-neutral-200 p-8 shadow-sm hover:shadow-md transition-all flex gap-4">
                 <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary shrink-0">
-                  <Clock className="w-6 h-6" />
+                  <Phone className="w-6 h-6" />
                 </div>
                 <div>
                   <h4 className="font-bold text-neutral-900 mb-1">
-                    Technical Support
+                    WhatsApp
                   </h4>
-                  <p className="text-sm text-neutral-500 mb-2">
-                    Available 24/7 for critical incidents.
-                  </p>
                   <a
-                    href="#"
+                    href={`https://wa.me/${siteConfig.contact.whatsappNumber}`}
                     className="text-primary font-semibold hover:underline flex items-center gap-1"
+                    target="_blank"
+                    rel="noreferrer"
                   >
-                    Open Support Ticket <ChevronRight className="w-4 h-4" />
+                    WhatsApp us <ChevronRight className="w-4 h-4" />
                   </a>
                 </div>
               </div>
 
-              {/* Map Placeholder */}
-              <div className="bg-neutral-200 rounded-2xl overflow-hidden h-48 border border-neutral-200 relative group cursor-pointer">
-                <img
-                  src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=800&auto=format&fit=crop"
-                  alt="Map"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-60"
-                />
-                <div className="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-primary">
-                  <MapPin className="w-6 h-6" />
-                </div>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Office Locations */}
-      <section className="py-24 bg-white border-y border-neutral-200">
-        <div className="container-custom">
-          <div className="text-center mb-16">
-            <h2 className="text-h2 mb-4">Our Global Offices</h2>
-            <p className="text-body text-neutral-500">
-              Come visit us or mail us at one of our primary engineering hubs.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                city: "San Francisco",
-                region: "Global Headquarters",
-                address:
-                  "100 Market Street\nSan Francisco, CA 94105\nUnited States",
-              },
-
-              {
-                city: "London",
-                region: "EMEA Hub",
-                address:
-                  "1 Canada Square\nCanary Wharf, London E14 5AB\nUnited Kingdom",
-              },
-
-              {
-                city: "Singapore",
-                region: "APAC Hub",
-                address:
-                  "Marina Bay Financial Centre\n8 Marina Blvd, Singapore 018981",
-              },
-            ].map((office, idx) => (
-              <div
-                key={idx}
-                className="bg-light-base rounded-2xl p-8 border border-neutral-100 shadow-sm flex flex-col items-center text-center"
-              >
-                <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary mb-6">
-                  <Globe className="w-7 h-7" />
-                </div>
-                <h4 className="text-2xl font-bold text-neutral-900 mb-1">
-                  {office.city}
-                </h4>
-                <div className="text-sm font-semibold text-secondary uppercase tracking-wider mb-6">
-                  {office.region}
-                </div>
-                <p className="text-neutral-500 whitespace-pre-line leading-relaxed">
-                  {office.address}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Live Chat Banner */}
-      <section className="py-20 bg-dark-base relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-transparent"></div>
-        <div className="container-custom relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="flex items-center gap-6">
-            <div className="w-16 h-16 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl flex items-center justify-center text-white shrink-0 shadow-xl">
-              <MessageSquare className="w-8 h-8" />
-            </div>
-            <div>
-              <h3 className="text-2xl font-bold text-white mb-2">
-                Need immediate answers?
-              </h3>
-              <p className="text-neutral-300">
-                Our sales engineering team is online and ready to chat.
-              </p>
-            </div>
-          </div>
-          <button className="whitespace-nowrap px-8 py-3.5 bg-primary text-white rounded-xl font-bold text-base transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20 active:scale-95 flex items-center gap-2">
-            Start Live Chat <ArrowRight className="w-5 h-5" />
-          </button>
+      <section className="py-16 bg-white border-y border-neutral-200">
+        <div className="container-custom max-w-3xl text-center">
+          <MapPin className="w-8 h-8 text-primary mx-auto mb-4" />
+          <h2 className="text-h2 mb-4">Our office</h2>
+          <p className="text-neutral-600 leading-7">{formatBusinessAddress()}</p>
         </div>
       </section>
 

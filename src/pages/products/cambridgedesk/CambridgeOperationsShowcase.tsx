@@ -291,7 +291,7 @@ export default function CambridgeOperationsShowcase() {
             </div>
             <div className="text-emerald-400 text-[10px] pt-1 flex justify-between">
               <span>Recipients: 1,286 Parents</span>
-              <span className="font-bold">Delivered (100%)</span>
+              <span className="font-bold">Delivered ()</span>
             </div>
           </div>
         </div>
@@ -561,19 +561,19 @@ export default function CambridgeOperationsShowcase() {
           </div>
         </div>
 
-        {/* ── SCREENSHOT SLOT 03: 3-COPY BANK FEE CHALLAN SYSTEM ── */}
+        {/* Product interface preview */}
         <div className="mt-14 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
             <div>
               <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-[#0B5FFF] block">
-                Original Product Screenshot • Slot 03
+                Product interface preview
               </span>
               <h3 className="text-xl font-bold text-[#0A0F1E]">
                 CambridgeDesk • 3-Copy Automated Bank Fee Challan System
               </h3>
             </div>
             <span className="text-xs font-mono text-slate-500">
-              Admin Replaceable Slot • 1600 × 900 (16:9)
+              Product interface preview • 1600 × 900 (16:9)
             </span>
           </div>
           <ProductScreenshotFrame

@@ -26,9 +26,9 @@ import {
 export const PRODUCTS_NAV = [
   {
     name: "Storex ERP",
-    tagline: "Retail & Multi-branch POS",
-    desc: "Inventory control, barcode scanning, purchase orders & multi-store sync.",
-    badge: "Popular",
+    tagline: "Retail POS & Inventory",
+    desc: "Barcode search, stock records, supplier purchases and customer khata.",
+    badge: "Retail",
     to: "/products/storex-erp",
     icon: ShoppingBag,
     color: "text-blue-500 bg-blue-500/10",
@@ -122,22 +122,22 @@ export const SOLUTIONS_NAV = [
 export const COMPANY_NAV = [
   {
     name: "About Us",
-    desc: "Our engineering principles, story & global presence",
+    desc: "ERP products and custom software for business workflows",
     to: "/about",
   },
   {
-    name: "Case Studies",
-    desc: "Real production deployments & customer outcomes",
+    name: "Our Work",
+    desc: "ERP products and the workflows they support",
     to: "/portfolio",
   },
   {
     name: "Pricing & Licensing",
-    desc: "Transparent plans, dedicated VPS & support tiers",
+    desc: "ERP pricing and quote information",
     to: "/pricing",
   },
   {
     name: "Engineering Insights",
-    desc: "Architecture tutorials, cloud guides & tech updates",
+    desc: "Guidance for ERP selection and business software",
     to: "/blog",
   },
 ]
@@ -238,12 +238,12 @@ export default function Header() {
               <div className="w-10 h-10 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center text-secondary group-hover:bg-primary group-hover:text-white transition-all shadow-xs">
                 <Cloud className="w-6 h-6" />
               </div>
-              <div className="flex flex-col">
-                <span className="font-logo text-xl font-bold text-white tracking-tight leading-none">
+              <div className="flex flex-col whitespace-nowrap">
+                <span className="font-logo text-xl font-bold text-white tracking-tight leading-none whitespace-nowrap">
                   XB Cloud Tech
                 </span>
-                <span className="text-[10px] text-neutral-400 font-semibold tracking-wider uppercase mt-1">
-                  Enterprise Software
+                <span className="hidden lg:block whitespace-nowrap text-[10px] text-neutral-400 font-semibold tracking-wider uppercase mt-1">
+                  ERP & Custom Software
                 </span>
               </div>
             </NavLink>
@@ -355,7 +355,7 @@ export default function Header() {
                               }}
                               className="opacity-0 group-hover:opacity-100 text-[10px] text-secondary hover:underline font-bold self-end shrink-0"
                             >
-                              Demo
+                              Request demo
                             </button>
                           </div>
                         )
@@ -541,15 +541,15 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => openDemoWithProduct("Storex ERP")}
-              className="px-4 py-2 bg-primary text-white rounded-xl font-semibold text-sm transition-all hover:bg-primary/90 shadow-md hover:shadow-lg hover:shadow-primary/25 active:scale-95 flex items-center gap-2 cursor-pointer"
+              className="whitespace-nowrap px-4 py-2 bg-primary text-white rounded-xl font-semibold text-sm transition-all hover:bg-primary/90 shadow-md hover:shadow-lg hover:shadow-primary/25 active:scale-95 flex items-center gap-2 cursor-pointer"
             >
               <Calendar className="w-4 h-4 text-secondary" />
-              <span>Book a Demo</span>
+              <span>Request a Demo</span>
             </button>
 
             <button
               onClick={() => navigate("/contact")}
-              className="hidden sm:inline-flex px-4 py-2 bg-white/10 hover:bg-white/15 border border-white/15 text-white rounded-xl font-semibold text-sm transition-all active:scale-95 cursor-pointer"
+              className="hidden sm:inline-flex whitespace-nowrap px-4 py-2 bg-white/10 hover:bg-white/15 border border-white/15 text-white rounded-xl font-semibold text-sm transition-all active:scale-95 cursor-pointer"
             >
               Discuss Project
             </button>
@@ -743,7 +743,7 @@ export default function Header() {
                 onClick={() => openDemoWithProduct("Storex ERP")}
                 className="w-full py-3 bg-primary text-white rounded-xl font-bold text-sm shadow-md hover:bg-primary/90 flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Calendar className="w-4 h-4" /> Book a Product Demo
+                <Calendar className="w-4 h-4" /> Request a Demo
               </button>
             </div>
           </div>
@@ -775,18 +775,18 @@ export default function Header() {
                 </div>
                 <h3 className="text-2xl font-bold">Demo Request Received!</h3>
                 <p className="text-sm text-neutral-300 max-w-sm mx-auto">
-                  Our solution architect for <strong>{demoProduct}</strong> will
-                  reach out within 2 hours to confirm your scheduled
-                  walkthrough.
+                  Your request for <strong>{demoProduct}</strong> has been
+                  received. The team will follow up using the contact details
+                  you provided.
                 </p>
               </div>
             ) : (
               <>
                 <div className="flex items-center gap-2.5 text-secondary text-xs uppercase tracking-wider font-bold mb-2">
-                  <Calendar className="w-4 h-4" /> Schedule Live Walkthrough
+                  <Calendar className="w-4 h-4" /> Request a Product Demo
                 </div>
                 <h3 className="text-2xl font-bold text-white mb-2">
-                  Book a Demo with an Engineer
+                  Request a Demo
                 </h3>
                 <p className="text-sm text-neutral-400 mb-6">
                   Select your product and let our technical team showcase the
@@ -874,7 +874,7 @@ export default function Header() {
                           phone: e.target.value,
                         })
                       }
-                      placeholder="+1 (555) 000-0000"
+                      placeholder="Your phone number"
                       className="w-full px-4 py-2.5 bg-white/10 border border-white/15 rounded-xl text-white text-sm focus:outline-none focus:border-secondary placeholder:text-neutral-500"
                     />
                   </div>
@@ -885,7 +885,7 @@ export default function Header() {
                     disabled={demoSubmitting}
                     className="w-full py-3.5 bg-primary text-white font-bold rounded-xl text-sm hover:bg-primary/90 transition-all shadow-lg hover:shadow-primary/30 mt-2 cursor-pointer"
                   >
-                    Confirm Demo Booking
+                    Request a Demo
                   </button>
                 </form>
               </>

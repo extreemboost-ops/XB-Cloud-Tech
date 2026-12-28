@@ -3,9 +3,7 @@ import {
   Maximize2,
   X,
   Image as ImageIcon,
-  Info,
   CheckCircle2,
-  Laptop,
   Upload,
   RotateCcw,
   Loader2,
@@ -51,7 +49,6 @@ export default function ProductScreenshotFrame({
 }: ProductScreenshotFrameProps) {
   const [imageError, setImageError] = useState(false)
   const [isZoomOpen, setIsZoomOpen] = useState(false)
-  const [showAdminInfo, setShowAdminInfo] = useState(false)
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false)
   const [customInputUrl, setCustomInputUrl] = useState("")
   const [uploadToast, setUploadToast] = useState<string | null>(null)
@@ -105,6 +102,8 @@ export default function ProductScreenshotFrame({
   const isCmsConfigured = Boolean(cmsOverride && cmsOverride !== slot.src)
   const isHero = variant === "hero"
 
+  if (!activeSrc && !fallbackUI) return null
+
   const handleApplyImage = (newImageUrl: string) => {
     if (!resolvedSlug) return
     const p = adminCmsStore.getProductBySlug(resolvedSlug)
@@ -144,7 +143,7 @@ export default function ProductScreenshotFrame({
     setCmsOverride(newImageUrl)
     setImageError(false)
     setIsUploadModalOpen(false)
-    setUploadToast(`Slot 0${resolvedSlotNumber} screenshot saved & applied!`)
+    setUploadToast(`Image ${resolvedSlotNumber} screenshot saved & applied!`)
     setTimeout(() => setUploadToast(null), 3000)
   }
 
@@ -162,7 +161,7 @@ export default function ProductScreenshotFrame({
 
       adminCmsStore.addMediaAsset(
         {
-          name: `${slot.title} (Slot 0${resolvedSlotNumber})`,
+          name: `${slot.title} (Image ${resolvedSlotNumber})`,
           url: res.secure_url,
           type: file.type.startsWith("image/svg") ? "svg" : "image",
           sizeBytes: res.bytes || file.size,
@@ -220,7 +219,7 @@ export default function ProductScreenshotFrame({
     setCmsOverride(undefined)
     setImageError(false)
     setIsUploadModalOpen(false)
-    setUploadToast(`Slot 0${resolvedSlotNumber} reset to default placeholder.`)
+    setUploadToast(`Image ${resolvedSlotNumber} reset to default placeholder.`)
     setTimeout(() => setUploadToast(null), 3000)
   }
 
@@ -235,7 +234,7 @@ export default function ProductScreenshotFrame({
       >
         {/* Top Window Bar (Browser / OS Mockup) */}
         <div className="px-4 py-3 bg-[#0d1428] border-b border-slate-800 flex items-center justify-between text-xs text-slate-400 select-none">
-          {/* Left: Window Dots & Admin Placeholder Indicator */}
+          {/* Left: Window Dots & Window controls and image status */}
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="flex items-center gap-1.5">
               <span className="w-3 h-3 rounded-full bg-rose-500/80 inline-block" />
@@ -245,7 +244,7 @@ export default function ProductScreenshotFrame({
 
             <div className="h-4 w-px bg-slate-700 mx-1 hidden sm:block" />
 
-            {/* Admin Placeholder Slot Badge */}
+            {/* Product image status */}
             <div className="flex items-center gap-1.5">
               <span
                 className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold border flex items-center gap-1 ${
@@ -260,8 +259,8 @@ export default function ProductScreenshotFrame({
                   <ImageIcon className="w-3 h-3" />
                 )}
                 <span>
-                  SLOT {slot.slotNumber} •{" "}
-                  {isCmsConfigured ? "ADMIN CONFIGURED" : "ADMIN PLACEHOLDER"}
+                  Image {slot.slotNumber} •{" "}
+                  {isCmsConfigured ? "Updated image" : "Product image"}
                 </span>
               </span>
               <span className="text-[11px] font-mono text-slate-300 hidden md:inline truncate max-w-[220px]">
@@ -283,7 +282,7 @@ export default function ProductScreenshotFrame({
                       : "text-slate-400 hover:text-white"
                   }`}
                 >
-                  Original Screenshot
+                  Product interface
                 </button>
                 <button
                   type="button"
@@ -299,27 +298,6 @@ export default function ProductScreenshotFrame({
               </div>
             )}
 
-            {/* Admin Upload / Set Image Button */}
-            <button
-              type="button"
-              onClick={() => setIsUploadModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
-              title="Upload or Change Screenshot via Cloudinary"
-            >
-              <Upload className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Set Image</span>
-            </button>
-
-            {/* Admin Upload Specs Tooltip Trigger */}
-            <button
-              type="button"
-              onClick={() => setShowAdminInfo(!showAdminInfo)}
-              className="p-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
-              title="Admin Image Placeholder Specifications"
-            >
-              <Info className="w-3.5 h-3.5 text-[#00D4FF]" />
-            </button>
-
             {/* Fullscreen Lightbox Trigger */}
             <button
               type="button"
@@ -331,32 +309,6 @@ export default function ProductScreenshotFrame({
             </button>
           </div>
         </div>
-
-        {/* Collapsible Admin Guidance Bar */}
-        {showAdminInfo && (
-          <div className="bg-slate-950/95 border-b border-[#0B5FFF]/40 px-4 py-2.5 text-xs text-slate-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="font-mono text-emerald-400 font-bold">
-                Admin Custom Screenshot Slot Ready
-              </span>
-              <span className="text-slate-500 hidden sm:inline">•</span>
-              <span className="text-slate-400">
-                Recommended:{" "}
-                <strong className="text-white font-mono">
-                  {slot.dimensions}
-                </strong>{" "}
-                (PNG / WebP)
-              </span>
-            </div>
-            <div className="text-[11px] font-mono text-slate-400">
-              Path:{" "}
-              <code className="text-[#00D4FF] bg-slate-900 px-1.5 py-0.5 rounded">
-                {activeSrc || `/public/images/products/${slot.id}.png`}
-              </code>
-            </div>
-          </div>
-        )}
 
         {/* Main Screenshot Container */}
         <div className="relative overflow-hidden bg-[#0A0F1E]">
@@ -385,40 +337,7 @@ export default function ProductScreenshotFrame({
             /* Rich Vector UI Fallback */
             <div className="relative">{fallbackUI}</div>
           ) : (
-            /* Default Enterprise Screenshot Placeholder */
-            <div className="p-8 sm:p-12 text-center flex flex-col items-center justify-center space-y-4 min-h-[300px] bg-gradient-to-b from-[#0d1428] to-[#0A0F1E]">
-              <div className="w-16 h-16 rounded-2xl bg-[#0B5FFF]/10 border border-[#0B5FFF]/30 flex items-center justify-center text-[#00D4FF] shadow-lg shadow-[#0B5FFF]/10">
-                <Laptop className="w-8 h-8" />
-              </div>
-              <div className="max-w-md space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-800 text-[10px] font-mono text-emerald-400 font-semibold border border-slate-700">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-                  <span>Admin Original Screenshot Placeholder</span>
-                </div>
-                <h4 className="text-base sm:text-lg font-bold text-white tracking-tight">
-                  {slot.title}
-                </h4>
-                <p className="text-xs text-slate-400 leading-relaxed font-sans">
-                  {slot.caption ||
-                    "Official product interface capture slot. Replace with high-resolution screenshot."}
-                </p>
-              </div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-300">
-                <span>Target Specs:</span>
-                <span className="text-[#00D4FF] font-bold">
-                  {slot.dimensions}
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setIsUploadModalOpen(true)}
-                className="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-lg shadow-blue-500/20 cursor-pointer transition-all"
-              >
-                <Upload className="w-4 h-4" />
-                <span>Upload Original Screenshot (Admin)</span>
-              </button>
-            </div>
+            null
           )}
         </div>
 
@@ -460,7 +379,7 @@ export default function ProductScreenshotFrame({
           >
             <div className="flex items-center gap-3">
               <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#0B5FFF] text-white">
-                SLOT {slot.slotNumber}
+                Image {slot.slotNumber}
               </span>
               <div>
                 <h3 className="text-sm sm:text-base font-bold text-white">
@@ -496,20 +415,13 @@ export default function ProductScreenshotFrame({
             ) : fallbackUI ? (
               <div className="w-full max-w-4xl">{fallbackUI}</div>
             ) : (
-              <div className="p-12 text-center text-slate-300 space-y-3">
-                <Laptop className="w-12 h-12 text-[#00D4FF] mx-auto" />
-                <h4 className="text-lg font-bold text-white">{slot.title}</h4>
-                <p className="text-sm text-slate-400 max-w-md mx-auto">
-                  {slot.caption ||
-                    "High-resolution product screenshot slot configured by administrator."}
-                </p>
-              </div>
+              null
             )}
           </div>
         </div>
       )}
 
-      {/* Quick Admin Upload & Set Image Modal */}
+      {/* Product image editor modal */}
       {isUploadModalOpen && (
         <div
           role="dialog"
@@ -525,11 +437,11 @@ export default function ProductScreenshotFrame({
             <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-[#0d1428]">
               <div className="flex items-center gap-2.5">
                 <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-600 text-white">
-                  SLOT {slot.slotNumber}
+                  Image {slot.slotNumber}
                 </span>
                 <div>
                   <h3 className="text-sm font-bold text-white">
-                    Set Image: {slot.title}
+                    Product image: {slot.title}
                   </h3>
                   <p className="text-[11px] text-slate-400">
                     Direct Cloudinary CDN Upload • {slot.dimensions}
@@ -655,7 +567,7 @@ export default function ProductScreenshotFrame({
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-500/40 text-rose-400 hover:bg-rose-500/10 text-xs font-medium transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-3 h-3" />
-                    Reset to Default Placeholder
+                    Restore original image
                   </button>
                 </div>
               )}

@@ -1,484 +1,63 @@
-/* eslint-disable */
+import { Link } from "react-router-dom"
+import { ArrowRight, Check, GraduationCap, Pill, ShoppingBag, Factory } from "lucide-react"
+import { siteConfig } from "../data/siteConfig"
 
-import { useNavigate, Link } from "react-router-dom"
+const AboutPage = () => (
+  <main className="min-h-screen bg-light-base font-sans text-neutral-900">
+    <header className="bg-dark-base text-white py-24">
+      <div className="container-custom max-w-5xl">
+        <p className="text-sm uppercase tracking-widest text-secondary font-bold mb-5">About XB Cloud Tech</p>
+        <h1 className="text-h1 max-w-4xl mb-6">ERP and custom software built around business operations.</h1>
+        <p className="text-body-lg text-neutral-300 max-w-3xl">We build practical systems for teams managing sales, inventory, school administration, pharmacy stock, manufacturing, and instalment workflows.</p>
+        <Link to="/products" className="inline-flex items-center gap-2 mt-8 rounded-xl bg-primary px-6 py-3 font-semibold text-white hover:bg-primary/90">Explore ERP products <ArrowRight className="w-4 h-4" /></Link>
+      </div>
+    </header>
 
-import {
-  ChevronRight,
-  Shield,
-  Zap,
-  Globe,
-  Target,
-  Heart,
-  Lightbulb,
-  Briefcase,
-  Server,
-} from "lucide-react"
-
-const AboutPage = () => {
-  const navigate = useNavigate()
-
-  return (
-    <div className="min-h-screen bg-light-base font-sans text-neutral-900 selection:bg-primary/20">
-      {/* 2. Page Header */}
-      <header className="bg-dark-base text-white pt-16 pb-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop')] bg-cover bg-center opacity-10 mix-blend-overlay"></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-dark-base opacity-90"></div>
-
-        <div className="container-custom relative z-10 flex flex-col items-center text-center">
-          <div className="flex items-center text-sm font-medium text-neutral-400 mb-8 space-x-2 bg-white/5 px-4 py-1.5 rounded-full border border-white/10">
-            <Link to="/" className="hover:text-white transition-colors">
-              Home
-            </Link>
-            <ChevronRight className="w-4 h-4" />
-            <span className="text-white">About Us</span>
-          </div>
-
-          <h1 className="text-h1 mb-6 max-w-4xl mx-auto">
-            Enterprise Software. Engineered for Business.
-          </h1>
-          <p className="text-body-lg text-neutral-300 max-w-3xl mx-auto">
-            XB Cloud Tech builds business software, industry-specific ERP
-            platforms, and custom digital systems that help organizations manage
-            operations, connect workflows, and scale with confidence.
-          </p>
+    <section className="py-20 bg-white">
+      <div className="container-custom max-w-5xl grid gap-12 md:grid-cols-[1.2fr_.8fr] items-center">
+        <div>
+          <p className="text-sm uppercase tracking-widest text-primary font-bold mb-3">What we do</p>
+          <h2 className="text-h2 mb-5">Software for the work businesses do every day.</h2>
+          <p className="text-body text-neutral-600 mb-4">Our ERP products bring day-to-day records and processes into connected workflows. We also develop custom software for requirements that need a purpose-built system.</p>
+          <p className="text-body text-neutral-600">The product details focus on operational needs such as offline POS, Khata/Udhar ledgers, weight-based inventory, fee challans, batch and expiry tracking, bills of materials, and instalment recovery.</p>
         </div>
-      </header>
-
-      {/* 3. Our Story */}
-      <section className="py-24 bg-white relative">
-        <div className="container-custom">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="space-y-6">
-              <span className="text-caption text-primary">Our Story</span>
-              <h2 className="text-h2 text-neutral-900">
-                Built by engineers, for engineers.
-              </h2>
-              <p className="text-body text-neutral-500">
-                Founded in 2018, XB Cloud Tech began with a simple observation:
-                cloud infrastructure had become overly complex, painfully
-                expensive, and increasingly difficult to manage.
-              </p>
-              <p className="text-body text-neutral-500">
-                Our founders, a team of distributed systems engineers, set out
-                to build the cloud provider they always wished existed. One that
-                prioritized developer experience, transparent pricing, and
-                uncompromising performance without the vendor lock-in of legacy
-                providers.
-              </p>
-              <p className="text-body text-neutral-500">
-                Today, we serve thousands of businesses—from nimble startups to
-                global enterprises—providing them with the resilient
-                infrastructure they need to scale their products effortlessly.
-              </p>
-            </div>
-            <div className="relative">
-              <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
-                <img
-                  src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=2034&auto=format&fit=crop"
-                  alt="Server Room"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="absolute -bottom-8 -left-8 bg-white p-6 rounded-xl shadow-lg border border-neutral-100 hidden md:block">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
-                    <Globe className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <div className="text-xl font-bold text-neutral-900">
-                      12 Global Regions
-                    </div>
-                    <div className="text-sm text-neutral-500 font-medium">
-                      99.99% Uptime SLA
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div className="grid grid-cols-2 gap-3">
+          {[
+            [ShoppingBag, "Retail & POS"], [GraduationCap, "Education"],
+            [Pill, "Pharmacy"], [Factory, "Manufacturing"],
+          ].map(([Icon, label]: any) => <div key={label} className="rounded-2xl border border-neutral-200 bg-light-base p-5"><Icon className="w-6 h-6 text-primary mb-4" /><p className="font-semibold">{label}</p></div>)}
         </div>
-      </section>
+      </div>
+    </section>
 
-      {/* 4. Mission & Vision */}
-      <section className="py-16 bg-light-base">
-        <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-white rounded-2xl p-10 border border-neutral-200 shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6">
-                <Target className="w-7 h-7" />
-              </div>
-              <h3 className="text-h3 mb-4">Our Mission</h3>
-              <p className="text-body text-neutral-500">
-                To simplify cloud infrastructure, empowering developers and
-                businesses to build, deploy, and scale their applications with
-                unmatched speed, reliability, and security.
-              </p>
-            </div>
-
-            <div className="bg-white rounded-2xl p-10 border border-neutral-200 shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-14 h-14 bg-secondary/10 rounded-xl flex items-center justify-center text-secondary mb-6">
-                <Lightbulb className="w-7 h-7" />
-              </div>
-              <h3 className="text-h3 mb-4">Our Vision</h3>
-              <p className="text-body text-neutral-500">
-                To become the global standard for frictionless cloud computing,
-                where infrastructure effortlessly adapts to innovation, making
-                complex global deployments as simple as pushing code.
-              </p>
-            </div>
-          </div>
+    <section className="py-20 bg-light-base">
+      <div className="container-custom max-w-5xl">
+        <div className="text-center mb-12"><p className="text-sm uppercase tracking-widest text-primary font-bold mb-3">Our approach</p><h2 className="text-h2">Clear workflows, useful software</h2></div>
+        <div className="grid gap-5 md:grid-cols-3">
+          {[
+            ["Understand the operation", "We start with the process, records, and decisions the system needs to support."],
+            ["Configure or build", "Choose a ready ERP product or discuss a custom software requirement with our team."],
+            ["Plan the rollout", "Discuss product fit, migration, training, and implementation details before proceeding."],
+          ].map(([title, text]) => <article key={title} className="rounded-2xl bg-white border border-neutral-200 p-7"><Check className="w-6 h-6 text-primary mb-5" /><h3 className="font-bold text-lg mb-3">{title}</h3><p className="text-sm leading-6 text-neutral-600">{text}</p></article>)}
         </div>
-      </section>
+      </div>
+    </section>
 
-      {/* 5. Core Values */}
-      <section className="py-24 bg-white border-y border-neutral-200">
-        <div className="container-custom">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-caption text-primary mb-4 block">
-              Core Principles
-            </span>
-            <h2 className="text-h2 mb-4">The Values That Drive Us</h2>
-            <p className="text-body text-neutral-500">
-              Our culture is built on these foundational pillars. They guide
-              every product we launch and every customer interaction we have.
-            </p>
-          </div>
+    <section className="py-16 bg-dark-base text-white">
+      <div className="container-custom max-w-5xl grid gap-8 md:grid-cols-3 text-center">
+        <div><p className="text-4xl font-bold">{siteConfig.metrics.yearsInBusiness}</p><p className="text-neutral-400 mt-2">Years in business</p></div>
+        <div><p className="text-4xl font-bold">{siteConfig.metrics.deployments}+</p><p className="text-neutral-400 mt-2">Deployments</p></div>
+        <div><p className="text-4xl font-bold">{siteConfig.metrics.teamSize}</p><p className="text-neutral-400 mt-2">Team members</p></div>
+      </div>
+    </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="p-8 rounded-2xl border border-neutral-100 bg-light-base/50 hover:border-primary/20 hover:bg-white hover:shadow-lg transition-all group">
-              <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-primary mb-6 shadow-sm border border-neutral-100 group-hover:scale-110 transition-transform">
-                <Shield className="w-6 h-6" />
-              </div>
-              <h4 className="text-h4 mb-3">Reliability First</h4>
-              <p className="text-sm text-neutral-500 leading-relaxed">
-                When you build on us, you trust us with your business. We
-                engineer for maximum resilience, ensuring your services stay
-                online when it matters most.
-              </p>
-            </div>
-
-            <div className="p-8 rounded-2xl border border-neutral-100 bg-light-base/50 hover:border-primary/20 hover:bg-white hover:shadow-lg transition-all group">
-              <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-secondary mb-6 shadow-sm border border-neutral-100 group-hover:scale-110 transition-transform">
-                <Zap className="w-6 h-6" />
-              </div>
-              <h4 className="text-h4 mb-3">Continuous Innovation</h4>
-              <p className="text-sm text-neutral-500 leading-relaxed">
-                We never stop pushing boundaries. We obsess over milliseconds
-                and relentlessly optimize our stack to bring you the best
-                performance in the industry.
-              </p>
-            </div>
-
-            <div className="p-8 rounded-2xl border border-neutral-100 bg-light-base/50 hover:border-primary/20 hover:bg-white hover:shadow-lg transition-all group">
-              <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-neutral-900 mb-6 shadow-sm border border-neutral-100 group-hover:scale-110 transition-transform">
-                <Server className="w-6 h-6" />
-              </div>
-              <h4 className="text-h4 mb-3">Uncompromising Security</h4>
-              <p className="text-sm text-neutral-500 leading-relaxed">
-                Security is not an add-on; it is built into the bedrock of our
-                platform. We operate with a zero-trust architecture to keep your
-                data secure globally.
-              </p>
-            </div>
-
-            <div className="p-8 rounded-2xl border border-neutral-100 bg-light-base/50 hover:border-primary/20 hover:bg-white hover:shadow-lg transition-all group">
-              <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-success mb-6 shadow-sm border border-neutral-100 group-hover:scale-110 transition-transform">
-                <Heart className="w-6 h-6" />
-              </div>
-              <h4 className="text-h4 mb-3">Customer-First</h4>
-              <p className="text-sm text-neutral-500 leading-relaxed">
-                Your success is our success. We provide transparent pricing,
-                clear documentation, and world-class engineering support to help
-                you scale.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Timeline / Milestones */}
-      <section className="py-24 bg-light-base">
-        <div className="container-custom">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-caption text-primary mb-4 block">
-              Our Journey
-            </span>
-            <h2 className="text-h2 mb-4">Milestones & Growth</h2>
-          </div>
-
-          <div className="max-w-3xl mx-auto relative">
-            {/* Vertical Line */}
-            <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-neutral-200 -translate-x-1/2"></div>
-
-            <div className="space-y-12 relative">
-              {/* Milestone 1 */}
-              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 group">
-                <div className="hidden md:block w-5/12 text-right">
-                  <div className="text-2xl font-bold text-neutral-900">
-                    2018
-                  </div>
-                  <div className="text-sm text-primary font-semibold uppercase tracking-wider">
-                    The Beginning
-                  </div>
-                </div>
-                <div className="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-white border-4 border-primary -translate-x-1/2 mt-1.5 md:mt-0 shadow-[0_0_0_4px_rgba(11,95,255,0.1)] group-hover:scale-125 transition-transform z-10"></div>
-                <div className="pl-12 md:pl-0 w-full md:w-5/12 text-left">
-                  <div className="md:hidden mb-1">
-                    <span className="text-xl font-bold text-neutral-900 mr-2">
-                      2018
-                    </span>
-                    <span className="text-xs text-primary font-semibold uppercase tracking-wider">
-                      The Beginning
-                    </span>
-                  </div>
-                  <div className="bg-white p-6 rounded-xl border border-neutral-200 shadow-sm relative">
-                    {/* Arrow for desktop */}
-                    <div className="hidden md:block absolute top-1/2 right-full w-4 h-4 bg-white border-l border-b border-neutral-200 -translate-y-1/2 translate-x-2.5 rotate-45"></div>
-                    <h4 className="text-h4 mb-2">Company Founded</h4>
-                    <p className="text-sm text-neutral-500">
-                      XB Cloud Tech is incorporated in San Francisco with a seed
-                      round of $2M to build the MVP of our compute platform.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Milestone 2 */}
-              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 group">
-                <div className="pl-12 md:pl-0 w-full md:w-5/12 text-left md:text-right md:order-1">
-                  <div className="md:hidden mb-1">
-                    <span className="text-xl font-bold text-neutral-900 mr-2">
-                      2020
-                    </span>
-                    <span className="text-xs text-secondary font-semibold uppercase tracking-wider">
-                      Traction
-                    </span>
-                  </div>
-                  <div className="bg-white p-6 rounded-xl border border-neutral-200 shadow-sm relative">
-                    {/* Arrow for desktop */}
-                    <div className="hidden md:block absolute top-1/2 left-full w-4 h-4 bg-white border-l border-b border-neutral-200 -translate-y-1/2 -translate-x-2.5 -rotate-[135deg]"></div>
-                    <h4 className="text-h4 mb-2">First 10,000 Clusters</h4>
-                    <p className="text-sm text-neutral-500">
-                      We hit a major milestone of 10k active Kubernetes clusters
-                      running globally and expanded to European regions.
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-white border-4 border-secondary -translate-x-1/2 mt-1.5 md:mt-0 shadow-[0_0_0_4px_rgba(0,212,255,0.1)] group-hover:scale-125 transition-transform z-10 md:order-2"></div>
-                <div className="hidden md:block w-5/12 text-left md:order-3">
-                  <div className="text-2xl font-bold text-neutral-900">
-                    2020
-                  </div>
-                  <div className="text-sm text-secondary font-semibold uppercase tracking-wider">
-                    Traction
-                  </div>
-                </div>
-              </div>
-
-              {/* Milestone 3 */}
-              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 group">
-                <div className="hidden md:block w-5/12 text-right">
-                  <div className="text-2xl font-bold text-neutral-900">
-                    2023
-                  </div>
-                  <div className="text-sm text-success font-semibold uppercase tracking-wider">
-                    Scaling Up
-                  </div>
-                </div>
-                <div className="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-white border-4 border-success -translate-x-1/2 mt-1.5 md:mt-0 shadow-[0_0_0_4px_rgba(16,185,129,0.1)] group-hover:scale-125 transition-transform z-10"></div>
-                <div className="pl-12 md:pl-0 w-full md:w-5/12 text-left">
-                  <div className="md:hidden mb-1">
-                    <span className="text-xl font-bold text-neutral-900 mr-2">
-                      2023
-                    </span>
-                    <span className="text-xs text-success font-semibold uppercase tracking-wider">
-                      Scaling Up
-                    </span>
-                  </div>
-                  <div className="bg-white p-6 rounded-xl border border-neutral-200 shadow-sm relative">
-                    <div className="hidden md:block absolute top-1/2 right-full w-4 h-4 bg-white border-l border-b border-neutral-200 -translate-y-1/2 translate-x-2.5 rotate-45"></div>
-                    <h4 className="text-h4 mb-2">Series C & Edge Network</h4>
-                    <p className="text-sm text-neutral-500">
-                      Secured $150M Series C funding and launched our global
-                      Edge Compute network across 45 locations.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Milestone 4 */}
-              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 group">
-                <div className="pl-12 md:pl-0 w-full md:w-5/12 text-left md:text-right md:order-1">
-                  <div className="md:hidden mb-1">
-                    <span className="text-xl font-bold text-neutral-900 mr-2">
-                      Today
-                    </span>
-                    <span className="text-xs text-primary font-semibold uppercase tracking-wider">
-                      The Future
-                    </span>
-                  </div>
-                  <div className="bg-dark-base text-white p-6 rounded-xl border border-neutral-800 shadow-lg relative">
-                    <div className="hidden md:block absolute top-1/2 left-full w-4 h-4 bg-dark-base border-r border-t border-neutral-800 -translate-y-1/2 -translate-x-2.5 rotate-45"></div>
-                    <h4 className="text-h4 mb-2">Enterprise Ready</h4>
-                    <p className="text-sm text-neutral-400">
-                      Serving Fortune 500 companies with dedicated AI
-                      infrastructure, achieving carbon-neutral operations
-                      globally.
-                    </p>
-                  </div>
-                </div>
-                <div className="absolute left-4 md:left-1/2 w-5 h-5 rounded-full bg-primary border-4 border-white -translate-x-1/2 mt-1 md:mt-0 shadow-[0_0_0_4px_rgba(11,95,255,0.3)] group-hover:scale-125 transition-transform z-10 md:order-2"></div>
-                <div className="hidden md:block w-5/12 text-left md:order-3">
-                  <div className="text-2xl font-bold text-primary">Today</div>
-                  <div className="text-sm text-neutral-500 font-semibold uppercase tracking-wider">
-                    The Future
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Leadership Team */}
-      <section className="py-24 bg-white">
-        <div className="container-custom">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-caption text-primary mb-4 block">
-              Leadership
-            </span>
-            <h2 className="text-h2 mb-4">Meet the Team</h2>
-            <p className="text-body text-neutral-500">
-              Guided by veterans of the cloud computing industry, our leadership
-              team is dedicated to building the most reliable infrastructure on
-              the market.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              {
-                name: "Sarah Jenkins",
-                role: "Chief Executive Officer",
-                img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600&auto=format&fit=crop",
-              },
-
-              {
-                name: "David Chen",
-                role: "Chief Technology Officer",
-                img: "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=600&auto=format&fit=crop",
-              },
-
-              {
-                name: "Elena Rodriguez",
-                role: "VP of Engineering",
-                img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=600&auto=format&fit=crop",
-              },
-
-              {
-                name: "Marcus Johnson",
-                role: "Head of Infrastructure",
-                img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=600&auto=format&fit=crop",
-              },
-            ].map((leader, idx) => (
-              <div key={idx} className="group">
-                <div className="relative overflow-hidden rounded-2xl mb-4 aspect-square">
-                  <img
-                    src={leader.img}
-                    alt={leader.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-dark-base/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                    <a
-                      href="#"
-                      className="w-10 h-10 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-white hover:text-primary transition-colors"
-                    >
-                      <Briefcase className="w-5 h-5" />
-                    </a>
-                  </div>
-                </div>
-                <h4 className="text-lg font-bold text-neutral-900">
-                  {leader.name}
-                </h4>
-                <p className="text-sm font-medium text-neutral-500">
-                  {leader.role}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Stats Strip */}
-      <section className="bg-dark-base relative overflow-hidden py-20 border-y border-neutral-900">
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-secondary/10 opacity-50"></div>
-        <div className="container-custom relative z-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-white/10">
-            <div className="text-center px-4">
-              <div className="text-4xl lg:text-5xl font-bold text-white mb-2 font-mono">
-                2018
-              </div>
-              <div className="text-sm font-semibold text-neutral-400 uppercase tracking-wider">
-                Year Founded
-              </div>
-            </div>
-            <div className="text-center px-4">
-              <div className="text-4xl lg:text-5xl font-bold text-white mb-2 font-mono">
-                450+
-              </div>
-              <div className="text-sm font-semibold text-neutral-400 uppercase tracking-wider">
-                Global Team
-              </div>
-            </div>
-            <div className="text-center px-4">
-              <div className="text-4xl lg:text-5xl font-bold text-white mb-2 font-mono">
-                32
-              </div>
-              <div className="text-sm font-semibold text-neutral-400 uppercase tracking-wider">
-                Regions Served
-              </div>
-            </div>
-            <div className="text-center px-4">
-              <div className="text-4xl lg:text-5xl font-bold text-white mb-2 font-mono">
-                99.99%
-              </div>
-              <div className="text-sm font-semibold text-neutral-400 uppercase tracking-wider">
-                Uptime SLA
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 9. CTA Banner */}
-      <section className="py-24 bg-white relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[300px] bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
-        <div className="container-custom relative z-10 text-center">
-          <h2 className="text-h2 mb-6 max-w-2xl mx-auto">
-            Join hundreds of businesses who trust XB Cloud Tech
-          </h2>
-          <p className="text-body-lg text-neutral-500 mb-10 max-w-xl mx-auto">
-            Scale your infrastructure with confidence. Start building today with
-            $100 in free credits for new accounts.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
-              onClick={() => navigate("/pricing")}
-              className="w-full sm:w-auto px-8 py-3.5 bg-primary text-white rounded-lg font-semibold text-base transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20 active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
-            >
-              Create Free Account
-            </button>
-            <button
-              onClick={() => navigate("/contact")}
-              className="w-full sm:w-auto px-8 py-3.5 bg-transparent border border-neutral-200 text-neutral-900 rounded-lg font-semibold text-base transition-all hover:border-primary hover:text-primary hover:bg-primary/5 active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
-            >
-              Contact Sales
-            </button>
-          </div>
-        </div>
-      </section>
-    </div>
-  )
-}
+    <section className="py-20 bg-white">
+      <div className="container-custom max-w-5xl rounded-3xl bg-primary p-10 md:p-14 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div><p className="text-sm uppercase tracking-widest text-white/75 font-bold mb-3">Talk to our team</p><h2 className="text-3xl font-bold">Have an ERP or software requirement?</h2></div>
+        <Link to="/contact?intent=request-demo" className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 font-semibold text-primary">Request a demo <ArrowRight className="w-4 h-4" /></Link>
+      </div>
+    </section>
+  </main>
+)
 
 export default AboutPage

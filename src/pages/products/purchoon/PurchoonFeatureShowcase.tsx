@@ -37,11 +37,11 @@ export default function PurchoonFeatureShowcase() {
       description:
         "Designed to eliminate long queues during morning and evening rush hours. Cashiers can scan packaged FMCG products while simultaneously weighing fresh produce and calculating loose bulk items on the same thermal bill.",
       bullets: [
-        "Direct RS232/USB serial digital scale input: zero manual weight typing",
+        "Direct RS232/USB serial scale input for weight-based billing",
         "Top 50 loose item hotkeys (Rice, Sugar, Lentils, Spices, Ghee)",
         "Reverse price calculator: enter cash amount to auto-compute grams",
         "Split payment settlement: part cash, part customer Udhar khata",
-        "100% offline desktop operation: counter never halts during broadband outages",
+        "offline desktop operation: counter never halts during broadband outages",
       ],
       visualComponent: (
         <div className="bg-slate-900 text-white rounded-2xl p-5 border border-slate-800 space-y-4 font-mono text-xs shadow-xl">
@@ -214,7 +214,7 @@ export default function PurchoonFeatureShowcase() {
             <div className="bg-slate-800/80 p-3 rounded-xl border border-slate-700 space-y-1">
               <div className="flex justify-between items-center">
                 <span className="font-bold text-white text-[11px]">
-                  Al-Madina Mandi Commission Agents
+                  Sample Supplier
                 </span>
                 <span className="text-[10px] font-mono px-1.5 py-0.5 bg-blue-950 text-blue-400 rounded">
                   Supplier
@@ -534,19 +534,19 @@ export default function PurchoonFeatureShowcase() {
           </div>
         </div>
 
-        {/* ── SCREENSHOT SLOT 02: LOOSE-ITEM CALCULATOR TERMINAL ── */}
+        {/* Product interface preview */}
         <div className="mt-14 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
             <div>
               <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-[#0B5FFF] block">
-                Original Product Screenshot • Slot 02
+                Product interface preview
               </span>
               <h3 className="text-xl font-bold text-[#0A0F1E]">
                 Purchoon ERP • Loose-Item Calculator & Fast Billing Terminal
               </h3>
             </div>
             <span className="text-xs font-mono text-slate-500">
-              Admin Replaceable Slot • 1600 × 900 (16:9)
+              Product interface preview • 1600 × 900 (16:9)
             </span>
           </div>
           <ProductScreenshotFrame

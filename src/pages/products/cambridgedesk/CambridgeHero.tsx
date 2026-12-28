@@ -109,7 +109,7 @@ export default function CambridgeHero() {
                 onClick={scrollToDemo}
                 className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#0B5FFF] hover:bg-[#094ccc] text-white font-semibold shadow-lg shadow-[#0B5FFF]/25 hover:shadow-xl hover:shadow-[#0B5FFF]/35 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2 group cursor-pointer"
               >
-                <span>Book a Live Demo</span>
+                <span>Request a Demo</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
 

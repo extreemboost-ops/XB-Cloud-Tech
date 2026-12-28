@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { adminCmsStore } from "../../../services/adminCmsStore"
+import { siteConfig } from "../../../data/siteConfig"
 import {
   MessageSquare,
   ArrowRight,
@@ -62,7 +63,7 @@ export default function PurchoonDemoSection() {
       "/products/purchoon-erp",
     )
 
-    // Construct genuine dispatch targets using official repo contact details (+1-555-019-2834 / contact@xbcloudtech.com)
+    // Prepare a demo request for the confirmed sales channels.
     const textContext = `*Purchoon ERP Demo Request*%0A*Name:* ${encodeURIComponent(
       fullName,
     )}%0A*Business:* ${encodeURIComponent(
@@ -73,8 +74,8 @@ export default function PurchoonDemoSection() {
       message ? `%0A*Notes:* ${encodeURIComponent(message)}` : ""
     }`
 
-    const waUrl = `https://wa.me/15550192834?text=${textContext}`
-    const mailto = `mailto:contact@xbcloudtech.com?subject=Purchoon ERP Demo Request - ${encodeURIComponent(
+    const waUrl = `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${textContext}`
+    const mailto = `mailto:${siteConfig.contact.email}?subject=Purchoon ERP Demo Request - ${encodeURIComponent(
       businessName,
     )}&body=Name: ${encodeURIComponent(fullName)}%0ABusiness: ${encodeURIComponent(
       businessName,
@@ -155,13 +156,13 @@ export default function PurchoonDemoSection() {
                     Need an Immediate Answer?
                   </span>
                   <a
-                    href="https://wa.me/15550192834?text=Hello%20XB%20Cloud%20Tech%2C%20I%20would%20like%20to%20inquire%20about%20Purchoon%20ERP%20for%20my%20grocery%20store."
+                    href={`https://wa.me/${siteConfig.contact.whatsappNumber}?text=Hello%20XB%20Cloud%20Tech%2C%20I%20would%20like%20to%20inquire%20about%20Purchoon%20ERP%20for%20my%20grocery%20store.`}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-colors shadow-sm cursor-pointer"
                   >
                     <MessageSquare className="w-4 h-4" />
-                    <span>Chat Directly on WhatsApp (+1 555-019-2834)</span>
+                    <span>Chat directly on WhatsApp ({siteConfig.contact.phoneDisplay})</span>
                   </a>
                 </div>
               </div>
@@ -193,7 +194,7 @@ export default function PurchoonDemoSection() {
                         className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md cursor-pointer"
                       >
                         <MessageSquare className="w-4 h-4" />
-                        <span>Send via WhatsApp (+1 555-019-2834)</span>
+                        <span>Send via WhatsApp ({siteConfig.contact.phoneDisplay})</span>
                       </a>
 
                       <a

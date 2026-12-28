@@ -1,3 +1,4 @@
+import { formatBusinessAddress, siteConfig } from "../data/siteConfig"
 import Breadcrumb from "../components/ui/Breadcrumb"
 import { Shield, Lock, FileText, CheckCircle2 } from "lucide-react"
 
@@ -117,11 +118,9 @@ export default function PrivacyPage() {
               <h2>4. Data Security &amp; Retention</h2>
             </div>
             <p className="text-neutral-600 leading-relaxed">
-              We implement industry-standard encryption (AES-256 for data at
-              rest, TLS 1.3 for data in transit), role-based access control, and
-              continuous vulnerability monitoring. We retain corporate records
-              only for as long as necessary to fulfill project delivery,
-              contract obligations, and regulatory compliance.
+              Data handling, security controls, retention, and deletion terms
+              depend on the services and hosting arrangement and will be
+              described in the applicable written agreement.
             </p>
           </section>
 
@@ -133,12 +132,14 @@ export default function PrivacyPage() {
               If you have any questions or data access requests regarding this
               policy, please reach out to us at{" "}
               <a
-                href="mailto:privacy@xbcloudtech.com"
+                href={`mailto:${siteConfig.contact.email}`}
                 className="text-primary font-medium hover:underline"
               >
-                privacy@xbcloudtech.com
+                {siteConfig.contact.email}
               </a>{" "}
-              or write to our corporate office.
+              or write to {formatBusinessAddress()}. Call{" "}
+              <a href={`tel:${siteConfig.contact.phone}`} className="text-primary font-medium hover:underline">{siteConfig.contact.phoneDisplay}</a>{" "}
+              or <a href={`https://wa.me/${siteConfig.contact.whatsappNumber}`} className="text-primary font-medium hover:underline">message us on WhatsApp</a>.
             </p>
           </section>
         </div>

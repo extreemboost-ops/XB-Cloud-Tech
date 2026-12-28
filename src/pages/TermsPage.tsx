@@ -1,3 +1,4 @@
+import { formatBusinessAddress, siteConfig } from "../data/siteConfig"
 import Breadcrumb from "../components/ui/Breadcrumb"
 import { FileCheck, AlertCircle, Scale, ShieldCheck } from "lucide-react"
 
@@ -79,12 +80,10 @@ export default function TermsPage() {
               <h2>4. Service Level Agreements (SLAs) &amp; Warranties</h2>
             </div>
             <p className="text-neutral-600 leading-relaxed">
-              We commit to standard commercial reliability and uptime targets as
-              set forth in our formal SLA documentation. Software is provided
-              with warranty coverage against reproducible defects as specified
-              in contract terms. Except as expressly provided, services and
-              platforms are delivered &ldquo;as documented&rdquo; with industry
-              standard security safeguards.
+              Support hours, service availability, maintenance, warranty,
+              migration, and refund terms apply only when they are explicitly
+              described in the signed order or service agreement. No uptime,
+              response-time, or refund commitment is made on this website.
             </p>
           </section>
 
@@ -96,12 +95,14 @@ export default function TermsPage() {
               Official notices regarding these terms should be addressed to our
               legal department at{" "}
               <a
-                href="mailto:legal@xbcloudtech.com"
+                href={`mailto:${siteConfig.contact.email}`}
                 className="text-primary font-medium hover:underline"
               >
-                legal@xbcloudtech.com
+                {siteConfig.contact.email}
               </a>
-              .
+              . Contact details: {siteConfig.contact.phoneDisplay};{" "}
+              <a href={`https://wa.me/${siteConfig.contact.whatsappNumber}`} className="text-primary font-medium hover:underline">WhatsApp</a>;{" "}
+              {formatBusinessAddress()}.
             </p>
           </section>
         </div>

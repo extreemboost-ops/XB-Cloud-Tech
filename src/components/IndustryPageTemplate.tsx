@@ -283,7 +283,7 @@ export default function IndustryPageTemplate({
                       onClick={() => setDemoProduct(prod.name)}
                       className="w-full py-2.5 px-3 bg-primary text-white rounded-xl text-xs font-bold hover:bg-primary/90 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                     >
-                      <Calendar className="w-3.5 h-3.5 text-secondary" /> Book
+                      <Calendar className="w-3.5 h-3.5 text-secondary" /> Request
                       Demo
                     </button>
                     <Link
@@ -340,7 +340,7 @@ export default function IndustryPageTemplate({
       </section>
 
       {/* ── CASE STUDY HIGHLIGHT ────────────────────────────────────────── */}
-      <section className="py-20 px-6 bg-white border-b border-neutral-200">
+      {industry.caseHighlights?.client && <section className="py-20 px-6 bg-white border-b border-neutral-200">
         <div className="max-w-[1200px] mx-auto">
           <div className="bg-neutral-900 text-white rounded-3xl p-8 sm:p-12 border border-neutral-800 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             <div className="max-w-2xl space-y-4">
@@ -368,7 +368,7 @@ export default function IndustryPageTemplate({
             </button>
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* ── FREQUENTLY ASKED QUESTIONS ──────────────────────────────────── */}
       <section className="py-20 px-6 bg-light-base border-b border-neutral-200">
@@ -480,8 +480,7 @@ export default function IndustryPageTemplate({
                   Demo Request Received
                 </h4>
                 <p className="text-xs text-neutral-300">
-                  Our product implementation specialist will reach out within 2
-                  business hours.
+                  Thank you. Contact us by email or WhatsApp to arrange a suitable demo time.
                 </p>
               </div>
             ) : (

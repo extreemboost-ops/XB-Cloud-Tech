@@ -57,7 +57,7 @@ export default function CambridgeBusinessValue() {
       subtitle: "Digital Student Archives",
       description:
         "Academic transcripts, disciplinary logs, health records, and sibling profiles remain securely archived across years, ready for instant transfer certificates (TC) or college transcripts.",
-      tag: "Zero Record Loss",
+      tag: "Record History",
     },
   ]
 
@@ -142,7 +142,7 @@ export default function CambridgeBusinessValue() {
 
             <div className="pt-4 md:pt-0">
               <div className="text-3xl sm:text-4xl font-extrabold text-emerald-400 font-mono mb-1">
-                100%
+
               </div>
               <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
                 Gradebook Accuracy

@@ -73,7 +73,7 @@ export default function CambridgeAcademicJourney() {
       systemOutcome:
         "Weekly teaching roadmap locked with automatic completion audit flags.",
       metricLabel: "Curriculum Health",
-      metricValue: "100% Pacing Alignment",
+      metricValue: "Pacing Alignment",
       terminalPreview: (
         <div className="space-y-3 font-mono text-xs">
           <div className="flex justify-between border-b border-slate-800 pb-2 text-slate-400">
@@ -133,7 +133,7 @@ export default function CambridgeAcademicJourney() {
             <div className="flex justify-between">
               <span>Marks Entry Audit Status:</span>
               <span className="text-emerald-400 font-bold">
-                Zero Missing Entries
+                Review Missing Entries
               </span>
             </div>
             <div className="flex justify-between">
@@ -155,9 +155,9 @@ export default function CambridgeAcademicJourney() {
       description:
         "Conduct terminal exam series. The examination engine aggregates continuous marks and exam papers, applies Cambridge grade thresholds (A*, A, B, C, D, E, U), and locks marks.",
       systemOutcome:
-        "Automated, tamper-proof GPA calculation with zero spreadsheet rounding errors.",
+        "Automated GPA calculations using configured grading rules.",
       metricLabel: "Audit Security",
-      metricValue: "100% Locked Formula",
+      metricValue: "Locked Formula",
       terminalPreview: (
         <div className="space-y-3 font-mono text-xs">
           <div className="flex justify-between border-b border-slate-800 pb-2 text-slate-400">
@@ -204,7 +204,7 @@ export default function CambridgeAcademicJourney() {
         <div className="space-y-3 font-mono text-xs">
           <div className="flex justify-between border-b border-slate-800 pb-2 text-slate-400">
             <span>Report Card Dispatch Console</span>
-            <span className="text-emerald-400">100% COMPILED</span>
+            <span className="text-emerald-400">COMPILED</span>
           </div>
           <div className="space-y-1.5 text-slate-300">
             <div className="flex justify-between">

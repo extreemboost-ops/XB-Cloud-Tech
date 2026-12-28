@@ -1,596 +1,123 @@
-/* eslint-disable */
-
 import { useState } from "react"
+import { Link } from "react-router-dom"
+import { ArrowRight, Check, MessageCircle } from "lucide-react"
+import { PRODUCTS_DATA } from "../data/products"
+import { siteConfig } from "../data/siteConfig"
+import { annualPrice } from "../data/pricing"
 
-import { useNavigate } from "react-router-dom"
-
-import {
-  Globe,
-  ArrowRight,
-  CheckCircle2,
-  Database,
-  LifeBuoy,
-  RefreshCw,
-  Plus,
-  Minus,
-  X,
-  Info,
-} from "lucide-react"
-
-// --- Pricing Page ---
+const formatPKR = (amount: number) => `Rs ${amount.toLocaleString("en-PK")}`
 
 const PricingPage = () => {
-  const navigate = useNavigate()
-
-  const [currency, setCurrency] = useState<"USD" | "PKR">("USD")
-
-  const [isAnnual, setIsAnnual] = useState(false)
-
-  const [activeFAQ, setActiveFAQ] = useState<number | null>(0)
-
-  // Conversion rates (example)
-
-  const exchangeRate = 280 // 1 USD = 280 PKR
-
-  const tiers = [
-    {
-      name: "Starter",
-
-      desc: "Perfect for small projects, blogs, and testing environments.",
-
-      priceUSD: { monthly: 15, annual: 150 },
-
-      features: [
-        { name: "2 vCPUs", inc: true },
-
-        { name: "4GB RAM", inc: true },
-
-        { name: "50GB NVMe Storage", inc: true },
-
-        { name: "1TB Bandwidth", inc: true },
-
-        { name: "Standard Support", inc: true },
-
-        { name: "Automated Backups", inc: false },
-
-        { name: "DDoS Protection", inc: false },
-      ],
-
-      popular: false,
-    },
-
-    {
-      name: "Business",
-
-      desc: "Ideal for production web apps, databases, and scaling teams.",
-
-      priceUSD: { monthly: 49, annual: 490 },
-
-      features: [
-        { name: "8 vCPUs (Dedicated)", inc: true },
-
-        { name: "16GB RAM", inc: true },
-
-        { name: "200GB NVMe Storage", inc: true },
-
-        { name: "5TB Bandwidth", inc: true },
-
-        { name: "Priority Support", inc: true },
-
-        { name: "Automated Backups", inc: true },
-
-        { name: "DDoS Protection", inc: true },
-      ],
-
-      popular: true,
-    },
-
-    {
-      name: "Enterprise",
-
-      desc: "For high-traffic platforms requiring extreme performance.",
-
-      priceUSD: { monthly: 199, annual: 1990 },
-
-      features: [
-        { name: "32 vCPUs (Dedicated)", inc: true },
-
-        { name: "64GB RAM", inc: true },
-
-        { name: "1TB NVMe Storage", inc: true },
-
-        { name: "Unlimited Bandwidth", inc: true },
-
-        { name: "24/7 Dedicated Support", inc: true },
-
-        { name: "Automated Backups", inc: true },
-
-        { name: "Advanced DDoS & WAF", inc: true },
-      ],
-
-      popular: false,
-    },
-  ]
-
-  const getPrice = (tier: typeof tiers[0]) => {
-    const amountUSD = isAnnual ? tier.priceUSD.annual : tier.priceUSD.monthly
-
-    if (currency === "PKR") {
-      return (amountUSD * exchangeRate).toLocaleString()
-    }
-
-    return amountUSD
-  }
-
-  const getPeriod = () => (isAnnual ? "/yr" : "/mo")
-
-  const getSymbol = () => (currency === "USD" ? "$" : "Rs ")
-
-  const faqs = [
-    {
-      q: "Can I change my plan later?",
-      a: "Yes, you can upgrade or downgrade your plan at any time. If you upgrade, you'll be prorated for the remaining time on your current billing cycle.",
-    },
-
-    {
-      q: "How does the annual discount work?",
-      a: "By choosing annual billing, you pay for 10 months upfront and get 2 months entirely free. It's automatically applied when you select the 'Yearly' billing toggle.",
-    },
-
-    {
-      q: "Are there any hidden egress or bandwidth fees?",
-      a: "No hidden fees. If you exceed your plan's bandwidth allocation, we charge a flat, transparent rate of $0.01 per GB globally.",
-    },
-
-    {
-      q: "What payment methods do you accept?",
-      a: "We accept all major credit cards (Visa, Mastercard, Amex), PayPal, and wire transfers for Enterprise annual contracts.",
-    },
-
-    {
-      q: "Can I pay in PKR locally?",
-      a: "Yes! We support local bank transfers and local card payments in Pakistani Rupees without additional conversion charges.",
-    },
-  ]
-
-  const tableFeatures = [
-    { category: "Compute & Performance" },
-
-    { name: "vCPUs", tiers: ["2 Shared", "8 Dedicated", "32 Dedicated"] },
-
-    { name: "Memory (RAM)", tiers: ["4 GB", "16 GB", "64 GB"] },
-
-    { name: "NVMe SSD Storage", tiers: ["50 GB", "200 GB", "1 TB"] },
-
-    { name: "Uptime SLA", tiers: ["99.9%", "99.99%", "99.999%"] },
-
-    { category: "Networking" },
-
-    { name: "Bandwidth", tiers: ["1 TB", "5 TB", "Unlimited"] },
-
-    { name: "Global Edge CDN", tiers: [false, true, true] },
-
-    { name: "VPC & Private IP", tiers: [true, true, true] },
-
-    {
-      name: "Load Balancers",
-      tiers: ["Optional Add-on", "1 Included", "Unlimited"],
-    },
-
-    { category: "Security & Backups" },
-
-    {
-      name: "Automated Backups",
-      tiers: ["Add-on ($5/mo)", "Included (Daily)", "Included (Hourly)"],
-    },
-
-    { name: "Network DDoS Protection", tiers: [false, true, true] },
-
-    { name: "Web Application Firewall", tiers: [false, false, true] },
-
-    { name: "Custom IAM Roles", tiers: [false, true, true] },
-
-    { category: "Support & Services" },
-
-    {
-      name: "Technical Support",
-      tiers: [
-        "Email Only (24h)",
-        "Priority (4h SLA)",
-        "Dedicated Slack (15m SLA)",
-      ],
-    },
-
-    { name: "Architecture Reviews", tiers: [false, false, "Quarterly"] },
-
-    { name: "Migration Assistance", tiers: [false, "Basic", "White-glove"] },
-  ]
+  const [annual, setAnnual] = useState(false)
+  const { pricing, contact } = siteConfig
+  const getPrice = (monthlyPrice: number) =>
+    annual ? annualPrice(monthlyPrice) : monthlyPrice
+  const period = annual ? "year" : pricing.billingPeriod
+  const freeMonths = pricing.annualMonthsCovered - pricing.annualMonthsCharged
+  const whatsappHref = (message: string) =>
+    `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(message)}`
 
   return (
-    <div className="bg-light-base flex flex-col font-sans text-neutral-900 selection:bg-primary/20">
-      {/* Header & Controls */}
-      <header className="bg-dark-base text-white pt-20 pb-48 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-secondary/10 opacity-30 mix-blend-overlay"></div>
-        <div className="container-custom relative z-10 text-center">
-          <h1 className="text-h1 mb-6">Simple, Transparent Pricing</h1>
-          <p className="text-body-lg text-neutral-400 mb-10 max-w-2xl mx-auto">
-            No hidden egress fees, no complex calculators. Predictable pricing
-            designed to scale alongside your business.
+    <main className="min-h-screen bg-light-base font-sans text-neutral-900">
+      <header className="bg-dark-base text-white py-20 px-6">
+        <div className="container-custom max-w-5xl text-center">
+          <p className="text-sm uppercase tracking-widest text-secondary font-bold mb-4">Storex ERP pricing</p>
+          <h1 className="text-h1 mb-6">A clear package for your retail operation.</h1>
+          <p className="text-body-lg text-neutral-300 max-w-3xl mx-auto">
+            Choose a Storex package by branch, users and counters. Data migration, staff training and go-live setup are available as a one-time service.
           </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
-            {/* Billing Toggle */}
-            <div className="flex items-center gap-3 bg-white/10 p-1.5 rounded-xl border border-white/10">
-              <button
-                onClick={() => setIsAnnual(false)}
-                className={`px-5 py-2.5 rounded-lg text-sm font-semibold transition-all ${
-                  !isAnnual
-                    ? "bg-white text-neutral-900 shadow-sm"
-                    : "text-neutral-300 hover:text-white"
-                }`}
-              >
-                Monthly
-              </button>
-              <button
-                onClick={() => setIsAnnual(true)}
-                className={`px-5 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 ${
-                  isAnnual
-                    ? "bg-white text-neutral-900 shadow-sm"
-                    : "text-neutral-300 hover:text-white"
-                }`}
-              >
-                Yearly
-                <span
-                  className={`px-2 py-0.5 rounded text-xs ${
-                    isAnnual
-                      ? "bg-success/20 text-success"
-                      : "bg-success/30 text-success-light"
-                  }`}
-                >
-                  Save 20%
-                </span>
-              </button>
-            </div>
-
-            {/* Currency Switcher */}
-            <div className="flex items-center gap-2 bg-white/10 p-1.5 rounded-xl border border-white/10">
-              <button
-                onClick={() => setCurrency("USD")}
-                className={`px-4 py-2.5 rounded-lg text-sm font-bold transition-all ${
-                  currency === "USD"
-                    ? "bg-primary text-white shadow-sm"
-                    : "text-neutral-300 hover:text-white"
-                }`}
-              >
-                USD
-              </button>
-              <button
-                onClick={() => setCurrency("PKR")}
-                className={`px-4 py-2.5 rounded-lg text-sm font-bold transition-all ${
-                  currency === "PKR"
-                    ? "bg-primary text-white shadow-sm"
-                    : "text-neutral-300 hover:text-white"
-                }`}
-              >
-                PKR
-              </button>
-            </div>
+          <div className="mt-8 inline-flex rounded-xl border border-white/15 bg-white/5 p-1" role="group" aria-label="Billing period">
+            <button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)} className={`rounded-lg px-5 py-2.5 text-sm font-semibold ${!annual ? "bg-white text-neutral-900" : "text-neutral-300 hover:text-white"}`}>Monthly</button>
+            <button type="button" aria-pressed={annual} onClick={() => setAnnual(true)} className={`rounded-lg px-5 py-2.5 text-sm font-semibold ${annual ? "bg-white text-neutral-900" : "text-neutral-300 hover:text-white"}`}>Annual · {freeMonths} months free</button>
           </div>
+          <p className="mt-3 text-sm text-neutral-400">Annual plan billing: pay for {pricing.annualMonthsCharged} months and get {pricing.annualMonthsCovered} months of service.</p>
         </div>
       </header>
 
-      {/* Pricing Cards */}
-      <section className="-mt-32 relative z-20 pb-24">
-        <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
-            {tiers.map((tier, idx) => (
-              <div
-                key={idx}
-                className={`rounded-2xl flex flex-col relative transition-all duration-300 ${
-                  tier.popular
-                    ? "bg-white border-2 border-primary shadow-2xl md:-translate-y-4"
-                    : "bg-white border border-neutral-200 shadow-md"
-                }`}
-              >
-                {tier.popular && (
-                  <div className="absolute top-0 inset-x-0 flex justify-center -mt-3.5">
-                    <span className="bg-primary text-white text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-md">
-                      Most Popular
-                    </span>
-                  </div>
-                )}
-
-                <div className="p-8 border-b border-neutral-100">
-                  <h3 className="text-h3 mb-2">{tier.name}</h3>
-                  <p className="text-sm text-neutral-500 h-10 mb-6">
-                    {tier.desc}
-                  </p>
-
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-2xl font-semibold text-neutral-500">
-                      {getSymbol()}
-                    </span>
-                    <span className="text-5xl font-bold text-neutral-900 tracking-tight">
-                      {getPrice(tier)}
-                    </span>
-                    <span className="text-neutral-500 font-medium">
-                      {getPeriod()}
-                    </span>
-                  </div>
-                  {isAnnual && (
-                    <div className="mt-2 text-sm font-medium text-success">
-                      Billed annually ({getSymbol()}
-                      {(currency === "USD"
-                        ? tier.priceUSD.annual
-                        : tier.priceUSD.annual * exchangeRate
-                      ).toLocaleString()}
-                      )
+      <section className="py-14 px-6" aria-labelledby="storex-packages-title">
+        <div className="container-custom max-w-6xl">
+          <div className="mx-auto mb-9 max-w-2xl text-center">
+            <h2 id="storex-packages-title" className="text-h2">Storex ERP packages</h2>
+            <p className="mt-3 text-neutral-600">{pricing.trialDays}-day free trial, no card required.</p>
+          </div>
+          <div className="grid gap-5 lg:grid-cols-3">
+            {pricing.packages.map((plan) => {
+              const quoteOnly = plan.availability === "custom-quote"
+              const message = `Hello XB Cloud Tech, I would like to discuss ${plan.name} for Storex ERP.`
+              return (
+                <article key={plan.id} className={`relative flex flex-col rounded-2xl border bg-white p-6 shadow-sm ${plan.id === "business" ? "border-primary ring-1 ring-primary/20" : "border-neutral-200"}`}>
+                  {plan.badge && <span className="absolute -top-3 left-5 rounded-full bg-primary px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white">{plan.badge}</span>}
+                  <h3 className="text-xl font-bold">{plan.name}</h3>
+                  <p className="mt-1 text-sm text-neutral-500">{plan.branchLimit} · {plan.userLimit}{plan.counterLimit ? ` · ${plan.counterLimit}` : ""}</p>
+                  {quoteOnly ? (
+                    <p className="mt-6 text-2xl font-extrabold">Custom quote</p>
+                  ) : (
+                    <div className="mt-6">
+                      <p className="text-3xl font-extrabold">{formatPKR(getPrice(plan.monthlyPrice))}<span className="ml-1 text-sm font-medium text-neutral-500">/{period}</span></p>
+                      {annual && <p className="mt-1 text-xs text-neutral-500">Billed annually · {freeMonths} months free</p>}
                     </div>
                   )}
-                </div>
-
-                <div className="p-8 flex-grow flex flex-col">
-                  <ul className="space-y-4 mb-8 flex-grow">
-                    {tier.features.map((feat, fIdx) => (
-                      <li key={fIdx} className="flex items-start gap-3">
-                        {feat.inc ? (
-                          <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                        ) : (
-                          <X className="w-5 h-5 text-neutral-300 shrink-0 mt-0.5" />
-                        )}
-                        <span
-                          className={`text-sm font-medium ${
-                            feat.inc ? "text-neutral-700" : "text-neutral-400"
-                          }`}
-                        >
-                          {feat.name}
-                        </span>
-                      </li>
-                    ))}
+                  {annual && pricing.setupFeeWaivedOnAnnual.some((id) => id === plan.id) && <p className="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800">One-time setup fee waived with annual billing.</p>}
+                  <ul className="mt-6 flex-1 space-y-3 text-sm text-neutral-700">
+                    {plan.features.map((feature) => <li key={feature} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span>{feature}</span></li>)}
                   </ul>
-
-                  <button
-                    onClick={() => navigate("/contact")}
-                    className={`w-full px-5 py-3.5 rounded-lg font-semibold text-base transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                      tier.popular
-                        ? "bg-primary text-white hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/20"
-                        : "bg-neutral-100 text-neutral-900 hover:bg-neutral-200"
-                    }`}
-                  >
-                    Get Started
-                  </button>
-                </div>
-              </div>
-            ))}
+                  <div className="mt-7 grid gap-2">
+                    <Link to={`/contact?product=storex-erp&package=${plan.id}&intent=pricing`} className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-white hover:bg-primary/90">
+                      {quoteOnly ? "Request a custom quote" : `Choose ${plan.name}`} <ArrowRight className="h-4 w-4" />
+                    </Link>
+                    <a href={whatsappHref(message)} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl border border-neutral-200 px-4 py-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50">
+                      <MessageCircle className="h-4 w-4" /> Discuss {plan.name} on WhatsApp
+                    </a>
+                  </div>
+                </article>
+              )
+            })}
           </div>
+          <p className="mt-5 text-center text-xs text-neutral-500">Multi-branch stock transfers and consolidated reports are not yet verified in a live tenant, so Multi-Branch is currently quoted by scope.</p>
         </div>
       </section>
 
-      {/* Add-ons */}
-      <section className="py-20 bg-white border-y border-neutral-200">
-        <div className="container-custom">
-          <div className="mb-12">
-            <h2 className="text-h2 mb-4">Optional Add-ons</h2>
-            <p className="text-body text-neutral-500">
-              Customize your plan with additional resources.
-            </p>
+      <section className="border-y border-neutral-200 bg-white px-6 py-14" aria-labelledby="addons-title">
+        <div className="container-custom max-w-6xl">
+          <h2 id="addons-title" className="text-h2 text-center">Optional add-ons</h2>
+          <p className="mt-2 text-center text-sm text-neutral-600">{annual ? `Annual amounts below are ${pricing.annualMonthsCharged} times the monthly rate.` : `Monthly rates; annual billing charges ${pricing.annualMonthsCharged} months for ${pricing.annualMonthsCovered} months of service.`}</p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {pricing.addOns.map((addon) => <div key={addon.id} className="rounded-xl border border-neutral-200 bg-light-base p-5"><h3 className="font-bold">{addon.name}</h3>{addon.detail && <p className="mt-1 text-xs leading-5 text-neutral-600">{addon.detail}</p>}<p className="mt-4 text-lg font-extrabold">{formatPKR(getPrice(addon.monthlyPrice))}<span className="ml-1 text-xs font-medium text-neutral-500">/{period}</span></p></div>)}
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                icon: <Database className="w-6 h-6" />,
-                title: "Extra NVMe Storage",
-                price: "$0.10 / GB",
-                desc: "Attach high-speed block storage volumes instantly.",
-              },
-
-              {
-                icon: <Globe className="w-6 h-6" />,
-                title: "Dedicated IP",
-                price: "$5 / mo",
-                desc: "Reserved static IPv4 addresses for your instances.",
-              },
-
-              {
-                icon: <RefreshCw className="w-6 h-6" />,
-                title: "Automated Backups",
-                price: "+20% of instance",
-                desc: "Daily snapshots with 7-day automated retention.",
-              },
-
-              {
-                icon: <LifeBuoy className="w-6 h-6" />,
-                title: "Premium Support",
-                price: "$99 / mo",
-                desc: "Guaranteed 4-hour response time and architecture reviews.",
-              },
-            ].map((addon, idx) => (
-              <div
-                key={idx}
-                className="bg-light-base rounded-xl p-6 border border-neutral-200 hover:border-primary/50 transition-colors"
-              >
-                <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-primary mb-4 shadow-sm">
-                  {addon.icon}
-                </div>
-                <h4 className="font-bold text-neutral-900 mb-1">
-                  {addon.title}
-                </h4>
-                <div className="text-primary font-semibold text-sm mb-3">
-                  {addon.price}
-                </div>
-                <p className="text-sm text-neutral-500">{addon.desc}</p>
-              </div>
-            ))}
+          <div className="mt-6 rounded-xl bg-neutral-50 p-5 text-sm text-neutral-700">
+            <strong>One-time setup: {formatPKR(pricing.setupFee)}</strong> — data migration from Excel or older software, staff training and go-live. Setup is waived for annual Business and Multi-Branch packages.
           </div>
+          <p className="mt-4 text-center text-xs text-neutral-500">Taxes, accepted payment methods and support hours are confirmed in your quote. No FBR integration or offline billing claim is made here.</p>
         </div>
       </section>
 
-      {/* Full Feature Comparison Table */}
-      <section className="py-24 bg-light-base">
+      <section className="px-6 py-14" aria-labelledby="total-cost-title">
         <div className="container-custom max-w-5xl">
-          <div className="text-center mb-16">
-            <h2 className="text-h2 mb-4">Compare all features</h2>
-            <p className="text-body text-neutral-500">
-              A detailed breakdown of everything included in our plans.
-            </p>
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 id="total-cost-title" className="text-h2">Compare the full rollout cost</h2>
+            <p className="mt-3 text-sm leading-6 text-neutral-600">A useful software comparison includes the setup and workflows your team needs, alongside the recurring package price.</p>
           </div>
-
-          <div className="bg-white rounded-2xl border border-neutral-200 shadow-sm overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse min-w-[700px]">
-                <thead className="bg-white sticky top-0 z-10 shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
-                  <tr>
-                    <th className="p-4 md:p-6 w-1/3"></th>
-                    <th className="p-4 md:p-6 text-center w-2/9 border-b-2 border-transparent">
-                      <div className="font-bold text-neutral-900 text-lg">
-                        Starter
-                      </div>
-                    </th>
-                    <th className="p-4 md:p-6 text-center w-2/9 border-b-2 border-primary bg-primary/5">
-                      <div className="font-bold text-primary text-lg">
-                        Business
-                      </div>
-                    </th>
-                    <th className="p-4 md:p-6 text-center w-2/9 border-b-2 border-transparent">
-                      <div className="font-bold text-neutral-900 text-lg">
-                        Enterprise
-                      </div>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="text-sm">
-                  {tableFeatures.map((row, idx) => {
-                    if (row.category) {
-                      return (
-                        <tr
-                          key={idx}
-                          className="bg-neutral-50/80 border-y border-neutral-200"
-                        >
-                          <td
-                            colSpan={4}
-                            className="p-4 font-bold text-neutral-900 uppercase tracking-wider text-xs"
-                          >
-                            {row.category}
-                          </td>
-                        </tr>
-                      )
-                    }
-
-                    return (
-                      <tr
-                        key={idx}
-                        className="border-b border-neutral-100 hover:bg-neutral-50 transition-colors"
-                      >
-                        <td className="p-4 font-medium text-neutral-700 flex items-center gap-2">
-                          {row.name}
-                          <Info className="w-3.5 h-3.5 text-neutral-400 cursor-help" />
-                        </td>
-                        {row.tiers?.map((val, tIdx) => (
-                          <td
-                            key={tIdx}
-                            className={`p-4 text-center ${
-                              tIdx === 1 ? "bg-primary/[0.02]" : ""
-                            }`}
-                          >
-                            {typeof val === "boolean" ? (
-                              val ? (
-                                <CheckCircle2 className="w-5 h-5 text-primary mx-auto" />
-                              ) : (
-                                <Minus className="w-5 h-5 text-neutral-300 mx-auto" />
-                              )
-                            ) : (
-                              <span className="font-medium text-neutral-600">
-                                {val}
-                              </span>
-                            )}
-                          </td>
-                        ))}
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-            </div>
+          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["Monthly package", "Compare branch, user and counter limits."],
+              ["Data migration", "Confirm the source files and records included in setup."],
+              ["Training and go-live", "Include staff onboarding and rollout scope in the quote."],
+              ["Workflow fit", "Review inventory, khata, expiry, analytics and reporting needs."],
+            ].map(([title, detail]) => <article key={title} className="rounded-xl border border-neutral-200 bg-white p-5"><h3 className="font-bold">{title}</h3><p className="mt-2 text-sm leading-6 text-neutral-600">{detail}</p></article>)}
           </div>
         </div>
       </section>
 
-      {/* FAQ Accordion */}
-      <section className="py-24 bg-white border-t border-neutral-200">
-        <div className="container-custom max-w-3xl">
-          <div className="text-center mb-12">
-            <h2 className="text-h2 mb-4">Pricing & Billing FAQs</h2>
-          </div>
-
-          <div className="space-y-4">
-            {faqs.map((faq, idx) => (
-              <div
-                key={idx}
-                className="bg-light-base border border-neutral-200 rounded-xl overflow-hidden transition-all duration-300"
-              >
-                <button
-                  onClick={() => setActiveFAQ(activeFAQ === idx ? null : idx)}
-                  className="w-full text-left px-6 py-5 flex items-center justify-between focus:outline-none hover:bg-neutral-100 transition-colors"
-                >
-                  <span className="font-semibold text-neutral-900 pr-8">
-                    {faq.q}
-                  </span>
-                  <div
-                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                      activeFAQ === idx
-                        ? "bg-primary/10 text-primary"
-                        : "bg-white border border-neutral-200 text-neutral-500"
-                    }`}
-                  >
-                    {activeFAQ === idx ? (
-                      <Minus className="w-4 h-4" />
-                    ) : (
-                      <Plus className="w-4 h-4" />
-                    )}
-                  </div>
-                </button>
-                <div
-                  className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                    activeFAQ === idx
-                      ? "max-h-96 opacity-100"
-                      : "max-h-0 opacity-0"
-                  }`}
-                >
-                  <div className="px-6 pb-6 pt-0 text-neutral-600 text-sm leading-relaxed border-t border-neutral-200 mt-2 pt-4 bg-white">
-                    {faq.a}
-                  </div>
-                </div>
-              </div>
-            ))}
+      <section className="px-6 py-14">
+        <div className="container-custom max-w-6xl">
+          <h2 className="text-h2 text-center">Other products</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-neutral-600">These products have different rollout scopes. We will confirm their package and implementation price in a tailored quote; Storex prices are not applied to them.</p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {Object.values(PRODUCTS_DATA).filter((product) => product.slug !== "storex-erp").map((product) => <article key={product.slug} className="rounded-2xl border border-neutral-200 bg-white p-5"><p className="text-xs font-bold uppercase tracking-wider text-primary">{product.category}</p><h3 className="mt-2 text-lg font-bold">{product.name}</h3><p className="mt-2 text-sm leading-6 text-neutral-600">{product.tagline}</p><p className="mt-3 text-xs text-neutral-500">Quote depends on modules, branches, users, rollout and data migration.</p><Link to={`/contact?product=${encodeURIComponent(product.slug)}&intent=pricing`} className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary">Request a quote <ArrowRight className="h-4 w-4" /></Link></article>)}
           </div>
         </div>
       </section>
-
-      {/* Enterprise CTA */}
-      <section className="py-24 bg-dark-base relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-10 mix-blend-overlay"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-dark-base via-dark-base/80 to-transparent"></div>
-        <div className="container-custom relative z-10">
-          <div className="bg-primary/10 border border-primary/20 rounded-3xl p-10 md:p-16 flex flex-col md:flex-row items-center justify-between gap-8 backdrop-blur-sm">
-            <div className="text-center md:text-left">
-              <h2 className="text-h2 text-white mb-4">Need a custom plan?</h2>
-              <p className="text-body-lg text-neutral-300 max-w-xl">
-                For massive scale, specific compliance requirements, or custom
-                SLAs, our enterprise architects can build a solution tailored to
-                your exact needs.
-              </p>
-            </div>
-            <button
-              onClick={() => navigate("/contact")}
-              className="whitespace-nowrap px-8 py-4 bg-white text-primary rounded-xl font-bold text-base transition-all hover:bg-neutral-100 hover:shadow-xl hover:shadow-white/10 active:scale-95 flex items-center gap-2 cursor-pointer"
-            >
-              Contact Sales <ArrowRight className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-      </section>
-    </div>
+    </main>
   )
 }
 

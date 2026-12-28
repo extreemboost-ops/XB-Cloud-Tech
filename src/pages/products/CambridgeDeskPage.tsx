@@ -10,6 +10,8 @@ import CambridgeUseCases from "./cambridgedesk/CambridgeUseCases"
 import CambridgeBusinessValue from "./cambridgedesk/CambridgeBusinessValue"
 import CambridgeFaqSection from "./cambridgedesk/CambridgeFaqSection"
 import CambridgeDemoSection from "./cambridgedesk/CambridgeDemoSection"
+import ProductPricingSection from "../../components/ProductPricingSection"
+import { PRODUCTS_DATA } from "../../data/products"
 
 export default function CambridgeDeskPage() {
   return (
@@ -49,6 +51,7 @@ export default function CambridgeDeskPage() {
 
       {/* 12. Demo Conversion Experience with Verified Dispatch */}
       <CambridgeDemoSection />
+      <ProductPricingSection product={PRODUCTS_DATA.cambridgedesk} />
     </div>
   )
 }

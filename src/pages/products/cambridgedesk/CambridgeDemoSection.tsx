@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { adminCmsStore } from "../../../services/adminCmsStore"
+import { siteConfig } from "../../../data/siteConfig"
 import {
   MessageSquare,
   ArrowRight,
@@ -73,7 +74,7 @@ export default function CambridgeDemoSection() {
       "/products/cambridgedesk",
     )
 
-    // Construct direct dispatch formats (+1-555-019-2834 / contact@xbcloudtech.com)
+    // Prepare a demo request for the confirmed sales channels.
     const textContext = `*CambridgeDesk School ERP Demo Request*%0A*Name:* ${encodeURIComponent(
       fullName,
     )}%0A*Institution:* ${encodeURIComponent(schoolName)}%0A*Role:* ${encodeURIComponent(
@@ -84,8 +85,8 @@ export default function CambridgeDemoSection() {
       message ? `%0A*Notes:* ${encodeURIComponent(message)}` : ""
     }`
 
-    const waUrl = `https://wa.me/15550192834?text=${textContext}`
-    const mailto = `mailto:contact@xbcloudtech.com?subject=CambridgeDesk School ERP Demo - ${encodeURIComponent(
+    const waUrl = `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${textContext}`
+    const mailto = `mailto:${siteConfig.contact.email}?subject=CambridgeDesk School ERP Demo - ${encodeURIComponent(
       schoolName,
     )}&body=Name: ${encodeURIComponent(fullName)}%0ASchool: ${encodeURIComponent(
       schoolName,
@@ -167,13 +168,13 @@ export default function CambridgeDemoSection() {
                     Direct Administrative Channel:
                   </span>
                   <a
-                    href="https://wa.me/15550192834?text=Hello%20XB%20Cloud%20Tech%2C%20I%20would%20like%20to%20request%20a%20demo%20of%20CambridgeDesk%20School%20ERP."
+                    href={`https://wa.me/${siteConfig.contact.whatsappNumber}?text=Hello%20XB%20Cloud%20Tech%2C%20I%20would%20like%20to%20request%20a%20demo%20of%20CambridgeDesk%20School%20ERP.`}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-colors shadow-sm cursor-pointer"
                   >
                     <MessageSquare className="w-4 h-4" />
-                    <span>Chat on WhatsApp (+1 555-019-2834)</span>
+                    <span>Chat on WhatsApp ({siteConfig.contact.phoneDisplay})</span>
                   </a>
                 </div>
               </div>
@@ -205,7 +206,7 @@ export default function CambridgeDemoSection() {
                         className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md cursor-pointer"
                       >
                         <MessageSquare className="w-4 h-4" />
-                        <span>Send via WhatsApp (+1 555-019-2834)</span>
+                        <span>Send via WhatsApp ({siteConfig.contact.phoneDisplay})</span>
                       </a>
 
                       <a

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
-import { Cloud, Mail, Phone, MapPin, ShieldCheck } from "lucide-react"
+import { Cloud, Mail, Phone, MapPin } from "lucide-react"
+import { formatBusinessAddress, siteConfig } from "../data/siteConfig"
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -20,30 +21,35 @@ export default function Footer() {
           </Link>
 
           <p className="text-sm text-neutral-400 max-w-sm leading-relaxed">
-            Enterprise software engineered for business. We build industry-ready
-            ERP platforms, high-scale business management software, and custom
-            digital systems that power operations worldwide.
+            ERP platforms and custom software for retail, education, pharmacy,
+            manufacturing, and distribution workflows.
           </p>
 
           <div className="space-y-2 text-xs text-neutral-400 pt-2">
             <div className="flex items-center gap-2">
               <Mail className="w-4 h-4 text-primary shrink-0" />
               <a
-                href="mailto:contact@xbcloudtech.com"
+                href={`mailto:${siteConfig.contact.email}`}
                 className="hover:text-white transition-colors"
               >
-                contact@xbcloudtech.com
+                {siteConfig.contact.email}
               </a>
             </div>
             <div className="flex items-center gap-2">
               <Phone className="w-4 h-4 text-primary shrink-0" />
-              <span>+1 (555) 019-2834 / WhatsApp Available</span>
+              <a href={`tel:${siteConfig.contact.phone}`} className="hover:text-white transition-colors">
+                {siteConfig.contact.phoneDisplay}
+              </a>
+            </div>
+            <div className="flex items-center gap-2">
+              <Phone className="w-4 h-4 text-primary shrink-0" />
+              <a href={`https://wa.me/${siteConfig.contact.whatsappNumber}`} className="hover:text-white transition-colors" target="_blank" rel="noreferrer">
+                WhatsApp
+              </a>
             </div>
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-primary shrink-0" />
-              <span>
-                Global Hubs: San Francisco, CA &bull; London &bull; Singapore
-              </span>
+              <span>{formatBusinessAddress()}</span>
             </div>
           </div>
         </div>
@@ -241,18 +247,7 @@ export default function Footer() {
       {/* Bottom Bar */}
       <div className="border-t border-white/10">
         <div className="max-w-[1200px] mx-auto px-6 py-5 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-neutral-500">
-          <p>&copy; {currentYear} XB Cloud Tech, Inc. All rights reserved.</p>
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 text-neutral-400">
-              <ShieldCheck className="w-4 h-4 text-success" />
-              <span>Enterprise Grade Security</span>
-            </div>
-            <span className="w-1 h-1 rounded-full bg-neutral-600"></span>
-            <div className="flex items-center gap-1.5 text-neutral-400">
-              <span className="w-2 h-2 rounded-full bg-success animate-pulse"></span>
-              <span>99.99% Systems Operational</span>
-            </div>
-          </div>
+          <p>&copy; {currentYear} {siteConfig.company.brandName}. All rights reserved.</p>
         </div>
       </div>
     </footer>

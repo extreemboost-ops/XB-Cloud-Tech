@@ -120,7 +120,7 @@ export default function ProductDirectoryPage() {
           <p className="text-base sm:text-lg text-neutral-300 leading-relaxed">
             Tested, production-grade business management systems built around
             industry-specific operational workflows. Deploy on your private
-            cloud or on-premise infrastructure with zero vendor lock-in.
+            deployment options discussed for your product and business needs.
           </p>
         </div>
       </section>
@@ -360,7 +360,7 @@ export default function ProductDirectoryPage() {
                     </td>
                     <td className="p-4">
                       <span className="inline-flex items-center gap-1 text-emerald-600 font-bold">
-                        <CheckCircle2 className="w-3.5 h-3.5" /> 100% Resilient
+                        <CheckCircle2 className="w-3.5 h-3.5" /> Offline-capable workflows
                       </span>
                     </td>
                   </tr>
@@ -439,8 +439,7 @@ export default function ProductDirectoryPage() {
                   Demo Request Received
                 </h4>
                 <p className="text-xs text-neutral-300">
-                  Our product implementation specialist will reach out within 2
-                  business hours.
+                  Thank you. Contact us by email or WhatsApp to arrange a suitable demo time.
                 </p>
               </div>
             ) : (

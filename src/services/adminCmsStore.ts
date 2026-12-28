@@ -16,6 +16,7 @@ import {
 } from "../types/adminCms"
 import { PRODUCTS_DATA, ProductData } from "../data/products"
 import { CAMPAIGNS_DATA, CampaignData } from "../data/campaigns"
+import { formatBusinessAddress, siteConfig } from "../data/siteConfig"
 
 const STORAGE_KEY = "xb_cms_master_store_v1"
 
@@ -97,20 +98,20 @@ const DEFAULT_DESIGN_TOKENS: DesignTokens = {
 
 const DEFAULT_SETTINGS: WebsiteSettings = {
   companyName: "XB Cloud Tech",
-  tagline: "Enterprise Software & Vertical ERP Engineering",
-  supportEmail: "support@xbcloudtech.com",
-  salesEmail: "contact@xbcloudtech.com",
-  phone: "+92 300 0000000",
-  whatsappNumber: "+923000000000",
-  address: "Commercial Hub, Main Boulevard, Lahore, Pakistan",
-  timezone: "Asia/Karachi",
+  tagline: siteConfig.company.tagline,
+  supportEmail: siteConfig.contact.email,
+  salesEmail: siteConfig.contact.email,
+  phone: siteConfig.contact.phoneDisplay,
+  whatsappNumber: `+${siteConfig.contact.whatsappNumber}`,
+  address: formatBusinessAddress(),
+  timezone: "",
   defaultMetaTitle:
-    "XB Cloud Tech | Enterprise Software & Vertical ERP Systems",
+    "XB Cloud Tech | ERP and Custom Software",
   defaultMetaDescription:
-    "Pioneering mission-critical enterprise ERP systems, custom SaaS applications, and automated workflows for retail, manufacturing, education, and healthcare.",
+    "ERP platforms and custom software for business operations.",
   defaultOgImage: "https://xbcloudtech.com/og-default.png",
   googleAnalyticsId: "G-XBCLOUDTECH",
-  enableLiveChat: true,
+  enableLiveChat: false,
   maintenanceMode: false,
 }
 
@@ -243,11 +244,11 @@ const DEFAULT_NAVIGATION: GlobalNavigation = {
 
 const DEFAULT_FOOTER: GlobalFooter = {
   companyDescription:
-    "XB Cloud Tech is a global software engineering powerhouse building mission-critical enterprise ERP systems, specialized vertical SaaS platforms, and automated workflow pipelines.",
+    "XB Cloud Tech builds ERP platforms and custom software for business workflows.",
   copyrightText: "© 2026 XB Cloud Tech. All rights reserved.",
-  contactEmail: "contact@xbcloudtech.com",
-  contactPhone: "+92 300 0000000",
-  officeAddress: "Commercial Hub, Main Boulevard, Lahore, Pakistan",
+  contactEmail: siteConfig.contact.email,
+  contactPhone: siteConfig.contact.phoneDisplay,
+  officeAddress: formatBusinessAddress(),
   columns: [
     {
       id: "col_products",
@@ -343,12 +344,7 @@ const DEFAULT_FOOTER: GlobalFooter = {
       ],
     },
   ],
-  socialLinks: [
-    { platform: "linkedin", url: "https://linkedin.com/company/xbcloudtech" },
-    { platform: "twitter", url: "https://twitter.com/xbcloudtech" },
-    { platform: "github", url: "https://github.com/extreemboost-ops" },
-    { platform: "facebook", url: "https://facebook.com/xbcloudtech" },
-  ],
+  socialLinks: [],
 }
 
 const DEFAULT_MEDIA: MediaAsset[] = [
@@ -395,7 +391,7 @@ const DEFAULT_MEDIA: MediaAsset[] = [
     type: "svg",
     sizeBytes: 16400,
     dimensions: { width: 1200, height: 800 },
-    altText: "Storex Multi-Branch Financial Analytics",
+    altText: "Storex retail financial and operational analytics",
     folder: "products",
     uploadedAt: "2026-11-15T12:00:00Z",
     usedInCount: 2,
@@ -610,12 +606,12 @@ const DEFAULT_BLOG_ARTICLES: BlogArticle[] = [
 const DEFAULT_FORMS: FormConfig[] = [
   {
     id: "form_contact",
-    title: "Architecture Consultation Call",
+    title: "ERP or Software Inquiry",
     code: "contact_form",
-    submitButtonText: "Schedule Architecture Call",
+    submitButtonText: "Request a Demo",
     successMessage:
-      "Your architecture scoping request has been received. A senior solutions architect will contact you within 2 business hours.",
-    notifyEmail: "contact@xbcloudtech.com",
+      "Your inquiry has been received. The team will follow up using the contact details you provided.",
+    notifyEmail: siteConfig.contact.email,
     fields: [
       {
         id: "f_name",
@@ -682,7 +678,7 @@ const DEFAULT_FORMS: FormConfig[] = [
     submitButtonText: "Request Guided Live Demo",
     successMessage:
       "Demo scheduled! Our technical deployment engineer will prepare a customized sandbox environment for your walkthrough.",
-    notifyEmail: "sales@xbcloudtech.com",
+    notifyEmail: "info@xbcloudtech.com",
     fields: [
       {
         id: "d_name",
@@ -828,11 +824,7 @@ function seedLandingPagesFromData(): CMSLandingPage[] {
       whatsappNumber: camp.whatsappNumber,
       leadFormHeadline: "Get Instant Pricing & Private Demo Access",
       benefits: camp.benefits,
-      proofPoints: [
-        { value: "100%", label: "Offline Resilient" },
-        { value: "< 2.4s", label: "Checkout Transaction" },
-        { value: "24/7", label: "Enterprise SLA" },
-      ],
+      proofPoints: [],
       status: "published" as const,
       updatedAt: "2026-11-15T23:00:00Z",
       updatedBy: "System Seed",
@@ -891,10 +883,9 @@ const DEFAULT_PAGES: CMSPage[] = [
         visible: true,
         content: {
           stats: [
-            { label: "Annual Transactions Tracked", value: "₨ 4.8B+" },
-            { label: "Daily Offline POS Uptime", value: "99.98%" },
-            { label: "Active Retail & Campus Lanes", value: "1,450+" },
-            { label: "Zero-Data-Loss Architecture", value: "100%" },
+            { label: "Years Building Software", value: String(siteConfig.metrics.yearsInBusiness) },
+            { label: "Deployments", value: `${siteConfig.metrics.deployments}+` },
+            { label: "Team Members", value: String(siteConfig.metrics.teamSize) },
           ],
         },
         styles: { paddingY: "medium", containerWidth: "default" },

@@ -188,7 +188,7 @@ export default function CambridgeRoleDashboards() {
             <div className="flex justify-between">
               <span>GPA Gradebook Compilation:</span>
               <span className="text-[#00D4FF] font-bold">
-                Zero Formula Drift Detected
+                Formula validation status
               </span>
             </div>
           </div>
@@ -244,7 +244,7 @@ export default function CambridgeRoleDashboards() {
         { label: "Batch Challans", value: "1,286 Generated" },
         { label: "Cleared at Bank", value: "1,172 Paid" },
         { label: "Defaulter Notices", value: "48 Dispatched" },
-        { label: "Bank Reconciliation", value: "100% Balanced" },
+        { label: "Bank Reconciliation", value: "Balanced" },
       ],
       keyResponsibilities: [
         "Generate 3-copy bank fee challan vouchers with dynamic student barcodes",
@@ -283,7 +283,7 @@ export default function CambridgeRoleDashboards() {
         { label: "New Admissions", value: "64 Inquiries" },
         { label: "Transport Vans", value: "8 Routes Active" },
         { label: "Library Books Out", value: "148 Checked Out" },
-        { label: "RFID Cards Issued", value: "100% Complete" },
+        { label: "RFID Cards Issued", value: "Complete" },
       ],
       keyResponsibilities: [
         "Admissions registration: inquiry tracking, admission tests, and enrollment files",

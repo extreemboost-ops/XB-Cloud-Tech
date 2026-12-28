@@ -94,22 +94,22 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
     id: "storex",
     slug: "storex-erp",
     name: "Storex ERP",
-    category: "Retail & Multi-Branch POS",
+    category: "Retail POS & Inventory",
     industry: "Retail & POS",
-    scale: ["Single Outlet", "Multi-Branch", "Growing Retail Chains"],
+    scale: ["Single outlet", "Retail chains", "Wholesale-cum-retail"],
     tagline:
-      "High-speed retail checkout, live multi-branch inventory, and supplier ledgers.",
+      "Retail checkout, inventory records, customer khata and supplier ledgers.",
     heroHeadline: "Take Control of Your Store, Stock, and Business Operations.",
     heroSubhead:
-      "Manage inventory, suppliers, sales, customer balances, and daily cashier reconciliations through one connected retail management platform engineered for continuous uptime.",
-    badge: "Most Popular",
+      "Manage inventory, suppliers, sales and customer balances through a connected retail operations platform.",
+    badge: "Retail operations",
     color: "text-blue-500",
     accentBg: "bg-blue-500/10 border-blue-500/30",
     targetAudience: [
       "Retail apparel, footwear, and boutique stores",
       "Consumer electronics and mobile accessories shops",
       "Departmental stores and general merchandise outlets",
-      "Multi-branch retail chains needing synchronized inventory",
+      "Retail groups planning branch expansion",
       "Wholesale-cum-retail traders with customer credit ledgers",
     ],
     businessProblems: [
@@ -135,77 +135,59 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       },
     ],
     solutionOverview:
-      "Storex ERP unifies point-of-sale scanning, multi-location stock synchronization, automated purchase order generation, customer credit limits, and end-of-day cash drawer balancing into a streamlined, offline-resilient desktop and cloud system.",
+      "Storex ERP brings barcode-based point-of-sale workflows, inventory, customer khata, supplier purchases, payments, accounting and reports into one retail operations platform.",
     modules: [
       {
         title: "High-Speed Barcode POS & Billing",
-        desc: "Engineered for sub-second barcode lookups, split payment tenders, and instant receipt generation.",
+        desc: "Barcode scan search, category filters and a product grid support checkout workflows.",
         features: [
           "Rapid 1D/2D barcode scanning with keyboard shortcut navigation",
-          "Split tenders: Cash, Debit/Credit Card, Bank Transfer, and Credit (Khata)",
-          "Customer hold-cart and multi-register queue management",
-          "Item return & exchange processing with receipt barcode validation",
-          "Configurable thermal receipt printing (58mm, 80mm, and A4 invoice formats)",
+          "Barcode-scan search with category filtering and product grid",
+          "Hold and cancel order controls",
+          "Weight and package variants for loose-sale workflows",
         ],
         iconName: "ShoppingBag",
       },
       {
-        title: "Multi-Location Inventory & Stock Synchronization",
-        desc: "Real-time stock valuation, inter-branch stock transfers, and automated reorder triggers.",
+        title: "Inventory & Stock Monitoring",
+        desc: "Maintain item records, stock balances, low-stock indicators and batch/expiry details.",
         features: [
           "Batch, size, color, and variant-level SKU organization",
-          "Automated minimum-stock reorder alerts and purchase suggestions",
-          "Branch-to-branch stock transfer requests with dispatch/receipt verification",
+          "Low-stock and expiring-soon indicators",
+          "Batch and expiry fields, buying and selling prices",
           "Built-in barcode label designer and bulk label generation",
-          "Dead-stock identification and inventory aging analytics",
+          "Bulk inventory import from Excel",
         ],
         iconName: "Layers",
       },
       {
-        title: "Supplier Procurement & Goods Received Notes (GRN)",
-        desc: "End-to-end procurement workflow from PO generation to vendor ledger payment balancing.",
+        title: "Supplier Purchases & Payables",
+        desc: "Record supplier purchases, update stock and costs, and review payable balances.",
         features: [
-          "Formal Purchase Order (PO) dispatch and vendor quote tracking",
-          "Goods Received Note (GRN) verification against supplier invoices",
-          "Purchase returns with automated credit note deduction",
-          "Supplier payment ledger with outstanding payment aging reports",
-          "Historical supplier price variance tracking",
+          "Purchase invoices update stock, cost and price records",
+          "Supplier payable balances and party ledger",
+          "Supplier records and Excel import",
         ],
         iconName: "Truck",
       },
       {
         title: "Customer Credit (Khata) & Relationship Management",
-        desc: "Digital customer ledgers with credit limit enforcement and automated statement generation.",
+        desc: "Customer khata records include balances and due dates.",
         features: [
-          "Individual customer credit ceiling and outstanding balance tracking",
-          "Instant Khata ledger lookup during POS checkout with PIN protection",
-          "Automated payment receipt generation and SMS ledger notification",
-          "Customer purchase history and frequent-buyer reward tiers",
-          "Receivables aging reports (Current, 30 days, 60 days, 90+ days)",
+          "Customer market-debt and opening-debt fields",
+          "Due date and party ledger",
+          "Customer records and balance review",
         ],
         iconName: "CreditCard",
       },
       {
-        title: "Cash Drawer Reconciliation & Shift Z-Reports",
-        desc: "Zero-leakage cashier shift management with strict open/close audit trails.",
+        title: "Analytics, Payments & Reports",
+        desc: "Review the available financial and operational dashboards, payment records and report exports.",
         features: [
-          "Cashier float declaration and mid-shift expense vouchers",
-          "Automated End-of-Day Z-Report with cash, card, and credit breakdown",
-          "Expected cash vs. physical cash counted discrepancy logging",
-          "User role permissions: prevent unauthorized discounts, price edits, or void sales",
-          "Manager override authorization for special cancellations",
-        ],
-        iconName: "ShieldCheck",
-      },
-      {
-        title: "Executive Business Analytics & Tax Reporting",
-        desc: "Actionable operational visibility into category margins, top-performing staff, and net profit.",
-        features: [
-          "Gross margin and net profitability reporting per SKU and category",
-          "Hourly peak-sales traffic charts for staffing optimization",
-          "Cashier sales productivity and average basket size metrics",
-          "Sales tax and VAT-compliant summary export in Excel and PDF",
-          "One-click CSV/Excel export for accountants and auditors",
+          "Profit, market debt and average-receipt analytics",
+          "Revenue versus profit chart, best sellers and hourly traffic",
+          "Payments, Cash & Bank and party ledger modules",
+          "Reports hub with CSV exports",
         ],
         iconName: "TrendingUp",
       },
@@ -215,30 +197,30 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       {
         step: "01",
         title: "Item Scan & Cart Assembly",
-        desc: "Cashier scans barcode. The system verifies real-time stock availability, applies scheduled promotions, and computes tiered discounts in under 200ms.",
+        desc: "Cashier searches by barcode, category or product grid and adds an item to the order.",
         input: "Barcode / SKU lookup",
-        output: "Live subtotal with tax calculation",
+        output: "Order with selected items",
       },
       {
         step: "02",
-        title: "Tender Selection & Split Payment",
-        desc: "Customer selects payment method. System handles split cash/card, checks customer credit limit if Khata is chosen, and approves transaction.",
-        input: "Payment amount & tender type",
-        output: "Validated payment authorization",
+        title: "Order Review",
+        desc: "Review the order and use the available hold or cancel controls before completing the workflow.",
+        input: "Selected products and quantities",
+        output: "Reviewed order",
       },
       {
         step: "03",
         title: "Receipt Dispatch & Stock Deduction",
-        desc: "ESC/POS thermal printer cuts receipt. Inventory counts update immediately across local and central databases, adjusting reorder levels.",
+        desc: "Record a completed sale and review the resulting order and inventory records.",
         input: "Transaction completion trigger",
-        output: "Thermal receipt & updated inventory count",
+        output: "Sale record and inventory view",
       },
       {
         step: "04",
-        title: "Shift Reconciliation & Z-Report",
-        desc: "Shift closes. Cashier enters counted cash; system cross-references against recorded sales, flags variances, and generates manager audit reports.",
-        input: "Counted drawer total",
-        output: "Z-Report with balanced accounting ledger",
+        title: "Customer and Supplier Ledgers",
+        desc: "Review customer balances and supplier payable records alongside reports.",
+        input: "Party and transaction records",
+        output: "Ledger and report views",
       },
     ],
     featureOutcomes: [
@@ -247,51 +229,34 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         operationalShift:
           "Replaces manual price memorization and paper receipts with barcode lookup.",
         businessOutcome:
-          "Reduces checkout queue wait times by up to 65% during peak store hours.",
+          "Gives staff barcode search, category filters and a product grid for checkout.",
       },
       {
-        feature: "Automated Reorder Thresholds",
+        feature: "Low Stock Monitoring",
         operationalShift:
-          "System alerts managers when fast-moving items reach minimum safety quantities.",
+          "Low-stock indicators help managers review inventory records.",
         businessOutcome:
-          "Eliminates unexpected stockouts and cuts dead-stock holding costs.",
+          "Shows low-stock indicators against inventory records.",
       },
       {
-        feature: "Digital Khata & Credit Limits",
+        feature: "Digital Khata",
         operationalShift:
-          "Automates customer credit tracking with strict balance limits and payment history.",
+          "Customer records include market debt, opening debt and due-date fields.",
         businessOutcome:
-          "Prevents bad debts and provides clear ledger proof during balance collections.",
-      },
-      {
-        feature: "Cashier Shift Z-Reports",
-        operationalShift:
-          "Enforces physical drawer count verification at every cashier shift change.",
-        businessOutcome:
-          "Prevents internal cash discrepancies and untracked petty cash expenses.",
+          "Keeps customer balances and due dates available in a party ledger.",
       },
     ],
     technicalSpecs: {
       deployment: [
-        "Local Desktop Application (Windows 10/11, POSBox)",
-        "Hybrid Cloud Architecture (Local offline checkout + automated cloud sync)",
-        "Central Multi-Branch Cloud Server (PostgreSQL / AWS / GCP / On-Premise)",
+        "Browser-based retail operations application",
       ],
-      hardware: [
-        "Standard USB / Bluetooth 1D & 2D Barcode Scanners",
-        "ESC/POS Thermal Receipt Printers (58mm, 80mm with auto-cutter)",
-        "Standard RJ11 Cash Drawers (Automated drawer kick on print)",
-        "Electronic Customer Display Pole (VFD / LCD)",
-      ],
+      hardware: ["Supported devices and peripherals are confirmed during product scoping."],
       security: [
-        "Role-Based Access Control (Admin, Manager, Cashier, Stock Keeper)",
-        "Immutable transaction audit logs and void-sale tracking",
-        "Encrypted local database with automatic scheduled cloud backups",
+        "Staff and node permission requirements are confirmed against the selected deployment.",
       ],
-      database:
-        "PostgreSQL / SQLite Local Offline Cache with Bi-directional Sync",
+      database: "Hosting and database architecture confirmed during technical scoping",
       offlineCapability:
-        "100% functional offline billing; syncs automatically when network reconnects.",
+        "Offline billing and automatic synchronization have not been verified in a live tenant.",
     },
     onboardingProcess: [
       {
@@ -306,122 +271,115 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         title: "Hardware Pairing & Network Setup",
         time: "Days 4–5",
         details:
-          "Connect barcode scanners, thermal receipt printers, and cash drawers. Configure local database and cloud replication.",
+          "Confirm compatible peripherals and the deployment setup for the selected rollout.",
       },
       {
         phase: "Phase 3",
         title: "Cashier & Manager Staff Training",
         time: "Days 6–7",
         details:
-          "Hands-on training sessions covering billing, returns, split tenders, supplier PO entry, and daily shift balancing.",
+          "Hands-on staff training covering the agreed product workflows.",
       },
       {
         phase: "Phase 4",
-        title: "Live Go-Live & Dedicated Support",
+        title: "Go-Live & Support Scope",
         time: "Day 8 Onward",
         details:
-          "On-site or remote live supervision during opening day, followed by priority technical support and monthly health checks.",
+          "Go-live support scope and ongoing support terms are confirmed in the proposal.",
       },
     ],
     faqs: [
       {
-        question:
-          "Can Storex ERP continue billing if the store loses internet connection?",
+        question: "Does Storex ERP support offline billing and sync?",
         answer:
-          "Yes. Storex ERP features an offline-first architecture. Cashiers can continue scanning barcodes, completing transactions, and printing receipts without internet. All data queues locally and synchronizes automatically with central servers once connectivity is restored.",
+          "Offline billing and sync have not been verified in a live tenant. Ask us to confirm the current behavior for your deployment.",
       },
       {
         question:
           "Can we import our existing inventory and customer balances from Excel?",
         answer:
-          "Yes. We provide pre-formatted CSV and Excel templates for bulk item master records, categories, opening stock counts, supplier balances, and customer credit ledgers. Our deployment engineers assist with data validation before launch.",
+          "Storex includes Excel import for inventory. Migration scope and supported records are confirmed during setup planning.",
       },
       {
-        question:
-          "Does Storex support multiple branches with centralized reporting?",
+        question: "Does Storex support multi-branch stock transfers and consolidated reporting?",
         answer:
-          "Yes. Head office management can monitor sales, gross margins, and inventory counts across all store locations in real time, while branch staff only have access to their designated store's operational data.",
+          "Branch switching, transfers and consolidated reporting are not yet verified in a live tenant. Multi-branch requirements are currently handled by custom quote.",
       },
       {
         question: "What hardware do I need to run Storex ERP?",
         answer:
-          "Any standard Windows computer or POS terminal (Core i3 or higher with 4GB+ RAM) running Windows 10/11. Storex connects seamlessly with industry-standard USB/Ethernet thermal printers, barcode scanners, and cash drawers.",
+          "Supported devices and peripherals are confirmed for your product setup and rollout.",
       },
       {
         question: "How are cashier privileges and price adjustments secured?",
         answer:
-          "Cashier accounts are restricted from modifying item prices, offering arbitrary discounts, or deleting bills without entering a designated Manager PIN. Every override is permanently logged in the audit ledger.",
+          "Staff and node permissions are reviewed against the available app settings during a product walkthrough.",
       },
     ],
     relatedProducts: ["purchoon-erp", "pharmacy-erp", "qistmarket-erp"],
-    stats: [
-      { value: "0.2s", label: "Barcode Lookup Speed" },
-      { value: "100%", label: "Offline POS Resilience" },
-      { value: "Zero", label: "Stock Reconciliation Drift" },
-      { value: "Multi-Store", label: "Centralized Sync" },
-    ],
+    stats: [],
     differentiatorTitle:
       "Engineered for Rapid Foot-Traffic & Inventory Accuracy",
     differentiatorDesc:
-      "Unlike generic retail software that requires constant high-speed internet or complicated multi-step menus, Storex ERP is optimized for extreme cashier speed with keyboard shortcuts, instant barcode recognition, and automated supplier reconciliation.",
+      "Storex brings barcode search, inventory, supplier purchases, customer khata and reporting into a retail operations workflow.",
     differentiatorFeatures: [
-      "Sub-second barcode scan to receipt printing pipeline",
-      "Full offline fallback: zero counter stoppage during broadband dropouts",
-      "Unified customer Khata ledger with automated SMS balance alerts",
-      "Inter-branch stock transfer verification with transit tracking",
+      "Barcode-scan search and category filtering",
+      "Customer khata balances and due dates",
+      "Supplier purchases and payable balances",
+      "Analytics and CSV report exports",
     ],
     screenshots: [
       {
         id: "storex-hero",
         slotNumber: "01",
         slotLabel: "Hero Master Screenshot",
-        title: "Storex Point-of-Sale & Multi-Counter Command Hub",
+        title: "Storex Point-of-Sale & Inventory",
         subtitle: "Primary POS Register & Cashier Dashboard",
         dimensions: "1920 × 1080 (16:9 Full HD)",
         src: "/images/products/storex-hero.svg",
-        altText: "Storex ERP Multi-Counter Retail POS Terminal Interface",
+        altText: "Storex ERP retail POS interface",
         caption:
-          "Original screenshot capture of Storex POS cashier terminal with high-velocity barcode scanning and multi-register sync.",
+          "Illustrative sample Storex POS interface with barcode search.",
         category: "Counter Operations",
       },
       {
         id: "storex-operations",
         slotNumber: "02",
-        slotLabel: "Inventory Matrix & Barcode Central",
-        title: "Matrix Stock Control, Barcode Generation & Transfers",
-        subtitle: "Multi-Warehouse Inventory & Reorder Intelligence",
+        slotLabel: "Stock & Barcode Labels",
+        title: "Stock Control & Barcode Labels",
+        subtitle: "Retail inventory and product records",
         dimensions: "1600 × 900 (16:9)",
         src: "/images/products/storex-operations.svg",
         altText: "Storex ERP Inventory Matrix and Low Stock Warning Console",
         caption:
-          "Live stock valuation, warehouse bay mapping, and automated PO generation based on minimum reorder triggers.",
+          "Illustrative sample Storex interface for inventory and barcode labels.",
         category: "Stock & Warehousing",
       },
       {
         id: "storex-reports",
         slotNumber: "03",
-        slotLabel: "Financial Auditing & P&L Console",
-        title: "Daily Cash Reconciliation, Margins & Tax Reports",
-        subtitle: "Audited Ledger & Cashier Shift Sign-off",
+        slotLabel: "Analytics & Reports",
+        title: "Business Analytics & Reports",
+        subtitle: "Financial and operational report views",
         dimensions: "1600 × 900 (16:9)",
         src: "/images/products/storex-reports.svg",
-        altText: "Storex ERP Profit & Loss and Daily Cash Drawer Audit",
+        altText: "Storex ERP analytics and reports interface",
         caption:
-          "Granular revenue breakdown by counter register, category margins, and zero-discrepancy cashier shift reconciliation.",
+          "Illustrative sample Storex interface for financial and operational reports.",
         category: "Finance & Auditing",
       },
       {
         id: "storex-mobile",
         slotNumber: "04",
-        slotLabel: "Mobile Portal & Multi-Store Dashboard",
-        title: "Storex Cloud Mobile Management & Branch Telemetry",
-        subtitle: "Real-Time Sales Feeds & Remote Price Push",
+        slotLabel: "Product and Report Views",
+        title: "Storex Product Catalogue & Reports",
+        subtitle: "Product and operational records",
         dimensions: "1200 × 800 (16:10)",
         src: "/images/products/storex-mobile.svg",
-        altText: "Storex ERP Cloud Sync and Multi-Branch Mobile Console",
+        altText: "Storex ERP operational dashboard",
         caption:
-          "Remote store analytics for retail business owners with live branch telemetry and instant price adjustments.",
-        category: "Cloud & Mobile",
+          "Illustrative Storex ERP product and reporting interface.",
+        category: "Sample product interface",
       },
     ],
   },
@@ -480,7 +438,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         features: [
           "Direct RS232 / USB digital weighing scale data integration",
           "Reverse price calculator: Enter Rs. 150 -> system auto-calculates 625 grams of flour",
-          "Direct kg and gram sale mode with zero decimal rounding errors",
+          "Direct kilogram and gram sale modes for weighed items",
           "One-touch hotkeys for top 50 loose items (Rice, Pulses, Sugar, Spices, Ghee)",
           "Dual barcode + weight mode: seamlessly mix packaged items with weighed produce",
         ],
@@ -627,7 +585,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       ],
       database: "High-performance embedded SQLite / PostgreSQL engine",
       offlineCapability:
-        "100% offline capable; zero reliance on internet connectivity for counter sales.",
+        "Offline-capable counter sales with records syncing when connectivity returns.",
     },
     onboardingProcess: [
       {
@@ -690,18 +648,13 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       },
     ],
     relatedProducts: ["storex-erp", "pharmacy-erp", "industrial-erp"],
-    stats: [
-      { value: "0.1s", label: "Scale Sync Latency" },
-      { value: "100%", label: "Gram-level Precision" },
-      { value: "Zero", label: "Paper Khata Loss" },
-      { value: "Offline", label: "Uninterrupted POS" },
-    ],
+    stats: [],
     differentiatorTitle:
       "Designed for Loose Commodities & Real Retail Realities",
     differentiatorDesc:
       "Most retail POS systems are built for barcode-scanning apparel shops in malls. Purchoon ERP was engineered specifically for grocery and wholesale markets where commodities are weighed, customers buy in rupees, and credit (Udhar) requires ironclad digital record-keeping.",
     differentiatorFeatures: [
-      "Direct digital weighing scale sync with zero decimal lag",
+      "Digital weighing scale integration for weight-based billing",
       "Instant price-to-weight reverse calculation hotkey",
       "Bulk bori-to-loose unpack stock conversion with shrinkage factor",
       "Complete customer Udhar khata with balance verification receipts",
@@ -925,14 +878,14 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         operationalShift:
           "Eliminates weeks of manual paper calculation and voucher writing.",
         businessOutcome:
-          "Reduces fee collection delays by 80% and ensures 100% accurate late fine enforcement.",
+          "Tracks fee collection and applies configured late fines.",
       },
       {
         feature: "Grading & Marksheet Engine",
         operationalShift:
           "Automates marksheet compilation across complex weighted term tests.",
         businessOutcome:
-          "Cuts report card generation time from weeks to hours with zero mathematical errors.",
+          "Generates report cards from recorded marks and grading rules.",
       },
       {
         feature: "Automated Absence SMS Alerts",
@@ -962,7 +915,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       ],
       security: [
         "Strict Role-Based Permissions (Principal, Accountant, Teacher, Parent, Student)",
-        "GDPR and student data privacy compliance with encrypted records",
+        "Student record access controls and configurable data handling",
         "Audit logs for all grade adjustments and fee concession overrides",
       ],
       database: "PostgreSQL with enterprise multi-tenant isolation",
@@ -1031,12 +984,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       },
     ],
     relatedProducts: ["storex-erp", "industrial-erp", "qistmarket-erp"],
-    stats: [
-      { value: "1-Click", label: "Batch Challan Generation" },
-      { value: "100%", label: "Gradebook Accuracy" },
-      { value: "<30min", label: "Automated Absence Alerts" },
-      { value: "Multi-Campus", label: "Central Administration" },
-    ],
+    stats: [],
     differentiatorTitle:
       "Built Around Real Academic Rigor & Administrative Efficiency",
     differentiatorDesc:
@@ -1267,9 +1215,9 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       {
         feature: "FEFO Batch & Expiry Quarantine",
         operationalShift:
-          "Automates First-Expiry-First-Out dispensing and blocks sales of expired medicine.",
+          "Supports First-Expiry-First-Out dispensing and batch expiry controls.",
         businessOutcome:
-          "Reduces expired inventory financial write-offs by over 90% and eliminates regulatory compliance fines.",
+          "Provides batch expiry visibility for stock review before dispensing.",
       },
       {
         feature: "Generic Chemical Formula Lookup",
@@ -1312,7 +1260,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       ],
       database: "PostgreSQL / SQLite with automated local and cloud backups",
       offlineCapability:
-        "100% offline capable: continue dispensing and billing without active internet.",
+        "Offline-capable dispensing and billing, with records syncing when connectivity returns.",
     },
     onboardingProcess: [
       {
@@ -1347,15 +1295,15 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
     faqs: [
       {
         question:
-          "How does Pharmacy ERP prevent expired medicines from being sold?",
+          "How does Pharmacy ERP track expired medicines?",
         answer:
-          "Pharmacy ERP enforces strict First-Expiry-First-Out (FEFO) logic. When an item is scanned or searched, the system automatically selects the batch closest to expiration. Furthermore, medicines within 30 days of expiry display prominent visual alerts, and expired items are automatically locked from sale.",
+          "Pharmacy ERP supports First-Expiry-First-Out (FEFO) workflows. The system can select batches by expiry date, show configurable expiry alerts, and flag expired items for review.",
       },
       {
         question:
           "Can we sell a single strip or tablet from a full box without breaking stock counts?",
         answer:
-          "Yes. Pharmacy ERP features native multi-tier packaging units. You can define that 1 Box = 10 Strips = 100 Tablets. Selling 1 strip automatically deducts 0.1 of a box and recalculates remaining stock with 100% mathematical precision.",
+          "Yes. Pharmacy ERP features native multi-tier packaging units. You can define that 1 Box = 10 Strips = 100 Tablets. Selling 1 strip automatically deducts 0.1 of a box and recalculates remaining stock with mathematical precision.",
       },
       {
         question:
@@ -1373,19 +1321,14 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         question:
           "Can Pharmacy ERP work without an active internet connection?",
         answer:
-          "Yes. The local dispensary counter runs completely offline. You can continue scanning barcodes, printing receipts, and searching medicines even during broadband downtime. Records sync to cloud servers once connectivity returns.",
+          "Yes. The local dispensary counter supports offline workflows. Records can sync when connectivity returns.",
       },
     ],
     relatedProducts: ["storex-erp", "purchoon-erp", "qistmarket-erp"],
-    stats: [
-      { value: "0.2s", label: "Medicine Search Speed" },
-      { value: "FEFO", label: "Automated Batch Selection" },
-      { value: "25k+", label: "Pre-Loaded Drug Database" },
-      { value: "100%", label: "Zero Expired Drug Sales" },
-    ],
+    stats: [],
     differentiatorTitle: "Engineered for Clinical Safety & Counter Velocity",
     differentiatorDesc:
-      "A pharmacy is not a standard retail shop. Errors in dosage, batch handling, or expired medicines carry serious health and legal risks. Pharmacy ERP was built from the ground up for healthcare compliance, chemical salt substitutions, and sub-second counter dispensing.",
+      "Pharmacy workflows include batch handling, expiry tracking, chemical salt substitutions, and counter dispensing.",
     differentiatorFeatures: [
       "Strict First-Expiry-First-Out (FEFO) dispensing enforcement",
       "Instant chemical salt substitution engine for out-of-stock brands",
@@ -1614,7 +1557,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
         operationalShift:
           "Standardizes exact material formulas and operational routings per product.",
         businessOutcome:
-          "Eliminates assembly line stoppages and establishes 100% accurate product costing.",
+          "Tracks production inputs and calculated product costs.",
       },
       {
         feature: "Material Requirements Planning (MRP)",
@@ -1722,12 +1665,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       },
     ],
     relatedProducts: ["storex-erp", "purchoon-erp", "qistmarket-erp"],
-    stats: [
-      { value: "Multi-Level", label: "Hierarchical BOM Support" },
-      { value: "Real-Time", label: "Shop Floor WIP Visibility" },
-      { value: "-18%", label: "Average Scrap Reduction" },
-      { value: "MRP-Led", label: "Zero Production Halts" },
-    ],
+    stats: [],
     differentiatorTitle:
       "Built for the Demands of Plant Floors & Complex Assembly",
     differentiatorDesc:
@@ -2067,12 +2005,7 @@ export const PRODUCTS_DATA: Record<string, ProductData> = {
       },
     ],
     relatedProducts: ["storex-erp", "purchoon-erp", "cambridgedesk"],
-    stats: [
-      { value: "3-36 Mo", label: "Dynamic Tenure Schedules" },
-      { value: "2-Guarantor", label: "KYC Verification Vault" },
-      { value: "Mobile", label: "Field Recovery Routing" },
-      { value: "20-Role", label: "Enterprise Security Model" },
-    ],
+    stats: [],
     differentiatorTitle:
       "Engineered Specifically for Installment Risk Management",
     differentiatorDesc:
